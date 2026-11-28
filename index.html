@@ -40559,15 +40559,44 @@ function nmRmFtItems(n){var F=NM_FT;if(!F)return nmRMenuItems(n);var it=[],od=F.
 /* v439(ダルマ指示「全部実施」(3)): 主砲・砲撃の目標獲得・集中射撃・ATT・煙幕弾・IFE、APh(突撃フェイズ)の突撃、勝利条件 */
 function nmVfEh(){var V=NM_VF;return V?nmUnitAt(nmHexOfNode(V.from),V.sd):null;}
 var NM_ADV=null;
+/* sample-adv(ダルマ「歩兵が車両のあるヘクスに突撃時にPAATC」→「実施」): 3.7 敵の車両のいるヘクスへ突撃するMMCは、動く前にPAATC(士気チェック・指揮官の修正・未熟兵など+1)。
+   失敗したユニットはPINになり、元のヘクスに残る(別の部隊に分ける)。成功したユニットとSMCだけが入る。入った後の白兵戦(対車両)ではPAATC済みとして扱う。NM_ADVPA=0で前の動き */
+function nmAdvPaItems(n){var A=NM_ADV,P=A.pa,its=nmGeList(A.slot).items||[],N=BTG.nodes[P.b],od=A.sd==='f'?'e':'f',it=[];
+  it.push({ic:'back',t:'← 戻る',sub:'突撃するヘクスを選び直す',f:"NM_ADV.pa=null;NM_RM_SUB='adv';btRmReopen("+n+")"});it.push({sep:1});
+  var vs=nmAllAt(nmHexOfNode(P.b),od).filter(function(e){return e.veh;}).map(function(e){return nmMfTgtName(e);}).join('・');
+  it.push({ic:'fire',t:'<span>'+N.nm+'　<span style="color:#ff6060">'+T('敵の車両')+': '+vs+'</span></span>',sub:T('車両のいるヘクスへ突撃する分隊・半分隊は、動く前にPAATC(3.7)。失敗したユニットはPINになり、ここに残る。SMC(指揮官など)だけならPAATCは要らない')});
+  its.forEach(function(x){if(x.broken||x.pinned&&!(P.r[x.pid]&&!P.r[x.pid].ok)){it.push({ic:'',t:'<span style="color:#8899aa">'+x.label+'　'+T(x.broken?'混乱':'PIN')+' → '+T('突撃できない')+'</span>'});return;}
+    if(x.kind==='smc'){it.push({ic:'sel',t:x.label+'　<span style="color:#3ca878">'+T('PAATC不要')+'</span>'});return;}
+    var mor=nmMcUnitMor(x).mor||7,L=nmCvLdr(its,x),drm=(L?L.c:0)+nmCvPa1(x),tn=mor-drm,r=P.r[x.pid];
+    var res=r?(r.ok?'<b style="color:#3ca878">'+T('成功')+'</b>':'<b style="color:#ff6060">'+T('失敗(PIN)')+'</b>')+(r.dr!=null?' DR'+r.dr+(r.drm?(r.drm>0?'+':'')+r.drm:''):''):'<span style="color:#ffd070">DR ≦ '+tn+' '+T('で成功')+'</span>';
+    var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nmGeList(A.slot).nat,x.label),36)||'';}catch(e){}
+    it.push({row:1,ic:'sel',t:'<span style="display:inline-flex;align-items:center;gap:8px">'+(ch||x.label)+'<span style="font-size:13px">'+res+'<br><span style="font-size:11px;color:#8fa6bd">'+T('士気')+mor+(L?' '+T('指揮官')+(L.c>0?'+':'')+L.c:'')+(nmCvPa1(x)?' +1':'')+'</span></span></span>',btns:[['🎲 '+T('振る'),"nmAdvPaRoll("+n+","+x.pid+",0)"],[(r&&r.ok?'✓':'')+T('成功'),"nmAdvPaRoll("+n+","+x.pid+",'ok')"],[(r&&!r.ok?'✓':'')+T('失敗'),"nmAdvPaRoll("+n+","+x.pid+",'ng')"]]});});
+  var mm=its.filter(function(x){return x.kind!=='smc'&&!x.broken&&!(x.pinned&&!(P.r[x.pid]&&!P.r[x.pid].ok));}),left=mm.filter(function(x){return !P.r[x.pid];}),okU=its.filter(function(x){return !x.broken&&(x.kind==='smc'?!x.pinned:(P.r[x.pid]&&P.r[x.pid].ok));});
+  it.push({sep:1});
+  if(left.length)it.push({ic:'info',t:'<span style="color:#ffd070">'+T('まだPAATCをしていないユニット')+': '+left.map(function(x){return x.label;}).join('・')+'</span>'});
+  else if(okU.length)it.push({ic:'move',t:'<span style="color:#3ca878">'+T('突撃する')+' → '+N.nm+'</span>',sub:okU.map(function(x){return x.label;}).join('・')+(okU.length<its.length?'　('+T('ほかはここに残る')+')':''),f:"nmAdvPaGo("+n+")"});
+  else it.push({ic:'x',t:T('全員が失敗・突撃できない'),sub:T('失敗したユニットはPINになりました'),f:"NM_ADV=null;btRmReopen("+n+")"});
+  return it;}
+function nmAdvPaRoll(n,pid,dr){var A=NM_ADV,P=A&&A.pa;if(!P)return;var its=nmGeList(A.slot).items||[],x=its.filter(function(q){return q.pid===pid;})[0];if(!x)return;
+  var mor=nmMcUnitMor(x).mor||7,L=nmCvLdr(its,x),drm=(L?L.c:0)+nmCvPa1(x),ok;
+  if(dr==='ok')ok=true;else if(dr==='ng')ok=false;else{dr=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);ok=dr+drm<=mor;}
+  try{nmBkSnap('PAATC');}catch(e){}x.pinned=!ok;P.r[pid]={dr:typeof dr==='number'?dr:null,drm:drm,mor:mor,ok:ok};
+  try{logResult(function(){return {tabLbl:'MAP PAATC(突撃)',text:x.label+(typeof dr==='number'?' DR'+dr+(drm?(drm>0?'+':'')+drm:'')+'='+(dr+drm):'')+' 士気'+mor+' → '+(ok?'成功':'失敗(PIN)'),color:ok?'#00aa55':'#cc3333',detail:null};});}catch(e){}
+  try{nmStSave(A.slot);}catch(e){}NM_RM_SUB='adv';btRmReopen(n);}
+function nmAdvPaGo(n){var A=NM_ADV,P=A&&A.pa;if(!P)return;var its=nmGeList(A.slot).items||[],stay=its.filter(function(x){return x.broken||(x.kind!=='smc'&&!(P.r[x.pid]&&P.r[x.pid].ok))||(x.kind==='smc'&&x.pinned);});
+  if(stay.length&&stay.length<its.length){var H=nmHexOfNode(A.n),eh=nmAllAt(H,A.sd).filter(function(e){return e.grp===A.slot;})[0],nat=nmGeList(A.slot).nat,nk=nmGeFreeSlot();
+    if(eh&&nk){try{nmBkSnap('PAATC失敗で分ける');}catch(e){}try{nmGrpTagFreeze(nat);var TM=nmGrpTagMap(),t0=TM.t[A.slot]||'A';TM.t[A.slot]=t0.replace(/\+$/,'')+'1';TM.t[nk]=t0.replace(/\+$/,'')+'2';}catch(e){}
+      stay.forEach(function(x){nmGeMoveUnit(A.slot,x.pid,nk,nat);});nmSideList(A.sd).push({boardId:eh.boardId,col:eh.col,row:eh.row,st:JSON.parse(JSON.stringify(eh.st||{})),grp:nk});try{nmDbg('PAATC失敗で分ける: '+nmGrpLbl(nk)+' はここに残る');}catch(e){}}}
+  A.paDone=P.r;A.pa=null;nmAdvGo(n,P.b);}
 function nmAdvOpen(n,sd){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh||!eh.grp)return;NM_ADV={n:n,sd:sd,slot:eh.grp};NM_RM_SUB='adv';btRmReopen(n);}
 function nmAdvGo(n,b){var A=NM_ADV,eh=nmAllAt(nmHexOfNode(A.n),A.sd).filter(function(e){return e.grp===A.slot;})[0];if(!eh)return;nmBkSnap('突撃');var H=nmHexOfNode(b);eh.boardId=H.boardId;eh.col=H.col;eh.row=H.row;
   try{logResult(function(){return {tabLbl:'MAP 突撃',text:nmGrpLbl(A.slot)+' → '+BTG.nodes[b].nm,color:'#c8a032',detail:null};});}catch(e){}try{saveState();}catch(e){}Draw();
-  var en=nmAllAt(H,A.sd==='f'?'e':'f');NM_ADV=null;if(nmOpenMenuAt(b)){if(en.length){if(en.some(function(e){return e.grp&&!e.veh&&!e.gun;}))nmCCOpen(b);else if(en.some(function(e){return e.veh;}))nmCvOpen(b,A.sd);}}}
-function nmRmAdvItems(n){var A=NM_ADV;if(!A)return nmRMenuItems(n);var it=[],its=nmGeList(A.slot).items||[],od=A.sd==='f'?'e':'f';
+  var en=nmAllAt(H,A.sd==='f'?'e':'f'),pd=A.paDone;NM_ADV=null;if(nmOpenMenuAt(b)){if(en.length){if(en.some(function(e){return e.grp&&!e.veh&&!e.gun;}))nmCCOpen(b);else if(en.some(function(e){return e.veh;})){nmCvOpen(b,A.sd);if(pd&&NM_CV){Object.keys(pd).forEach(function(k){if(pd[k].ok){NM_CV.pa[k]=pd[k];NM_CV.use[k]=true;}});try{NM_RM_SUB='ccv';btRmReopen(b);}catch(e){}}}}}}
+function nmRmAdvItems(n){var A=NM_ADV;if(!A)return nmRMenuItems(n);var it=[],its=nmGeList(A.slot).items||[],od=A.sd==='f'?'e':'f';if(A.pa&&window.NM_ADVPA!==0)return nmAdvPaItems(n);
   it.push({ic:'back',t:'← 戻る',sub:'突撃',f:"NM_ADV=null;btRmReopen("+n+")"});it.push({sep:1});
   var bad=its.filter(function(x){return x.broken||x.pinned;});it.push({ic:'move',t:nmGrpLbl(A.slot)+'の突撃(1ヘクス)',sub:(bad.length?'<span style="color:#ffb040">混乱・PINのユニット('+bad.map(function(x){return x.label;}).join('・')+')は突撃できません(編成を分けてください)。</span>':'')+'全MFが要る地形へはCXになる場合あり'});
   BTG.nodes[A.n].nb.forEach(function(b){var ic=btInfCost(A.n,b),N=BTG.nodes[b];if(!ic)return;var en=nmAllAt(nmHexOfNode(b),od);
-    it.push({ic:en.length?'fire':'move',t:N.nm+'　'+btTerrJP(N.terr)+(en.length?'　<span style="color:#ff6060">敵: '+en.map(function(e){return nmMfTgtName(e);}).join('・')+' → 白兵戦</span>':''),sub:ic.c+'MF'+(ic.c>=4?'(CXの可能性)':''),f:"nmAdvGo("+n+","+b+")"});});
+    it.push({ic:en.length?'fire':'move',t:N.nm+'　'+btTerrJP(N.terr)+(en.length?'　<span style="color:#ff6060">敵: '+en.map(function(e){return nmMfTgtName(e);}).join('・')+' → 白兵戦</span>':''),sub:ic.c+'MF'+(ic.c>=4?'(CXの可能性)':'')+(window.NM_ADVPA!==0&&en.some(function(e){return e.veh;})?'　<span style="color:#ffd070">敵の車両 → 先にPAATC</span>':''),f:(window.NM_ADVPA!==0&&en.some(function(e){return e.veh;}))?"NM_ADV.pa={b:"+b+",r:{}};NM_RM_SUB='adv';btRmReopen("+n+")":"nmAdvGo("+n+","+b+")"});});
   return it;}
 function nmVicHexes(noArrow){var c=curScen(),v=c&&c.vicHexes;if(!v)return [];var A=Array.isArray(v)?v:[v],o=[];A.forEach(function(v1){if(!v1||!v1.hexes)return;v1.hexes.forEach(function(h){if(noArrow&&(v1.arrowHexes||[]).indexOf(h)>=0)return;var nm=(v1.board||'')+h,n=(typeof BTG!=='undefined'&&BTG&&BTG.nodes)?BTG.nodes.findIndex(function(x){return x.nm===nm;}):-1;o.push({h:h,nm:nm,n:n});});});return o;} /* v1674: 複数の盤(S51 の配列)にも対応・脱出の矢印ヘクスは支配に数えない */
 function nmVicCtrl(k,sd){var sc=S.scen&&S.scen.sel;if(!S.nmVicCtrl)S.nmVicCtrl={};if(!S.nmVicCtrl[sc])S.nmVicCtrl[sc]={};if(sd===undefined)return S.nmVicCtrl[sc][k]||null;if(sd)S.nmVicCtrl[sc][k]=sd;else delete S.nmVicCtrl[sc][k];try{saveState();}catch(e){}}
