@@ -37191,7 +37191,8 @@ function nmRmBuildB(n,U,X2){
   var th=nmMuTiles(T); /* 基本画像のタイル(右クリックと同じ) */
   var uo=nmRmUOpen(),xo=nmRmXOpen(),top=[head,{html:th}];
   try{var H0=NM_RM_HEX,e0=window.NM_BQ_FORCE||nmAllAt(H0,'f')[0]||nmAllAt(H0,'e')[0],s0=window.NM_BQ_FORCE?(nmAllAt(H0,'f').indexOf(window.NM_BQ_FORCE)>=0?'f':'e'):nmAllAt(H0,'f').length?'f':'e';if(e0&&e0.grp&&!e0.veh&&!e0.gun){top=top.concat(nmGrpStRows(n,s0,e0,'B'));try{top=top.concat(nmLtmRows(n,s0,e0));}catch(e){console.log('ltm',e);}}}catch(e){console.log('grpst',e);}
-  if(rest.length&&window.NM_RM_NOFOLD!==false){top=top.concat(rest);} /* sample-rmst(ダルマ指示「赤枠部分無くして状態は常に表示」): 「▼ 状態・操作 タップで閉じる」の見出しを出さず、中身を常に表示 */
+  if(rest.length&&window.NM_RM_NOFOLD!==false){top=top.concat(rest);}
+  if(window.NM_FIREDTOP!==0){try{var fi=-1;top.forEach(function(x,i){if(fi<0&&i>1&&x&&x.row&&/射撃済/.test(String(x.t||'').replace(/<[^>]*>/g,'')))fi=i;});if(fi>2){var fx=top.splice(fi,1)[0];top.splice(2,0,fx);}}catch(e){}} /* sample-need(ダルマ「射撃済みをユニットの状態の上に表示」): 射撃済の行を大きなボタンのすぐ下(状態の上)へ。NM_FIREDTOP=0で戻る */ /* sample-rmst(ダルマ指示「赤枠部分無くして状態は常に表示」): 「▼ 状態・操作 タップで閉じる」の見出しを出さず、中身を常に表示 */
   else if(rest.length){top.push({ic:'sel',t:(uo?'▾ ':'▸ ')+'状態・操作',sub:uo?'タップで閉じる':'状態・操作するユニット・MG・煙幕手榴弾・回復など',f:"nmRmUFold("+n+")"});if(uo)top=top.concat(rest);}
   var hx=hexIt,hexL=[]; /* 残骸・煙幕・マークは削除(ダルマ指示) */
   if(hx.length){hexL.push({ic:'hex',t:(xo?'▾ ':'▸ ')+'ヘクス',sub:xo?'タップで閉じる':'配置など',f:"nmRmXFold("+n+")"});if(xo)hexL=hexL.concat(hx);}
@@ -37356,7 +37357,7 @@ function nmUnitMenu(it,H,n,sd){
     if(!NM_MOVE){it.push({ic:'move',t:'このカウンターを移動',sub:'種類を選ぶと開始。1ヘクスずつタップでマーカーが進む(MFを数える)。「ここで止まる」で確定'});it.push({row:1,ic:'',t:'',btns:NM_IM_OPT.map(function(o){return [o[1],"nmMvStartIm("+n+",'"+sd+"','"+o[0]+"')"];})});} /* v450 / v525: 移動・警戒移動・急速移動 */
     it.push({ic:'hex',t:nmGrpLbl(eh.grp)+'を編集',sub:'ユニットを加える・外す(射撃タブの編成'+eh.grp+'も同じ内容になる)',f:"nmGeOpen("+n+",'"+sd+"','"+eh.grp+"')"}); /* v1413(ダルマ指示「〜を編集を回復の上に表示」) */
     if(nmLwList(eh).length||nmPfWep(nmGeList(eh.grp).nat))/* sample-lwtop(ダルマ「回復ボタンの上に軽対戦車兵器・機関銃で攻撃にする」) */ it.push({ic:'fire',t:'軽対戦車兵器'+(nmLwList(eh).some(function(x){return x.mg;})?'・機関銃':'')+'で攻撃',sub:(nmLwList(eh).map(function(x){return x.w.lbl;}).join('・')||'PFはこのシナリオでは使わない設定')+'　車両・建物内の歩兵へ',f:"nmLwOpen("+n+",'"+sd+"')"}); /* v417 / v431 */
-    var nbk=nmGeList(eh.grp).items.filter(function(x){return x.broken;}).length;it.push({ic:'sel',t:nbk?'回復(混乱'+nbk+')':'回復',sub:nbk?'混乱しているユニットの回復。指揮官回復・自己回復をダイスで':'混乱しているユニットはいません(この部隊の回復パネル)',f:"nmRlOpen("+n+",'"+sd+"')"}); /* v416 → v1439(ダルマ「回復を追加」→ rlm2_1): 混乱がなくても出す。開くのはこの部隊の回復パネル */
+    var nbk=nmGeList(eh.grp).items.filter(function(x){return x.broken;}).length;if(nbk||window.NM_NEED===0)it.push({ic:'sel',t:nbk?'回復(混乱'+nbk+')':'回復',sub:nbk?'混乱しているユニットの回復。指揮官回復・自己回復をダイスで':'混乱しているユニットはいません(この部隊の回復パネル)',f:"nmRlOpen("+n+",'"+sd+"')"}); /* v416 → v1439(ダルマ「回復を追加」→ rlm2_1): 混乱がなくても出す。開くのはこの部隊の回復パネル */
     if(window.NM_MCQ_ON!==0)it.push({ic:'sel',t:'士気チェック(MC・PTC)',sub:'攻撃の結果と別に振る時(指揮官がやられた後のMC・手でかけるPTCなど)',f:"NM_MCQ={sd:'"+sd+"',slot:'"+eh.grp+"',r:null,k:Date.now()};NM_RM_SUB='mcq';btRmReopen("+n+")"}); /* sample-mcq */
     if(nbk)it.push({ic:'move',t:'潰走(混乱'+nbk+')',sub:'混乱したユニットを林・建物へ(6MF)。潰走義務・阻止の士気チェック・潰走できない時の除去',f:"nmRtmStartAt("+n+",'"+sd+"')"}); /* v430 → v947: 地図表示で */
     var hasDc=!!eh.dcPlaced;try{hasDc=hasDc||nmSuDcList(eh.grp).length>0;}catch(e){hasDc=true;}if(hasDc)it.push({ic:'fire',t:eh.dcPlaced?'爆薬(DC)を爆発させる → '+BTG.nodes[eh.dcPlaced.n].nm:'爆薬(DC)を配置',sub:eh.dcPlaced?'AFPh(前進射撃フェイズ): X#未満で30FP(TEM)':'隣接ヘクスへ設置(DCを持つ統制状態の分隊)',f:"nmDcOpen("+n+",'"+sd+"')"}); /* v430 */
@@ -37367,7 +37368,10 @@ function nmUnitMenu(it,H,n,sd){
     if((eh.swMal||[]).length)it.push({ic:'fire',t:'SWの修理(故障'+eh.swMal.length+')',sub:eh.swMal.map(function(m){return nmSwMalName(m.uid);}).join('・')+'　dr≦R#で修理・dr6で除去',f:"nmSrOpen("+n+",'"+sd+"','"+eh.grp+"')"}); /* v425 */
     if(window.NM_UACT!==0){try{ /* sample-unitact(ダルマ「爆薬 白兵戦 火炎放射器(火炎放射器所持時表示) 追加」) */
       var ccOk=false;try{ccOk=nmCCSides(nmHexOfNode(n)).ok;}catch(e){}
-      it.push({uact:1,ic:'fire',t:'白兵戦',sub:ccOk?'このヘクスに敵がいる。両方が同時に攻撃':'同じヘクスに敵がいる時にできます(突撃フェイズで敵のヘクスへ1ヘクス)',f:ccOk?"nmCCOpen("+n+")":"nmAdvOpen("+n+",'"+sd+"')"});
+      var cvOk=false;try{cvOk=nmAllAt(nmHexOfNode(n),sd==='f'?'e':'f').some(function(x){return x.veh;});}catch(e){}
+      if(window.NM_NEED===0)it.push({uact:1,ic:'fire',t:'白兵戦',sub:ccOk?'このヘクスに敵がいる。両方が同時に攻撃':'同じヘクスに敵がいる時にできます(突撃フェイズで敵のヘクスへ1ヘクス)',f:ccOk?"nmCCOpen("+n+")":"nmAdvOpen("+n+",'"+sd+"')"});
+      else if(ccOk)it.push({uact:1,ic:'fire',t:'白兵戦',sub:'このヘクスに敵がいる。両方が同時に攻撃',f:"nmCCOpen("+n+")"});
+      else if(cvOk)it.push({uact:1,ic:'fire',t:'白兵戦(車両を攻撃)',sub:'このヘクスに敵の車両がいる。分隊・半分隊は先にPAATC',f:"nmCvOpen("+n+",'"+sd+"')"}); /* sample-need(ダルマ「白兵戦 ボグ判定 修理 回復 必要な時に表示させる」): 敵がいる時だけ。NM_NEED=0で前の表示 */
     }catch(e){console.log('uact',e);}}
     it.push({ic:'smoke',t:'煙幕手榴弾',sub:'自ヘクスか隣接ヘクスに煙幕を配置(dr ≦ 煙幕指数)',f:"nmSgOpen("+n+",'"+sd+"')"}); /* v418 */
     it.push({ic:'fire',t:'ここから攻撃する(射撃)',sub:nmGrpLbl(eh.grp)+'で'+(sd==='f'?'敵':'自軍')+'のマーカーを攻撃する。射撃タブと同じ計算でダイスまで',f:"nmMfOpen("+n+",'"+sd+"','"+eh.grp+"')"}); /* v403 */
@@ -40431,7 +40435,7 @@ var NM_VS=null;
 function nmVehRows(it,n,sd,eh,ev){var st=eh.st||{},R=(NM_VS&&NM_VS.eh===eh)?NM_VS:null;
   if(st.shock||st.uk)it.push({row:1,cmp:1,ic:'sel',t:(st.uk?'UKの回復':'ショックの回復')+' dr',btns:[['振る',"nmVsShock("+n+",'"+sd+"',0)"]].concat([1,2,3,4,5,6].map(function(v){return [String(v),"nmVsShock("+n+",'"+sd+"',"+v+")"];}))});
   if(!st.imm){if(st.bog)it.push({row:1,ic:'move',t:'ボグ解消'+(st.mired?'(Mired+1)':''),btns:[['DRを振る',"nmVsUnbog("+n+",'"+sd+"')"]]});
-    else it.push({ic:'move',t:'ボグ判定',sub:'林・建物などに入った時(DR≧12でボグ)',f:"nmVsBogOpen("+n+",'"+sd+"')"});}
+    else if(window.NM_NEED===0||/Woods|Building|Multiple|Fortified|Rubble|Stone|Wooden/.test(String((BTG.nodes[n]||{}).terr||'')))it.push({ic:'move',t:'ボグ判定',sub:'林・建物などに入った時(DR≧12でボグ)',f:"nmVsBogOpen("+n+",'"+sd+"')"});} /* sample-need: 林・建物などのヘクスにいる時だけ(ボグ中は「ボグ解消」) */
   if(ev&&ev.breakdownDR!=null&&!st.imm)it.push({row:1,ic:'move',t:'機械的信頼性(DR≧'+ev.breakdownDR+')',btns:[['DRを振る',"nmVsMr("+n+",'"+sd+"')"]]});
   if(R&&R.t)it.push({ic:'info',t:'<span style="color:'+R.c+'">'+R.t+'</span>'});}
 function nmVsSet(eh,t,c){NM_VS={eh:eh,t:t,c:c};try{logResult(function(){return {tabLbl:'MAP 車両',text:t,color:c,detail:null};});}catch(e){}try{saveState();}catch(e){}Draw();}
@@ -42544,7 +42548,7 @@ function nmRmMoreTog(n){NM_RM_MORE=!NM_RM_MORE;try{localStorage.setItem('nmRmMor
   var t=function(x){return x&&typeof x.t==='string'?x.t.replace(/<[^>]*>/g,''):'';};
   if(!it.some(function(x){return t(x)==='撃破(残骸にする)';}))return it;
   var SH=window.NM_RMSHOW!==0; /* v1730(ダルマ「ボグ判定 修理 残骸 を表示にする」): ボグ判定・修理・撃破(残骸)は「その他」に畳まず常に出す。修理(主砲・機関銃)の行を追加。NM_RMSHOW=0で戻る */
-   if(SH){var wi=-1;it.forEach(function(x,i){if(t(x)==='撃破(残骸にする)')wi=i;});var wm=wi>=0&&String(it[wi].f||'').match(/nmStWreck\((\d+),'(\w)'\)/);if(wm&&!it.some(function(x){return /^修理/.test(t(x));}))it.splice(wi,0,{ic:'fire',t:'修理(主砲・機関銃)',sub:'故障した主砲・機関銃をdrで修理(回復フェイズ)',f:"NM_HQFROM=0;nmRvOpen("+wm[1]+",'"+wm[2]+"')"});}
+   if(SH){var wi=-1;it.forEach(function(x,i){if(t(x)==='撃破(残骸にする)')wi=i;});var wm=wi>=0&&String(it[wi].f||'').match(/nmStWreck\((\d+),'(\w)'\)/);var needR=true;try{if(wm&&window.NM_NEED!==0){var veh=nmUnitAt(NM_RM_HEX,wm[2]),vst=(veh&&veh.st)||{},ms=(veh&&veh.mgSt)||{};needR=!!(vst.mal||Object.keys(ms).some(function(k){return ms[k]==='mal';}));}}catch(e){} /* sample-need: 主砲か機関銃が故障の時だけ */if(wm&&needR&&!it.some(function(x){return /^修理/.test(t(x));}))it.splice(wi,0,{ic:'fire',t:'修理(主砲・機関銃)',sub:'故障した主砲・機関銃をdrで修理(回復フェイズ)',f:"NM_HQFROM=0;nmRvOpen("+wm[1]+",'"+wm[2]+"')"});}
    var fold=function(x){var s=t(x);if(SH&&(s==='ボグ判定'||/^ボグ解消/.test(s)||s==='撃破(残骸にする)'||/^修理/.test(s)))return false;return /^煙幕手榴弾\(/.test(s)||s==='ボグ判定'||/^ボグ解消/.test(s)||s==='撃破(残骸にする)'||/^機械的信頼性/.test(s)||/^このヘクスの.*(を外す|を取り消す)$/.test(s);};
   var keep=[],more=[],pos=-1;it.forEach(function(x){if(fold(x)){if(pos<0)pos=keep.length;more.push(x);}else keep.push(x);});if(!more.length)return it;
   var tg={ic:'info',t:(NM_RM_MORE?'▲ その他を閉じる':'▼ その他')+(NM_RM_MORE?'':(SH?'(煙幕・信頼性・配置の取り消し)':'(煙幕・ボグ・撃破・信頼性・配置の取り消し)')),f:"nmRmMoreTog("+n+")"};
