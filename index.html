@@ -36905,10 +36905,10 @@ function nmAbRMoveA(e){if(!S_LOS.pxA||document.getElementById('nmIj'))return fal
   var near=function(p){return p&&Math.abs(hx.gx-p.x)<6&&Math.abs(hx.gy-p.y)<6;};if(near(S_LOS.pxA)){nmLosOff();return true;} /* v1591(ダルマ「A地点を右クリックでAB判定終了」) */if(near(S_LOS.pxB))return false;
   try{nmBkSnap('A地点の変更');}catch(x){}try{losSaveMapScroll();}catch(x){}var y0=window.pageYOffset||0;S_LOS.pxA={x:hx.gx,y:hx.gy};S_LOS.result=null;S_LOS._abLastTapPos=null;NM_ABBD_X=null;try{gunAcqReset();}catch(x){}try{saveState();}catch(x){}if(S_LOS.pxB)LosRunPixel();else Draw();window.scrollTo(0,y0);return true;}
 function nmRClick(e,lp,full){
-  var hx=losHexAtClient(e.clientX,e.clientY);if(!hx)return;NM_FACE=null;NM_SEL_EH=null;nmFtSelAt(hx);
+  var hx=losHexAtClient(e.clientX,e.clientY);if(!hx)return;NM_FACE=null;NM_SEL_EH=null;nmFtSelAt(hx);var cyc=window.NM_HEXSW!==0?nmHexSelCycle(hx):null;
   NM_RM_HEX=hx;BT_RM_XY={x:e.clientX,y:e.clientY};
   if(!btGraphReady())btToast('マップを準備しています…');
-  btEnsureGraph().then(function(){var n=btNodeOf(hx.boardId,hx.col,hx.row);NM_RM_HEX.n=(n==null?-1:n);window.NM_RQ=0; /* v1188(ダルマ指示「左右クリックを同じにする」→両方とも今の左クリックのメニュー): 右クリックの短いメニュー(v1170)はやめる */try{btRMenu(NM_RM_HEX.n,lp);}finally{window.NM_RQ=0;}}).catch(function(){btToast('マップを準備できませんでした');});
+  btEnsureGraph().then(function(){var n=btNodeOf(hx.boardId,hx.col,hx.row);NM_RM_HEX.n=(n==null?-1:n);window.NM_RQ=0; /* v1188(ダルマ指示「左右クリックを同じにする」→両方とも今の左クリックのメニュー): 右クリックの短いメニュー(v1170)はやめる */try{if(cyc){NM_SEL_EH=cyc.eh;NM_FT_SEL=cyc.eh;NM_UNIT1=cyc.sd;}btRMenu(NM_RM_HEX.n,lp);}finally{window.NM_RQ=0;}}).catch(function(){btToast('マップを準備できませんでした');});
 }
 function nmOwnSide(){try{var k=nmMyNatNow();return k?nmSuSide(k):'';}catch(e){return '';}} /* v1527(ダルマ「自軍を最初から選んだ状態に」): このiPadの国の側(f/e)。分からなければ '' */
 function nmEmptyPlOpen(e){var hx=losHexAtClient(e.clientX,e.clientY);if(!hx)return;NM_FACE=null;NM_SEL_EH=null;try{nmFtSelAt(hx);}catch(x){}NM_RM_HEX=hx;BT_RM_XY={x:e.clientX,y:e.clientY};if(!btGraphReady())btToast('マップを準備しています…');
@@ -46771,7 +46771,7 @@ function btRMenu(n,lp){ // lp=長押しで開いた(指を離した直後のク�
   var held=!!lp,relT=0;
   if(lp){var rel=function(){held=false;relT=Date.now();window.removeEventListener('touchend',rel,true);window.removeEventListener('mouseup',rel,true);window.removeEventListener('pointerup',rel,true);};
     window.addEventListener('touchend',rel,true);window.addEventListener('mouseup',rel,true);window.addEventListener('pointerup',rel,true);}
-  el.onclick=function(e){if(e.target!==el)return;if(held||Date.now()-relT<400)return;if(window.NM_FASTTAP!==false&&Date.now()-(window.NM_RM_REOPEN_AT||0)<1200)return; /* v1668(ダルマ「ダイス入力を素早く入力するとスポット判定のはじめの画面に戻る」): 開き直した直後(1.2秒)は、外側のタップで閉じない。ダイスを続けて押すと、描き直しの間のタップがパネルの外に当たり、閉じてステップ1へ戻っていた */if(typeof nmDblCheck==='function'&&e.clientX!=null&&S.tab==='los'&&nmDblCheck(e.clientX,e.clientY))return; /* v435: メニューを開いた直後の2回目のタップ=ダブルクリック */BtRmClose();};
+  el.onclick=function(e){if(e.target!==el)return;if(held||Date.now()-relT<400)return;if(window.NM_FASTTAP!==false&&Date.now()-(window.NM_RM_REOPEN_AT||0)<1200)return; /* v1668(ダルマ「ダイス入力を素早く入力するとスポット判定のはじめの画面に戻る」): 開き直した直後(1.2秒)は、外側のタップで閉じない。ダイスを続けて押すと、描き直しの間のタップがパネルの外に当たり、閉じてステップ1へ戻っていた */if(typeof nmDblCheck==='function'&&e.clientX!=null&&S.tab==='los'&&nmDblCheck(e.clientX,e.clientY))return; /* v435: メニューを開いた直後の2回目のタップ=ダブルクリック */try{if(window.NM_HEXSW!==0&&e.clientX!=null&&S.tab==='los'&&NM_RM_HEX){var th=losHexAtClient(e.clientX,e.clientY);if(th&&nmHexKey(th)===nmHexKey(NM_RM_HEX)&&nmHexAllEh(th).length>1){var cy=nmHexSelCycle(th)||nmHexSelCycle(th);if(cy){var n0=NM_RM_HEX.n;NM_SEL_EH=cy.eh;NM_FT_SEL=cy.eh;NM_UNIT1=cy.sd;btRmReopen(n0);try{Draw();}catch(x){}}return;}}}catch(x){console.log('hexsw',x);} /* sample-selsw: 同じヘクスをもう一度タップ=次のカウンター */BtRmClose();};
   el.addEventListener('click',function(e){if(e.target!==el&&(held||Date.now()-relT<250)){e.stopPropagation();e.preventDefault();}},true); // 長押しを離した直後のクリックで項目が押されないように
   el.oncontextmenu=function(e){e.preventDefault();BtRmClose();return false;};
   /* v578(ダルマ指示「ポップアップ表示中もマップを移動できるようにする」): メニューの外をドラッグ(指・マウス)/2本指スクロール/ホイールで地図を動かす。動かさずに離した時だけ従来どおり閉じる */
@@ -48931,8 +48931,28 @@ function nmPlainMarkSVG(sd,d,eh){
   }
   return h+'</g>';
 }
+/* sample-selsw(ダルマ「選択を変更できない」→「両方」): カウンターが2つ以上あるヘクス。
+   A=同じヘクスをもう一度タップすると次のカウンターへ(そのカウンターのメニュー)。B=メニューの一番上にそのヘクスのカウンターの絵を並べ、押すと切り替え。
+   選んでいるカウンターは地図で前に出して金の枠+「選択中」。NM_HEXSW=0で前の動き */
+var NM_HEXSEL=null;
+function nmHexAllEh(H){var o=[];['f','e'].forEach(function(sd){nmAllAt(H,sd).forEach(function(e){o.push({eh:e,sd:sd});});});return o;}
+function nmHexKey(H){return H.boardId+':'+H.col+':'+H.row;}
+function nmHexSelCycle(hx){var L=nmHexAllEh(hx),k=nmHexKey(hx),P=NM_HEXSEL;if(L.length<2){NM_HEXSEL=null;return null;}
+  if(!P||P.k!==k||Date.now()-P.t>60000){NM_HEXSEL={k:k,t:Date.now(),eh:null,sd:null};return null;}
+  var i=-1;L.forEach(function(x,j){if(x.eh===P.eh)i=j;});var nx=L[(i+1)%L.length];NM_HEXSEL={k:k,t:Date.now(),eh:nx.eh,sd:nx.sd};return nx;}
+function nmHexSelPick(n,i){var H=NM_RM_HEX;if(!H)return;var L=nmHexAllEh(H),x=L[i];if(!x)return;NM_HEXSEL={k:nmHexKey(H),t:Date.now(),eh:x.eh,sd:x.sd};NM_SEL_EH=x.eh;NM_FT_SEL=x.eh;NM_UNIT1=x.sd;btRmReopen(n);try{Draw();}catch(e){}}
+function nmHexSelAll(n){var H=NM_RM_HEX;if(H)NM_HEXSEL={k:nmHexKey(H),t:Date.now(),eh:null,sd:null};NM_SEL_EH=null;btRmReopen(n);try{Draw();}catch(e){}}
+function nmHexSelChips(n){var H=NM_RM_HEX;if(!H)return null;var L=nmHexAllEh(H);if(L.length<2)return null;var cur=NM_HEXSEL&&NM_HEXSEL.k===nmHexKey(H)?NM_HEXSEL.eh:null;
+  var chip=function(x,i){var e=x.eh,L0=NM_SIDE_LBL[x.sd],v=e.veh?nmAfv(e.veh):null,g=(!v&&e.gun)?nmGun(e.gun):null,src=v?nmVaslSrc(v.id):g?nmVaslSrc(g.id):e.grp?(nmGrpSrcs(e.grp,1)[0]||null):null,nm=v?nmAfvName(v):g?nmGunName(g):e.grp?nmGrpLbl(e.grp):L0.mk,on=cur===e;
+    return '<button onclick="event.stopPropagation();nmHexSelPick('+n+','+i+')" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;border-radius:10px;cursor:pointer;font:inherit;background:'+(on?'#2a2412':'#141820')+';border:2px solid '+(on?'#ffd24a':L0.col+'66')+';color:#e8eef4;min-width:70px">'+(src?'<img src="'+src+'" style="width:44px;height:44px;display:block;border-radius:4px">':'<span style="width:44px;height:44px;display:flex;align-items:center;justify-content:center">?</span>')+'<span style="font-size:11px;line-height:1.2;max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span style="color:'+L0.col+'">'+L0.nm+'</span> '+nm+'</span></button>';};
+  return {html:'<div style="flex:1 1 100%;width:100%;margin:2px 4px 6px"><div style="font-size:12px;color:#8fa6bd;margin-bottom:4px">'+T('このヘクスのカウンター(押すと切り替え・ヘクスをもう一度タップでも次へ)')+'</div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:stretch">'+L.map(chip).join('')+'<button onclick="event.stopPropagation();nmHexSelAll('+n+')" style="padding:6px 10px;border-radius:10px;cursor:pointer;font:inherit;font-size:12px;background:'+(cur?'#141820':'#2a2412')+';border:2px solid '+(cur?'#3a4250':'#ffd24a')+';color:#cfd6df">'+T('全部')+'</button></div></div>'};}
+(function(){var o=nmRMenuItems;nmRMenuItems=function(n){var sub=NM_RM_SUB,it=o.apply(this,arguments);if(window.NM_HEXSW===0)return it;try{if(sub&&sub!=='unit1')return it;var c=nmHexSelChips(n);if(!c)return it;
+  if(!sub){var P=NM_HEXSEL,H0=NM_RM_HEX;if(P&&P.eh&&H0&&P.k===nmHexKey(H0)&&nmAllAt(H0,P.sd).indexOf(P.eh)>=0){NM_SEL_EH=P.eh;NM_UNIT1=P.sd;sub='unit1';}}
+  if(sub==='unit1'){var H=NM_RM_HEX,eh=NM_SEL_EH,sd=NM_UNIT1;if(eh){var u=[];nmUnitMenu(u,H,n,sd);window.NM_BQ_FORCE=eh;var BQ=null;try{BQ=nmRmBuildB(n,u,[]);}catch(e){console.log('selswB',e);}window.NM_BQ_FORCE=null;if(BQ){window.NM_MU_F=1;return [{sep:1,lbl:'ユニット(移動・行動・配置・消去)'},c].concat(BQ.top);}}
+    if(it[0]&&it[0].ic==='back'){it[0]=Object.assign({},it[0],{f:"nmHexSelAll("+n+")",sub:T('このヘクスの全部のメニュー')});}var at=(it[1]&&it[1].sep)?2:1;it.splice(at,0,c);}
+  else{var j=(it[0]&&it[0].sep)?1:0;it.splice(j,0,c);}}catch(e){console.log('hexsel',e);}return it;};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
-function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:'移動中'};}catch(e){}return null;}
+function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
 /* v1630(ダルマ「全て実施」): 砲のカウンターの下に操作する兵(乗員=緑・非正規=橙・なし=赤)。NM_GUNOPLBL=0 で消す */
 function nmGunOpSVG(dl){if(window.NM_GUNOPLBL===0)return '';var h='';[['f',S_LOS.friendHexes||[]],['e',S_LOS.enemyHexes||[]]].forEach(function(P){P[1].forEach(function(eh){if(!eh.gun)return;var M=null,GP=null;try{M=nmGunMan(eh);GP=nmGunPen(eh);}catch(e){}var lb,col;if(eh.nqSel!=null){lb=eh.nqSel===1?'非正規':'乗員';col=eh.nqSel===1?'#ffa040':'#4fd08a';}else if(!M){return;}else if(M.missing){lb='操作なし';col='#ff6060';}else{lb=(M.crew?'乗員':'非正規');col=M.crew?'#4fd08a':'#ffa040';if(M.x&&M.x.broken){lb+='・混乱';col='#ff6060';}}
   var g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl);if(P[0]==='f'&&nmUnitAt(eh,'e'))d={x:d.x-8,y:d.y-8};if(P[0]==='e'&&nmUnitAt(eh,'f'))d={x:d.x+8,y:d.y+8};try{var so=nmStackOff(eh,P[0]);d={x:d.x+so.dx,y:d.y+so.dy};}catch(e){}
