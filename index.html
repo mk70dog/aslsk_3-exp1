@@ -40720,7 +40720,16 @@ function nmMvSync(){var M=NM_MOVE;if(!M||!M.live)return;if(!S_LOS.routeMode){NM_
   /* v611(バグ修正 ダルマ報告「移動で停止したら車両の方向が変わってしまった」): マーカーの向きは盤面ごとの番号。移動で動いた向き(経路の向き)をマーカーへ反映し、盤をまたいだら砲塔の向きも盤の回転差で変換する */
   try{if(M.eh.veh){if(ob0!==L.boardId&&M.eh.tca!=null)M.eh.tca=(((M.eh.tca+Math.round((losBoardRotById(ob0)-losBoardRotById(L.boardId))/60))%6)+6)%6;if(L.vca!=null)M.eh.facing=L.vca;}}catch(e){}}
 function nmMvUsed(){var rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||!rh.length)return 0;var L=rh[rh.length-1];return (L.moveCum!=null?L.moveCum:(S_LOS.route.totalCost||0))+((NM_MOVE&&NM_MOVE.extra)||0);} /* v831: 停止・発進のMPも使用に入れる */
-function nmMvEnd(mode){var M=NM_MOVE;if(!M)return;nmMvSync();var eh=M.eh,st=nmStOf(eh),u=nmMvUsed();
+/* sample-vehmv: 3.3.2 車両が止まる(移動を終える)時のチェック。①同じ陣営の車両(残骸でない)は1ヘクスに1台まで ②敵AFVのヘクスでは止まれない・Motionで終われない(入った時の位置から原DR5のTK/IFTで撃破・ショックにできる時だけ可) → 確認の窓。NM_VEHMV=0で出さない */
+function nmVehMarkersAt(b,c,r,ex){var o=[];[['f',S_LOS.friendHexes||[]],['e',S_LOS.enemyHexes||[]]].forEach(function(q){q[1].forEach(function(e){if(e&&e.veh&&!e.ijTmp&&!e.lwTmp&&!e.wreck&&e!==ex&&(typeof NM_MOVE==='undefined'||!NM_MOVE||e!==NM_MOVE.eh)&&e.boardId===b&&e.col===c&&e.row===r)o.push({sd:q[0],e:e});});});return o;}
+function nmVehEndIssues(M){if(!M||!M.eh||!M.eh.veh||window.NM_VEHMV===0)return [];var e=M.eh,L=nmVehMarkersAt(e.boardId,e.col,e.row,e),out=[];var own=L.filter(function(x){return x.sd===M.sd;}),en=L.filter(function(x){return x.sd!==M.sd;});
+  if(own.length)out.push({t:T('味方の車両がいるヘクス'),d:T('移動フェイズの終わりに、各陣営とも1ヘクスに残骸でない車両は1台まで(2台いたら1台を残骸に裏返す)')+'　('+own.map(function(x){return nmMfTgtName(x.e);}).join('・')+')'});
+  if(en.length)out.push({t:T('敵の車両がいるヘクス'),d:T('敵AFVのいるヘクスでは、自分から止まる・Motionで移動を終えることはできない。入った時の位置から、その敵AFVを原DR5のTK(またはIFT)で撃破・ショックにできる時だけ可(使い切りでない弾で)')+'　('+en.map(function(x){return nmMfTgtName(x.e);}).join('・')+')'});
+  return out;}
+function nmVehEndAsk(mode,L){var o=document.getElementById('nmVehEnd');if(o)o.remove();o=document.createElement('div');o.id='nmVehEnd';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#0008;display:flex;align-items:center;justify-content:center';o.onclick=function(ev){if(ev.target===o)o.remove();};
+  o.innerHTML='<div style="width:min(560px,92vw);background:#1b222c;border:2px solid #ffb040;border-radius:14px;padding:14px 16px;color:#e8eef4;font-family:AppFont,AppJP,sans-serif;box-shadow:0 10px 30px #000"><div style="font-size:17px;font-weight:900;color:#ffb040;margin-bottom:8px">⚠ '+T('ここで止まれるか確認(3.3.2)')+'</div>'+L.map(function(x){return '<div style="margin:6px 0;padding:8px 10px;border-radius:10px;background:#121822;border-left:4px solid #ffb040"><div style="font-size:15px;font-weight:800">'+x.t+'</div><div style="font-size:13px;color:#9fb2c8;margin-top:2px">'+x.d+'</div></div>';}).join('')
+    +'<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="b" style="margin:0;min-height:48px;padding:0 16px" onclick="document.getElementById(\'nmVehEnd\').remove()">'+T('戻る(移動を続ける)')+'</button><button class="b" style="margin:0;min-height:48px;padding:0 20px;font-weight:900;background:#7ec8e3!important;color:#08101a!important" onclick="document.getElementById(\'nmVehEnd\').remove();if(NM_MOVE)NM_MOVE.vwOk=1;nmMvEnd(\''+mode+'\')">'+T('このまま止まる')+'</button></div></div>';document.body.appendChild(o);}
+function nmMvEnd(mode){var M=NM_MOVE;if(!M)return;nmMvSync();var eh=M.eh,st=nmStOf(eh),u=nmMvUsed();if(!M.vwOk){try{nmMvSync();var VL=nmVehEndIssues(M);if(VL.length){nmVehEndAsk(mode||'',VL);return;}}catch(e){console.log('vehEnd',e);}}
   if(eh.veh){if(mode==='mot')st.mv='mot';else st.mv=u>3?4:(u>1?3:(u>0?1:0));}else if(u>0)st.mv=1;
   NM_MOVE=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e){}BtRmClose();Draw();
   btToast(eh.veh?('止まりました: '+(mode==='mot'?'Motion':(u+'MP使用'))):('止まりました: '+u+'MF使用'));}
@@ -53317,6 +53326,7 @@ function LosMapClick(ev){
       // 車両の追加コスト(SK1ルールブック「7.4 AFVの遮蔽効果と残骸」)。1個につき+1MP
       // (道路利用時+2MP)、林ヘクスならこのペナルティは2倍。
       var wreckCnt=isVeh?(S_LOS.wreckHexes[rtBoardId+':'+col+':'+row]||0):0;
+      if(isVeh&&window.NM_VEHMV!==0){try{wreckCnt+=nmVehMarkersAt(rtBoardId,col,row).length;}catch(e){}} /* sample-vehmv(ダルマ「車両が車両のいるヘクスに侵入はチェックしている？」): 3.3.2 残骸だけでなく地図の車両(味方・敵)も1台につき+1MP(道路の移動率+2・林で倍) */
       var wreckAddCost=0;
       if(wreckCnt>0){
         var perWreck=hasRoad?2:1;
