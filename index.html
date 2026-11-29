@@ -40562,7 +40562,7 @@ function nmVfEh(){var V=NM_VF;return V?nmUnitAt(nmHexOfNode(V.from),V.sd):null;}
 var NM_ADV=null;
 /* sample-adv(ダルマ「歩兵が車両のあるヘクスに突撃時にPAATC」→「実施」): 3.7 敵の車両のいるヘクスへ突撃するMMCは、動く前にPAATC(士気チェック・指揮官の修正・未熟兵など+1)。
    失敗したユニットはPINになり、元のヘクスに残る(別の部隊に分ける)。成功したユニットとSMCだけが入る。入った後の白兵戦(対車両)ではPAATC済みとして扱う。NM_ADVPA=0で前の動き */
-function nmAdvPaItems(n){var A=NM_ADV,P=A.pa,its=nmGeList(A.slot).items||[],N=BTG.nodes[P.b],od=A.sd==='f'?'e':'f',it=[];
+function nmAdvPaItems(n){var A=NM_ADV,P=A.pa,its=nmGeList(A.slot).items||[],N=BTG.nodes[P.b],od=A.sd==='f'?'e':'f',it=[];if(P.sel===undefined){var f0=its.filter(function(x){return x.kind!=='smc'&&!x.broken&&!x.pinned&&!P.r[x.pid];})[0];P.sel=f0?f0.pid:null;}
   it.push({ic:'back',t:'← 戻る',sub:'突撃するヘクスを選び直す',f:"NM_ADV.pa=null;NM_RM_SUB='adv';btRmReopen("+n+")"});it.push({sep:1});
   var vs=nmAllAt(nmHexOfNode(P.b),od).filter(function(e){return e.veh;}).map(function(e){return nmMfTgtName(e);}).join('・');
   it.push({ic:'fire',t:'<span>'+N.nm+'　<span style="color:#ff6060">'+T('敵の車両')+': '+vs+'</span></span>',sub:T('車両のいるヘクスへ突撃する分隊・半分隊は、動く前にPAATC(3.7)。失敗したユニットはPINになり、ここに残る。SMC(指揮官など)だけならPAATCは要らない')});
@@ -40571,7 +40571,12 @@ function nmAdvPaItems(n){var A=NM_ADV,P=A.pa,its=nmGeList(A.slot).items||[],N=BT
     var mor=nmMcUnitMor(x).mor||7,L=nmCvLdr(its,x),drm=(L?L.c:0)+nmCvPa1(x),tn=mor-drm,r=P.r[x.pid];
     var res=r?(r.ok?'<b style="color:#3ca878">'+T('成功')+'</b>':'<b style="color:#ff6060">'+T('失敗(PIN)')+'</b>')+(r.dr!=null?' DR'+r.dr+(r.drm?(r.drm>0?'+':'')+r.drm:''):''):'<span style="color:#ffd070">DR ≦ '+tn+' '+T('で成功')+'</span>';
     var ch='';try{ch=nmCtrChip(nmCtrUid(x.nat||nmGeList(A.slot).nat,x.label),36)||'';}catch(e){}
-    it.push({row:1,ic:'sel',t:'<span style="display:inline-flex;align-items:center;gap:8px">'+(ch||x.label)+'<span style="font-size:13px">'+res+'<br><span style="font-size:11px;color:#8fa6bd">'+T('士気')+mor+(L?' '+T('指揮官')+(L.c>0?'+':'')+L.c:'')+(nmCvPa1(x)?' +1':'')+'</span></span></span>',btns:[['🎲 '+T('振る'),"nmAdvPaRoll("+n+","+x.pid+",0)"],[(r&&r.ok?'✓':'')+T('成功'),"nmAdvPaRoll("+n+","+x.pid+",'ok')"],[(r&&!r.ok?'✓':'')+T('失敗'),"nmAdvPaRoll("+n+","+x.pid+",'ng')"]]});});
+    it.push({row:1,ic:'sel',t:'<span style="display:inline-flex;align-items:center;gap:8px">'+(ch||x.label)+'<span style="font-size:13px">'+res+'<br><span style="font-size:11px;color:#8fa6bd">'+T('士気')+mor+(L?' '+T('指揮官')+(L.c>0?'+':'')+L.c:'')+(nmCvPa1(x)?' +1':'')+'</span></span></span>',btns:(window.NM_ADVPAD!==0?[[(P.sel===x.pid?'✓':'')+T('ダイス'),"NM_ADV.pa.sel="+x.pid+";NM_ADV.pa.da=0;NM_ADV.pa.db=0;NM_RM_SUB='adv';btRmReopen("+n+")"]]:[]).concat([[(r&&r.ok?'✓':'')+T('成功'),"nmAdvPaRoll("+n+","+x.pid+",'ok')"],[(r&&!r.ok?'✓':'')+T('失敗'),"nmAdvPaRoll("+n+","+x.pid+",'ng')"]])});
+    if(window.NM_ADVPAD!==0&&P.sel===x.pid){ /* sample-advmap(ダルマ「ダイス入力判定を追加する」): 選んだユニットの PAATC を赤白のダイスで(他の判定と同じ。選ばなければ自動で振る) */
+      var dz=function(k,lb,c){var cur=P[k];return '<div style="display:grid;grid-template-columns:40px repeat(6,1fr);gap:5px;align-items:center;margin-top:6px"><span style="font-size:16px;font-weight:800;color:'+c+';text-align:center">'+T(lb)+'</span>'+[1,2,3,4,5,6].map(function(v){return '<button class="b'+(cur===v?' dsOn':'')+'" style="margin:0;height:48px;font-size:19px;font-weight:700;padding:0'+(cur===v?';outline:2px solid #ffd24a':'')+'" onclick="NM_ADV.pa.'+k+'=(NM_ADV.pa.'+k+'==='+v+'?0:'+v+');NM_RM_SUB=\'adv\';btRmReopen('+n+')">'+v+'</button>';}).join('')+'</div>';};
+      var sm=P.da&&P.db?P.da+P.db:0,pv=sm?'<div style="font-size:14px;margin-top:8px">'+T('赤')+P.da+'+'+T('白')+P.db+(drm?' '+(drm>0?'+':'')+drm:'')+' = <b style="font-size:18px">'+(sm+drm)+'</b> → '+(sm+drm<=mor?'<b style="color:#3ca878">'+T('成功')+'</b>':'<b style="color:#ff6060">'+T('失敗(PIN)')+'</b>')+'</div>':'';
+      it.push({html:'<div style="margin:4px 0 8px;padding:10px 12px;border-radius:12px;border:2px solid #c8a032;background:#121822"><div style="font-size:13px;color:#8fa6bd">'+x.label+' PAATC　'+T('士気')+mor+(drm?' DRM '+(drm>0?'+':'')+drm:'')+' → DR ≦ <b style="color:#ffd24a">'+tn+'</b> '+T('で成功')+'</div>'+dz('da','赤','#ff6060')+dz('db','白','#e8eef4')+pv+'<div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="b" style="margin:0;min-height:50px;padding:0 24px;font-size:16px;font-weight:900;background:var(--ljc,#7ec8e3)!important;color:#08101a!important" onclick="var q=NM_ADV.pa;var v=q.da&&q.db?q.da+q.db:0;q.sel=null;q.da=0;q.db=0;nmAdvPaRoll('+n+','+x.pid+',v)">🎲 '+T('判定する')+'</button></div></div>'});}
+  });
   var mm=its.filter(function(x){return x.kind!=='smc'&&!x.broken&&!(x.pinned&&!(P.r[x.pid]&&!P.r[x.pid].ok));}),left=mm.filter(function(x){return !P.r[x.pid];}),okU=its.filter(function(x){return !x.broken&&(x.kind==='smc'?!x.pinned:(P.r[x.pid]&&P.r[x.pid].ok));});
   it.push({sep:1});
   if(left.length)it.push({ic:'info',t:'<span style="color:#ffd070">'+T('まだPAATCをしていないユニット')+': '+left.map(function(x){return x.label;}).join('・')+'</span>'});
@@ -40580,21 +40585,36 @@ function nmAdvPaItems(n){var A=NM_ADV,P=A.pa,its=nmGeList(A.slot).items||[],N=BT
   return it;}
 function nmAdvPaRoll(n,pid,dr){var A=NM_ADV,P=A&&A.pa;if(!P)return;var its=nmGeList(A.slot).items||[],x=its.filter(function(q){return q.pid===pid;})[0];if(!x)return;
   var mor=nmMcUnitMor(x).mor||7,L=nmCvLdr(its,x),drm=(L?L.c:0)+nmCvPa1(x),ok;
-  if(dr==='ok')ok=true;else if(dr==='ng')ok=false;else{dr=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);ok=dr+drm<=mor;}
+  if(dr==='ok')ok=true;else if(dr==='ng')ok=false;else{if(!dr)dr=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);ok=dr+drm<=mor;}
   try{nmBkSnap('PAATC');}catch(e){}x.pinned=!ok;P.r[pid]={dr:typeof dr==='number'?dr:null,drm:drm,mor:mor,ok:ok};
   try{logResult(function(){return {tabLbl:'MAP PAATC(突撃)',text:x.label+(typeof dr==='number'?' DR'+dr+(drm?(drm>0?'+':'')+drm:'')+'='+(dr+drm):'')+' 士気'+mor+' → '+(ok?'成功':'失敗(PIN)'),color:ok?'#00aa55':'#cc3333',detail:null};});}catch(e){}
+  P.sel=undefined;P.da=0;P.db=0;
   try{nmStSave(A.slot);}catch(e){}NM_RM_SUB='adv';btRmReopen(n);}
 function nmAdvPaGo(n){var A=NM_ADV,P=A&&A.pa;if(!P)return;var its=nmGeList(A.slot).items||[],stay=its.filter(function(x){return x.broken||(x.kind!=='smc'&&!(P.r[x.pid]&&P.r[x.pid].ok))||(x.kind==='smc'&&x.pinned);});
   if(stay.length&&stay.length<its.length){var H=nmHexOfNode(A.n),eh=nmAllAt(H,A.sd).filter(function(e){return e.grp===A.slot;})[0],nat=nmGeList(A.slot).nat,nk=nmGeFreeSlot();
     if(eh&&nk){try{nmBkSnap('PAATC失敗で分ける');}catch(e){}try{nmGrpTagFreeze(nat);var TM=nmGrpTagMap(),t0=TM.t[A.slot]||'A';TM.t[A.slot]=t0.replace(/\+$/,'')+'1';TM.t[nk]=t0.replace(/\+$/,'')+'2';}catch(e){}
       stay.forEach(function(x){nmGeMoveUnit(A.slot,x.pid,nk,nat);});nmSideList(A.sd).push({boardId:eh.boardId,col:eh.col,row:eh.row,st:JSON.parse(JSON.stringify(eh.st||{})),grp:nk});try{nmDbg('PAATC失敗で分ける: '+nmGrpLbl(nk)+' はここに残る');}catch(e){}}}
   A.paDone=P.r;A.pa=null;nmAdvGo(n,P.b);}
+/* sample-advmap(ダルマ「マップで選択できるようにする」): 突撃の行き先を地図でタップ(入れる隣のヘクスを緑・敵のいるヘクスは赤の輪)。車両のいるヘクスは先にPAATCの画面へ。NM_ADVMAP=0で一覧だけ */
+function nmAdvMapPick(n){var A=NM_ADV;if(!A)return;var L=[];BTG.nodes[A.n].nb.forEach(function(b){if(btInfCost(A.n,b))L.push({tn:b});});var el=document.getElementById('btRm');if(el)el.style.visibility='hidden';
+  NM_PICK={kind:'adv',n:n,xy:BT_RM_XY,list:L,from:A.n,hexMode:1};nmPickBanner(true);Draw();}
+function nmAdvPickEnd(tn){var P=NM_PICK;if(!P)return;NM_PICK=null;nmPickBanner(false);var el=document.getElementById('btRm');if(el)el.style.visibility='';var A=NM_ADV;Draw();if(!A)return;
+  if(tn==null){NM_RM_SUB='adv';btRmReopen(P.n);return;}var od=A.sd==='f'?'e':'f',en=nmAllAt(nmHexOfNode(tn),od);
+  if(window.NM_ADVPA!==0&&en.some(function(e){return e.veh;})){A.pa={b:tn,r:{}};NM_RM_SUB='adv';btRmReopen(P.n);return;}nmAdvGo(P.n,tn);}
+(function(){var oT=nmPickTap;nmPickTap=function(cx,cy){var P=NM_PICK;if(!P||P.kind!=='adv')return oT.apply(this,arguments);var H=losHexAtClient(cx,cy),tn=H?btNodeOf(H.boardId,H.col,H.row):null,hit=null;if(tn!=null)P.list.forEach(function(x){if(x.tn===tn)hit=x;});
+  if(!hit){btToast(T('緑のヘクス(突撃で入れる隣のヘクス)をタップしてください'));return true;}nmAdvPickEnd(tn);return true;};
+  var oE=nmPickEnd;nmPickEnd=function(tn){var P=NM_PICK;if(P&&P.kind==='adv')return nmAdvPickEnd(tn);return oE.apply(this,arguments);};
+  var oB=nmPickBanner;nmPickBanner=function(on){var r=oB.apply(this,arguments);try{var P=NM_PICK,b=document.getElementById('nmPickBn');if(on&&P&&P.kind==='adv'&&b)b.firstChild.textContent=nmGrpLbl(NM_ADV.slot)+': '+T('突撃するヘクスをタップ');}catch(e){}return r;};
+  var oO=nmPickOverlaySVG;nmPickOverlaySVG=function(dl){var P=NM_PICK;if(!P||P.kind!=='adv')return oO.apply(this,arguments);var h=nmPickHexSVG(P,dl);
+    try{var od=NM_ADV.sd==='f'?'e':'f';P.list.forEach(function(x){var H=nmHexOfNode(x.tn);if(!nmAllAt(H,od).length)return;var g=losColRowToGlobalCanon(H.boardId,H.col,H.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dl);h+='<circle cx="'+d.x+'" cy="'+d.y+'" r="34" fill="none" stroke="#ff5050" stroke-width="5"><animate attributeName="stroke-opacity" values="1;.35;1" dur="1.2s" repeatCount="indefinite"/></circle>';});}catch(e){}
+    return h;};})();
 function nmAdvOpen(n,sd){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh||!eh.grp)return;NM_ADV={n:n,sd:sd,slot:eh.grp};NM_RM_SUB='adv';btRmReopen(n);}
 function nmAdvGo(n,b){var A=NM_ADV,eh=nmAllAt(nmHexOfNode(A.n),A.sd).filter(function(e){return e.grp===A.slot;})[0];if(!eh)return;nmBkSnap('突撃');var H=nmHexOfNode(b);eh.boardId=H.boardId;eh.col=H.col;eh.row=H.row;
   try{logResult(function(){return {tabLbl:'MAP 突撃',text:nmGrpLbl(A.slot)+' → '+BTG.nodes[b].nm,color:'#c8a032',detail:null};});}catch(e){}try{saveState();}catch(e){}Draw();
   var en=nmAllAt(H,A.sd==='f'?'e':'f'),pd=A.paDone;NM_ADV=null;if(nmOpenMenuAt(b)){if(en.length){if(en.some(function(e){return e.grp&&!e.veh&&!e.gun;}))nmCCOpen(b);else if(en.some(function(e){return e.veh;})){nmCvOpen(b,A.sd);if(pd&&NM_CV){Object.keys(pd).forEach(function(k){if(pd[k].ok){NM_CV.pa[k]=pd[k];NM_CV.use[k]=true;}});try{NM_RM_SUB='ccv';btRmReopen(b);}catch(e){}}}}}}
 function nmRmAdvItems(n){var A=NM_ADV;if(!A)return nmRMenuItems(n);var it=[],its=nmGeList(A.slot).items||[],od=A.sd==='f'?'e':'f';if(A.pa&&window.NM_ADVPA!==0)return nmAdvPaItems(n);
   it.push({ic:'back',t:'← 戻る',sub:'突撃',f:"NM_ADV=null;btRmReopen("+n+")"});it.push({sep:1});
+  if(window.NM_ADVMAP!==0)it.push({ic:'tgt',t:'<span style="color:#3ca878">'+T('地図で突撃するヘクスを選ぶ')+'</span>',sub:T('入れる隣のヘクスを緑に。タップで決める'),f:"nmAdvMapPick("+n+")"});
   var bad=its.filter(function(x){return x.broken||x.pinned;});it.push({ic:'move',t:nmGrpLbl(A.slot)+'の突撃(1ヘクス)',sub:(bad.length?'<span style="color:#ffb040">混乱・PINのユニット('+bad.map(function(x){return x.label;}).join('・')+')は突撃できません(編成を分けてください)。</span>':'')+'全MFが要る地形へはCXになる場合あり'});
   BTG.nodes[A.n].nb.forEach(function(b){var ic=btInfCost(A.n,b),N=BTG.nodes[b];if(!ic)return;var en=nmAllAt(nmHexOfNode(b),od);
     it.push({ic:en.length?'fire':'move',t:N.nm+'　'+btTerrJP(N.terr)+(en.length?'　<span style="color:#ff6060">敵: '+en.map(function(e){return nmMfTgtName(e);}).join('・')+' → 白兵戦</span>':''),sub:ic.c+'MF'+(ic.c>=4?'(CXの可能性)':'')+(window.NM_ADVPA!==0&&en.some(function(e){return e.veh;})?'　<span style="color:#ffd070">敵の車両 → 先にPAATC</span>':''),f:(window.NM_ADVPA!==0&&en.some(function(e){return e.veh;}))?"NM_ADV.pa={b:"+b+",r:{}};NM_RM_SUB='adv';btRmReopen("+n+")":"nmAdvGo("+n+","+b+")"});});
