@@ -37356,6 +37356,7 @@ function nmUnitMenu(it,H,n,sd){
     it.push({ic:'hex',t:nmGrpLbl(eh.grp)+'を編集',sub:'ユニットを加える・外す(射撃タブの編成'+eh.grp+'も同じ内容になる)',f:"nmGeOpen("+n+",'"+sd+"','"+eh.grp+"')"}); /* v1413(ダルマ指示「〜を編集を回復の上に表示」) */
     if(nmLwList(eh).length||nmPfWep(nmGeList(eh.grp).nat))/* sample-lwtop(ダルマ「回復ボタンの上に軽対戦車兵器・機関銃で攻撃にする」) */ it.push({ic:'fire',t:'軽対戦車兵器'+(nmLwList(eh).some(function(x){return x.mg;})?'・機関銃':'')+'で攻撃',sub:(nmLwList(eh).map(function(x){return x.w.lbl;}).join('・')||'PFはこのシナリオでは使わない設定')+'　車両・建物内の歩兵へ',f:"nmLwOpen("+n+",'"+sd+"')"}); /* v417 / v431 */
     var nbk=nmGeList(eh.grp).items.filter(function(x){return x.broken;}).length;it.push({ic:'sel',t:nbk?'回復(混乱'+nbk+')':'回復',sub:nbk?'混乱しているユニットの回復。指揮官回復・自己回復をダイスで':'混乱しているユニットはいません(この部隊の回復パネル)',f:"nmRlOpen("+n+",'"+sd+"')"}); /* v416 → v1439(ダルマ「回復を追加」→ rlm2_1): 混乱がなくても出す。開くのはこの部隊の回復パネル */
+    if(window.NM_MCQ_ON!==0)it.push({ic:'sel',t:'士気チェック(MC・PTC)',sub:'攻撃の結果と別に振る時(指揮官がやられた後のMC・手でかけるPTCなど)',f:"NM_MCQ={sd:'"+sd+"',slot:'"+eh.grp+"',r:null,k:Date.now()};NM_RM_SUB='mcq';btRmReopen("+n+")"}); /* sample-mcq */
     if(nbk)it.push({ic:'move',t:'潰走(混乱'+nbk+')',sub:'混乱したユニットを林・建物へ(6MF)。潰走義務・阻止の士気チェック・潰走できない時の除去',f:"nmRtmStartAt("+n+",'"+sd+"')"}); /* v430 → v947: 地図表示で */
     var hasDc=!!eh.dcPlaced;try{hasDc=hasDc||nmSuDcList(eh.grp).length>0;}catch(e){hasDc=true;}if(hasDc)it.push({ic:'fire',t:eh.dcPlaced?'爆薬(DC)を爆発させる → '+BTG.nodes[eh.dcPlaced.n].nm:'爆薬(DC)を配置',sub:eh.dcPlaced?'AFPh(前進射撃フェイズ): X#未満で30FP(TEM)':'隣接ヘクスへ設置(DCを持つ統制状態の分隊)',f:"nmDcOpen("+n+",'"+sd+"')"}); /* v430 */
     nmSxRow(it,n,sd,eh); /* v434 */
@@ -48952,6 +48953,17 @@ function nmHexSelChips(n){var H=NM_RM_HEX;if(!H)return null;var L=nmHexAllEh(H);
   if(sub==='unit1'){var H=NM_RM_HEX,eh=NM_SEL_EH,sd=NM_UNIT1;if(eh){var u=[];nmUnitMenu(u,H,n,sd);window.NM_BQ_FORCE=eh;var BQ=null;try{BQ=nmRmBuildB(n,u,[]);}catch(e){console.log('selswB',e);}window.NM_BQ_FORCE=null;if(BQ){window.NM_MU_F=1;return [{sep:1,lbl:'ユニット(移動・行動・配置・消去)'},c].concat(BQ.top);}}
     if(it[0]&&it[0].ic==='back'){it[0]=Object.assign({},it[0],{f:"nmHexSelAll("+n+")",sub:T('このヘクスの全部のメニュー')});}var at=(it[1]&&it[1].sep)?2:1;it.splice(at,0,c);}
   else{var j=(it[0]&&it[0].sep)?1:0;it.splice(j,0,c);}}catch(e){console.log('hexsel',e);}return it;};})();
+/* sample-mcq(ダルマ「マルチ判定なしに全てマップ上で」→サンプル): ユニットのメニューから単独の士気チェック(PTC・NMC・1〜4MC)。中身は射撃の結果の士気チェック(nmMcSection)と同じ。NM_MCQ_ON=0で出さない */
+var NM_MCQ=null;
+function nmMcqRe(n){NM_RM_SUB='mcq';btRmReopen(n);}
+function nmRmMcqItems(n){var Q=NM_MCQ,it=[];it.push({ic:'back',t:'← 戻る',sub:'士気チェック',f:"NM_MCQ=null;NM_MC=null;btRmReopen("+n+")"});it.push({sep:1});if(!Q)return it;
+  var eh=nmSideList(Q.sd).filter(function(e){return e.grp===Q.slot&&!e.veh&&!e.gun;})[0];if(!eh){it.push({ic:'info',t:'部隊が見つかりません'});return it;}
+  it.push({ic:'sel',t:'<span>'+nmGrpLbl(Q.slot)+'　'+(nmGrpText(Q.slot)||'')+'</span>',sub:'どの士気チェックかを選ぶ → ユニットごとに赤白のダイス(指揮官が先)'});
+  var R=[['PTC','PTC'],['MC','NMC'],['1MC','1MC'],['2MC','2MC'],['3MC','3MC'],['4MC','4MC']];
+  it.push({row:1,ic:'mc',t:'種類',btns:R.map(function(x){return [(Q.r===x[0]?'✓':'')+x[1],"NM_MCQ.r='"+x[0]+"';NM_MCQ.k=Date.now();NM_MC=null;nmMcqRe("+n+")"];})});
+  if(!Q.r){it.push({ic:'info',t:'<span style="color:#8fa6bd;font-size:13px">PTC=混乱しないでPINだけ・NMC=修正なしのMC・1〜4MC=DR+1〜+4</span>'});return it;}
+  nmMcSection(it,n,eh,Q.r,'mcq:'+Q.slot+':'+Q.r+':'+Q.k,'nmMcqRe',{pick:1});return it;}
+(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;return nmRmMcqItems(n);}return o.apply(this,arguments);};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
 function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
 /* v1630(ダルマ「全て実施」): 砲のカウンターの下に操作する兵(乗員=緑・非正規=橙・なし=赤)。NM_GUNOPLBL=0 で消す */
