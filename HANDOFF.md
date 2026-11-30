@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-11-30 いまの作業=v1757 から再開、返事待ちなし。セッション session_019kMnQbb72tb95M4LhX1U4s の引き継ぎ(下の 11/29 の記録)。】**
+- **【2026-11-30 いまの作業=v1758 から再開、返事待ちなし。セッション session_019kMnQbb72tb95M4LhX1U4s の引き継ぎ(下の 11/29 の記録)。】**
+  - v1758(ダルマ「ツールバーも同じテイストにする」案2): html.tbt2(NM_TBT 既定2)で #nmFullTabs を筋目入りの金属板、button.fa/.nb を暗くくぼんだ差し込み口+左右の真ん中に鋲(radial-gradient)。nmDotOff(v955 ボタンの角のビスを消す)は .tbt セレクタを対象外にした。NM_TBT='' で旧表示
   - v1757(ダルマ「リベットが窮屈 勝利条件ごちゃごちゃ」→実施): リベット小さく(4px)・板の内側の左右の余白 20px(PF の板は nmFtBotFill の wrap で tbp2 の時 20px)。勝利条件の板から条件の文を外す(NM_TBCOND=1 で表示)
   - v1756(ダルマ「タスクバー SSR 勝利条件 ボタンを改良」案3ミリタリープレート→「他の項目も」案2リベット付き): nmTbxCard(NM_TBX 既定3)で SSR=SPECIAL RULES+件数(押すと nmScnTxtPop)、勝利条件=VICTORY・札・条件文・マス(nmVicStGen の have/need)・あと n。html.tbp2(NM_TBP 既定2)の CSS で PF・ターン表・END 札も真鍮の板+四隅リベット+筋目。.tbxC は nmBotAutoW/区切りドラッグの対象外。NM_TBX=''・NM_TBP='' で旧表示
   - v1755(ダルマ「フェイズ未選択時は判定ボタンをグレーにして選択不可」): nmPhuLock で4つの攻撃画面(nmRmVFire/MFire/Vm/LwItems をラップ)の NM_PHU 中、ダイスの目の行・Roll/Judge/nmMfDie をグレー(.rmLock)にして nmPhuNag(btToast「フェイズを選んでください」)。地図や選び直しで目標が先に決まった場合の対策。NM_PHULOCK=false で旧動作
