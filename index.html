@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1754</title>
+<title>ASL SKシリーズv1755</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1754">
+<meta property="og:title" content="ASL SKシリーズv1755">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -897,6 +897,7 @@ html.is-tabl #main .card,html.is-tabp #main .card{padding:6px !important;margin-
 html.is-tabl #main>div[style*="border"]:not(.fire-phase-sticky),html.is-tabp #main>div[style*="border"]:not(.fire-phase-sticky){padding:6px !important;margin-bottom:6px !important}
 #hdrOutSeg{position:absolute;left:78%;top:21.3%;width:13.9%;height:41.7%;box-sizing:border-box;pointer-events:none;z-index:2}
 #hdrOutSeg svg{transform:scale(.82);transform-origin:center}
+#btRm .rmLock .rmB,#btRm .rmLock .rmTx,#btRm .rmLock .rmIc{opacity:.35;filter:grayscale(1)}#btRm .rmLock .rmB.on{background:transparent!important;border-color:#39414f!important;color:inherit!important}
 </style>
 <style id="uiThemeCss">/* v488 sample: 画面スタイル5種 html[data-uith] */
 html[data-uith="3"] #nmFullTabs{background:#0c0e12!important;;font-family:inherit}
@@ -10995,7 +10996,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.954"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.955"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1755="v1755(ダルマ「フェイズ未選択時は判定ボタンをグレーにして選択不可にする　フェイズ未選択のポップアップ表示」): 4つの攻撃画面でフェイズ未選択の間はダイス・ダイスを振る・入れた目で判定をグレーにし、押すと「フェイズを選んでください」。NM_PHULOCK=false で旧動作";
 var APP_VERSION_HIST_v1754="v1754(ダルマ「マスターをシステム内に移動」→実施): マスターの切り替えをメインメニューのシステムのタブの先頭に移動(このiPadの国の下から外す)。NM_MSTSYS=0 で元の場所";
 var APP_VERSION_HIST_v1753="v1753(ダルマ「全部揃えたい」): 歩兵・車両の機関銃・軽対戦車兵器の攻撃も v1752 と同じ1画面に(左=武器・フェイズ、右=目標。目標を先に選んでもフェイズを選んだ時に判定へ)";
 var APP_VERSION_HIST_v1752="v1752(ダルマ指示「左画面をなしにして右画面だけにする」→実施): 車両の攻撃を1画面に。左=使う武器(主砲を初期選択)・フェイズ(毎回選ぶ)、右=目標。目標を先に選んでもフェイズを選んだ時に判定へ。NM_VF1SCR=false で旧動作";
@@ -46162,6 +46164,17 @@ function nmLwEff(n){var W=NM_LW,C=nmLwCalc(),R=W.res;if(!R||!R.hit||!W.c1||!W.c2
   else if(C.fv){if(R.tk==null){o.t='TK#なし';o.col='#8899aa';}else if(c<R.tk){o.t='撃破';o.col='#ff4040';}else if(c===R.tk){o.t=R.loc==='hull'?'走行不能':'ショック(砲塔に命中・DR=TK#: 自動、NTCなし)';o.col='#ffb040';try{var ap1=nmAfvEffApply(C.te,W.sd==='f'?'e':'f',R.loc==='hull'?'IMMOBILIZATION':'SHOCK',n);if(ap1)o.t+='　→ '+ap1;}catch(e){}} /* v1428(ダルマ「なぜ効果なし？」): 砲塔に DR=最終TK# は自動ショック(7.10・QRDC AFV DESTRUCTION TABLE)。v以前は「効果なし」と出ていた */else if(c===R.tk+1){o.t='ショックの可能性(NTC: 2D6が8を超えるとショック)';o.col='#c8a032';o.ntc=1;}else{o.t='効果なし';o.col='#8899aa';}}
   else{var col=ci(C.ifp||8),r=IFT[Math.max(0,Math.min(15,c))][col],m=rm(r);o.t=m.t;o.col=m.c;o.r=r;o.col2=IFT_LBL[col];}
   W.res2=o;W.ntc=0;try{logResult(function(){return {tabLbl:'MAP 対戦車兵器',text:C.w.lbl+'→'+BTG.nodes[W.tgt].nm+' '+(C.fv?'TK#'+R.tk:(C.ifp+'FP'))+' DR'+c+' → '+o.t,color:o.col,detail:null};});}catch(e){}nmLwRe(n);}
+/* v1755(ダルマ「フェイズ未選択時は判定ボタンをグレーにして選択不可にする　フェイズ未選択のポップアップ表示」): 4つの攻撃画面で、フェイズ未選択(NM_PHU)の間は
+   ダイスの目・ダイスを振る・入れた目で判定する をグレーにし、押すと「フェイズを選んでください」。地図や「選び直す」で目標が先に決まった時も判定できない。NM_PHULOCK=false で旧動作 */
+function nmPhuNag(){try{btToast('↑ '+T('フェイズを選んでください')+'　'+T('フェイズを選ぶと判定できます'));}catch(e){}}
+function nmPhuLock(it){if(!NM_PHU||window.NM_PHULOCK===false||!it)return it;
+  var J=/(Roll|Judge)\(|nmMfDie\(/;
+  it.forEach(function(x){if(!x||x.sep)return;
+    if(x.row&&x.btns){var dg=x.btns.filter(function(b){return /^(✓\s*)?[1-6]$/.test(String(b[0]));}).length;
+      if(dg>=6||x.btns.some(function(b){return b[1]&&J.test(b[1]);})){x.lock=1;x.btns=x.btns.map(function(b){return b[1]?[b[0],'nmPhuNag()',b[2]]:b;});}return;}
+    if(x.f&&(J.test(x.f)||/ダイスを振る|入れた目で/.test(String(x.t||'')))){x.lock=1;x.f='nmPhuNag()';}});
+  return it;}
+['nmRmVFireItems','nmRmMFireItems','nmRmVmItems','nmRmLwItems'].forEach(function(k){var o=window[k];if(typeof o!=='function')return;window[k]=function(){return nmPhuLock(o.apply(this,arguments));};});
 function nmLwPendGo(n){var W=NM_LW;if(!W||!W.pend)return;var P=W.pend;W.pend=null;NM_TGT_EH=nmSideList(P.sd)[P.i];nmLwSet(n,'tgt',P.tn);}
 function nmRmLwItems(n){var W=NM_LW;if(!W)return nmRMenuItems(n);var it=[],L=NM_SIDE_LBL[W.sd],eh=nmUnitAt(nmHexOfNode(W.n),W.sd),list=eh?nmLwList(eh):[],sg=function(v){return (v>=0?'+':'')+v;};
   it.push(W.tgt!=null?{ic:'back',t:'← 目標の選択に戻る',sub:'ほかの目標を選び直す',f:"nmLwSet("+n+",'tgt',null)"}:{ic:'back',t:'← 戻る',sub:'軽対戦車兵器で攻撃する',f:"NM_LW=null;btRmReopen("+n+")"});it.push({sep:1});
@@ -46801,8 +46814,8 @@ function btRMenu(n,lp){ // lp=長押しで開いた(指を離した直後のク�
     if(x.arr){h+='<div class="rmIt rmRow" style="flex-wrap:wrap" onclick="event.stopPropagation()"><span class="rmIc"'+((NM_ICON_STYLE&&NM_IC[x.ic])?' style="flex:0 0 36px;justify-content:center"':'')+'>'+(nmIconSVG(x.ic)||btRmIcon(x.ic))+'</span><span class="rmTx">'+x.t+(x.sub?'<span class="rmSub">'+x.sub+'</span>':'')+'</span><span class="rmBtns" style="flex:1 0 100%;justify-content:flex-end;margin-top:4px">';
       for(var ai=0;ai<6;ai++)h+='<button class="rmB" style="min-width:30px;padding:3px 4px;'+(x.cur===ai?'background:#ff9030;color:#000;border-color:#ffb060':'')+'" onclick="event.stopPropagation();btRmDo('+(BT_RM_FN.push(x.fn+'('+x.n+','+ai+')')-1)+')"><span style="display:inline-block;transform:rotate('+(ai*60+x.rot)+'deg)">&#8593;</span></button>';
       if(!x.noClr)h+='<button class="rmB" style="min-width:30px;padding:3px 6px"'+(x.cur==null?' disabled':'')+' onclick="event.stopPropagation();btRmDo('+(BT_RM_FN.push(x.fn+'('+x.n+',null)')-1)+')">×</button>';h+='</span></div>';return;}
-    if(x.row){h+='<div class="rmIt rmRow" onclick="event.stopPropagation()"><span class="rmIc"'+((x.img||(NM_ICON_STYLE&&NM_IC[x.ic]))?' style="flex:0 0 36px;justify-content:center"':'')+'>'+(x.img||nmIconSVG(x.ic)||btRmIcon(x.ic))+'</span><span class="rmTx">'+x.t+'</span><span class="rmBtns"'+(x.cmp?' style="gap:3px"':'')+'>'+x.btns.map(function(b){/* v524(ダルマ指摘「チェックがわかりにくい 縦書きがある 全体的に見づらい」): 選択中は塗りつぶし(✓なし)、見出しは1行、ボタンは入らなければ次の行へ(CSSは#btRm .rmRow) */var on=/^✓/.test(String(b[0]));if(on)b=[String(b[0]).replace(/^✓\s*/,''),b[1],b[2]];return b[1]?'<button class="rmB'+(on?' on':'')+(x.cmp&&/^\d+$/.test(String(b[0]))?' rmDie':'')+'"'+(b[2]?' disabled':'')+(x.cmp?' style="min-width:0;width:30px;padding:0"':'')+' onclick="event.stopPropagation();'+b[1]+'">'+b[0]+'</button>':'<span class="rmVal">'+b[0]+'</span>';}).join('')+'</span></div>';return;}
-    h+='<div class="rmIt"'+(x.f?' onclick="event.stopPropagation();btRmDo('+(BT_RM_FN.push(x.f)-1)+')"':' style="cursor:default"')+'><span class="rmIc"'+((x.img||NM_MENU_MARK[x.ic]||(NM_ICON_STYLE&&NM_IC[x.ic]))?' style="flex:0 0 36px;justify-content:center"':'')+'>'+(x.img||nmIconSVG(x.ic)||(NM_MENU_MARK[x.ic]?nmMenuMark(x.ic):btRmIcon(x.ic)))+'</span><span class="rmTx">'+x.t+(x.sub?'<span class="rmSub">'+x.sub+'</span>':'')+'</span>'+(x.on?'<span style="margin-left:auto;color:#ff9030;font-size:13px">✓</span>':'')+(x._cls?CLS:'')+'</div>';});
+    if(x.row){h+='<div class="rmIt rmRow'+(x.lock?' rmLock':'')+'" onclick="event.stopPropagation()"><span class="rmIc"'+((x.img||(NM_ICON_STYLE&&NM_IC[x.ic]))?' style="flex:0 0 36px;justify-content:center"':'')+'>'+(x.img||nmIconSVG(x.ic)||btRmIcon(x.ic))+'</span><span class="rmTx">'+x.t+'</span><span class="rmBtns"'+(x.cmp?' style="gap:3px"':'')+'>'+x.btns.map(function(b){/* v524(ダルマ指摘「チェックがわかりにくい 縦書きがある 全体的に見づらい」): 選択中は塗りつぶし(✓なし)、見出しは1行、ボタンは入らなければ次の行へ(CSSは#btRm .rmRow) */var on=/^✓/.test(String(b[0]));if(on)b=[String(b[0]).replace(/^✓\s*/,''),b[1],b[2]];return b[1]?'<button class="rmB'+(on?' on':'')+(x.cmp&&/^\d+$/.test(String(b[0]))?' rmDie':'')+'"'+(b[2]?' disabled':'')+(x.cmp?' style="min-width:0;width:30px;padding:0"':'')+' onclick="event.stopPropagation();'+b[1]+'">'+b[0]+'</button>':'<span class="rmVal">'+b[0]+'</span>';}).join('')+'</span></div>';return;}
+    h+='<div class="rmIt'+(x.lock?' rmLock':'')+'"'+(x.f?' onclick="event.stopPropagation();btRmDo('+(BT_RM_FN.push(x.f)-1)+')"':' style="cursor:default"')+'><span class="rmIc"'+((x.img||NM_MENU_MARK[x.ic]||(NM_ICON_STYLE&&NM_IC[x.ic]))?' style="flex:0 0 36px;justify-content:center"':'')+'>'+(x.img||nmIconSVG(x.ic)||(NM_MENU_MARK[x.ic]?nmMenuMark(x.ic):btRmIcon(x.ic)))+'</span><span class="rmTx">'+x.t+(x.sub?'<span class="rmSub">'+x.sub+'</span>':'')+'</span>'+(x.on?'<span style="margin-left:auto;color:#ff9030;font-size:13px">✓</span>':'')+(x._cls?CLS:'')+'</div>';});
   h+='</div>';
   var el=document.createElement('div');el.id='btRm';el.innerHTML=h;
   if(MU1){try{el.firstChild.classList.add('nmMu');}catch(e){}}

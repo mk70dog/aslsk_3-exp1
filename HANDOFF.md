@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-11-30 いまの作業=v1754 から再開、返事待ちなし。セッション session_019kMnQbb72tb95M4LhX1U4s の引き継ぎ(下の 11/29 の記録)。】**
+- **【2026-11-30 いまの作業=v1755 から再開、返事待ちなし。セッション session_019kMnQbb72tb95M4LhX1U4s の引き継ぎ(下の 11/29 の記録)。】**
+  - v1755(ダルマ「フェイズ未選択時は判定ボタンをグレーにして選択不可」): nmPhuLock で4つの攻撃画面(nmRmVFire/MFire/Vm/LwItems をラップ)の NM_PHU 中、ダイスの目の行・Roll/Judge/nmMfDie をグレー(.rmLock)にして nmPhuNag(btToast「フェイズを選んでください」)。地図や選び直しで目標が先に決まった場合の対策。NM_PHULOCK=false で旧動作
   - v1754(ダルマ「マスターをシステム内に移動」→実施): マスターの切り替え(nmMasterRowHTML)をメインメニューのシステムのタブの先頭へ(判定モードのみ)。nmMyNatMenuHTML から外した。NM_MSTSYS=0 で元の場所
   - v1753(ダルマ「全部揃えたい」): 歩兵(nmRmMFireItems)・車両の機関銃(nmRmVmItems)・軽対戦車兵器(nmRmLwItems)も v1752 と同じ1画面に(nmMfPendGo/nmVmPendGo/nmLwPendGo、.nmColBrk)。フェイズ未選択の間は臨機の設定・ハッチを出さない。NM_VF1SCR=false で全部旧動作
   - v1752(ダルマ「左画面をなしにして右画面だけにする」→実施): 車両の攻撃(nmRmVFireItems)を1画面に。NM_PHU(フェイズ未選択)でも目標を並べる。目標を先に選ぶと V.pend に入れて ✓ 表示、フェイズを押すと nmVfPendGo で判定へ。左右の列は .nmColBrk で固定(左=武器・フェイズ、右=目標)。フェイズ未選択の間はハッチ・射撃済の警告を出さない。NM_VF1SCR=false で旧動作。アプリは iPad・PC 限定(2026-11-30 ダルマ指示)
