@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1771</title>
+<title>ASL SKシリーズv1772</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1771">
+<meta property="og:title" content="ASL SKシリーズv1772">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -909,6 +909,7 @@ html:root:root #btRm#btRm .rmTgHl{background:linear-gradient(90deg,#ffd0601f,#ff
 /* v1767(ダルマ「ターン表の左右矢印を黒にする」「少し小さくする 黒 ダークグレー サンプルx3」): NM_TLAR=1 黒/2 ダークグレー/3 グラファイト */html:root:root.tlar1 #nmFtBot#nmFtBot .nmTL .tlAr.tlAr{background:#000!important;box-shadow:inset 0 0 0 1px #ffffff10,0 2px 0 #000!important;width:30px!important;height:34px!important;min-width:30px!important;align-self:center!important;border-radius:7px!important}html:root:root.tlar2 #nmFtBot#nmFtBot .nmTL .tlAr.tlAr{background:#2a2f37!important;box-shadow:inset 0 0 0 1px #ffffff10,0 2px 0 #000!important;width:30px!important;height:34px!important;min-width:30px!important;align-self:center!important;border-radius:7px!important}html:root:root.tlar3 #nmFtBot#nmFtBot .nmTL .tlAr.tlAr{background:#3a3f47!important;box-shadow:inset 0 0 0 1px #ffffff10,0 2px 0 #000!important;width:30px!important;height:34px!important;min-width:30px!important;align-self:center!important;border-radius:7px!important}
 /* v1768 */html:root:root #nmFullTabs#nmFullTabs button.fa small.tbLb.tbLb,html:root:root.tbt1 #nmFullTabs#nmFullTabs button.fa small.tbLb.tbLb{color:#e0b850!important;font-weight:800!important;letter-spacing:.02em}
 /* v1770(ダルマ「ツールバーをこの表示で固定する 高さをバーの高さいっぱいに合わせる」) */html:root:root.tbfill #nmFullTabs#nmFullTabs{height:auto!important;bottom:var(--nmBotH,50px)!important;padding-bottom:4px!important}html:root:root.tbfill #nmFullTabs#nmFullTabs>#nmFtAct{flex:9 1 0!important;min-height:0!important}html:root:root.tbfill #nmFullTabs#nmFullTabs>#nmFtAct>button,html:root:root.tbfill #nmFullTabs#nmFullTabs>.nb,html:root:root.tbfill #nmFullTabs#nmFullTabs .nb.nb,html:root:root.tbfill #nmFullTabs#nmFullTabs>#nmFtMenuB{flex:1 1 0!important;height:auto!important;min-height:34px!important;max-height:none!important}html:root:root.tbfill #nmFullTabs#nmFullTabs>#nmFtMenuB{flex:1 1 0!important}html:root:root.tbfill #nmFullTabs#nmFullTabs>#nmFtAct{display:flex!important;flex-direction:column!important}
+/* v1772(ダルマ「選択時が文字を黒にする」): 同期ボタンの役割の札(2P など、黄色地)の文字を黒に。ツールバーの文字色の指定が札にもかかって黄色地に明るい文字になっていた */html:root:root.tbt1 #nmFullTabs#nmFullTabs button.fa span[style*="background:#ffd24a"]{color:#1a1204!important}html:root:root.tbt1 #nmFullTabs#nmFullTabs button.fa span[style*="background:#e04848"]{color:#fff!important}
 </style>
 <style id="uiThemeCss">/* v488 sample: 画面スタイル5種 html[data-uith] */
 html[data-uith="3"] #nmFullTabs{background:#0c0e12!important;;font-family:inherit}
@@ -11007,7 +11008,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.971"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.972"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1772="v1772(ダルマ「選択時が文字を黒にする」): 右ツールバーの同期ボタンの役割の札(2P、黄色地)の文字を黒に";
 var APP_VERSION_HIST_v1771="v1771(ダルマ「移動は偵察の下」): 右ツールバーの移動を偵察のすぐ下に(同期より上)";
 var APP_VERSION_HIST_v1770="v1770(ダルマ「ツールバーをこの表示で固定 高さをバーの高さいっぱいに」→「シナリオカードをシナリオに変更 攻撃は消去 実施」): 右ツールバーのボタンをバーの高さいっぱいに均等に広げる(NM_TBFILL=false で旧)。シナリオカードの文字を「シナリオ」に。「選択したスタックを攻撃」ボタンを外す(使用中のみ表示、NM_TBATK=true で常に表示)";
 var APP_VERSION_HIST_v1769="v1769(ダルマ「A→B 下にLOS 表記追加」): 右ツールバーの A→B の下に金色の「LOS」";
