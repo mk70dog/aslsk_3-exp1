@@ -39722,7 +39722,7 @@ function nmSuObParse(nat){var c=curScen();if(!c||!c.f||!c.f[nat])return {all:[],
   function add(k,id,lbl,cnt,q){var key=k+'|'+id;if(!m[key]){m[key]={kind:k,id:id,label:lbl,n:0,q:false};o.push(m[key]);}m[key].n+=cnt;if(q)m[key].q=true;
     if(!cur.m[key]){cur.m[key]={kind:k,id:id,label:lbl,n:0,q:false,g:cur.i};cur.items.push(cur.m[key]);}cur.m[key].n+=cnt;if(q)cur.m[key].q=true;}
   (c.f[nat].u||[]).forEach(function(u){var hm=String(u).match(/^【([^】]+)】/);if(hm||!cur){cur={i:G.length,gl:hm?hm[1]:'',items:[],m:{}};G.push(cur);}
-    String(u).replace(/^【[^】]+】/,'').split('・').forEach(function(tok){tok=tok.trim();var mm=tok.match(/^(.+?)×(\d+)/),mq=tok.match(/^(.+?)×\?/),lbl=(mm?mm[1]:(mq?mq[1]:tok)).trim(),cnt=mm?+mm[2]:1;if(!lbl)return;
+    String(u).replace(/^【[^】]+】/,'').split('・').forEach(function(tok){tok=tok.trim();var mm=tok.match(/^(.+?)×(\d+)/),mq=tok.match(/^(.+?)×\?/),lbl=(mm?mm[1]:(mq?mq[1]:tok)).trim(),cnt=mm?+mm[2]:1;if(!lbl)return;if(mq&&c.id==='S20'&&window.NM_VIC20!==false&&NM_V20_CH[lbl]&&nmV20St().dr){cnt=NM_V20_CH[lbl][nmV20St().dr-1];mq=null;if(!cnt)return;} /* sample-chart1: Chart1 の dr で数を決める */
     var u1=D.mmc.filter(function(x){return x.lbl===lbl;})[0]||(!/\(HS\)$/.test(lbl)&&D.mmc.filter(function(x){return x.lbl===lbl+'(HS)';})[0]);if(u1){add('mmc',u1.lbl,u1.lbl,cnt,!!mq);return;}
     var s1=(D.smc||[]).filter(function(x){return x.lbl===lbl;})[0];if(s1){add('smc',s1.lbl,s1.lbl,cnt,!!mq);return;}
     if(/^DC/.test(lbl)){add('dc','dc','DC',cnt,!!mq);return;}
@@ -40169,7 +40169,7 @@ function nmSuDraw(){var U=NM_SU;if(!U)return;try{nmSuSlots(U.nat).forEach(functi
   var GR=nmSuObGRem(nat),pool='';GR.forEach(function(gr){var pu='',ps='';gr.items.forEach(function(x){var r=x.r,i=U.pool.length;U.pool.push(x);var img=(x.kind==='mmc'||x.kind==='smc')?nmSuCtr('u:'+nat+'|'+x.label,40):nmSuSwImg(x.kind,x.id,40,nat),sel=U.sel&&U.sel.kind===x.kind&&U.sel.id===x.id;
     var c='<div class="chip'+(sel?' sel':'')+(r<=0?' zero':'')+'"'+(r>0?' data-dk="p:'+i+'"':'')+' onclick="'+(r>0?'nmSuAddU('+i+')':'')+'">'+img+'<div>'+x.label.replace(/\[.*$/,'')+'</div>'+(r>0?'<span class="n">×'+r+(x.q?'?':'')+'</span>':'')+'</div>';if(x.kind==='mmc'||x.kind==='smc')pu+=c;else ps+=c;});
     var nr=gr.items.reduce(function(a,x){return a+Math.max(0,x.r);},0);
-    pool+='<div style="margin:8px 0 4px;padding:4px 6px;border-left:3px solid #c8a032;background:#1a1d24;border-radius:3px;font-size:12px;font-weight:bold;color:#ffd060">'+(gr.gl?gr.gl.replace(/</g,'&lt;'):T('グループ')+(gr.i+1))+'<span style="color:#8899aa;font-weight:normal;margin-left:6px">'+T('残り')+nr+'</span></div>'
+    pool+='<div style="margin:8px 0 4px;padding:4px 6px;border-left:3px solid #c8a032;background:#1a1d24;border-radius:3px;font-size:12px;font-weight:bold;color:#ffd060">'+(gr.gl?gr.gl.replace(/</g,'&lt;'):T('グループ')+(gr.i+1))+'<span style="color:#8899aa;font-weight:normal;margin-left:6px">'+T('残り')+nr+'</span>'+((/Chart1/.test(gr.gl||'')||gr.items.some(function(x){return typeof NM_V20_CH!=='undefined'&&NM_V20_CH[x.label];}))&&typeof nmV20On==='function'&&nmV20On()?nmV20Strip():'')+'</div>'
       +'<div class="chips">'+(pu||'')+(ps?'<span style="flex-basis:100%;height:0"></span>'+ps:'')+'</div>';});
   h+='<div class="cols"><div class="pool" data-drop="pool"><div class="pt">OBの残り(グループごと。タップで選んだ編成へ。支援火器はタップ → 運ぶユニットをタップ)</div>'+(pool||'<span class="pt">ユニットがありません</span>')
     +(U.sel?'<div style="margin-top:12px;font-size:12px;color:#3ca878">✓ '+U.sel.label+' を選択中 → 右の編成のユニットをタップして持たせる</div>':'')+'</div>';
@@ -40743,21 +40743,26 @@ function nmVicJudge(){var c=curScen();if(!c||!c.vic)return null;var tx=String(c.
    ① VP: 独の損耗・除去で数える(分隊2・HS1・SMC −1=2・−0/+1=1)。必要 VP は Chart1 の DR(1〜6 → 15/16/18/19/21/22、バランス☆で−2)。−/+で手直し
    ② 丘陵: 高さ1以上のヘクス。最初は全部独の支配、統制状態のユニットが最後にいた側。T4 終了時に連合が30以上で自動勝利。NM_VIC20=false で数えない */
 var NM_V20_VP=[15,16,18,19,21,22];
+/* sample-chart1(ダルマ「Chart1のダイス入力 部隊の準備でのユニット数をダイスで反映」): Chart1 の DR ごとの 6-6-7・5-3-6・2-2-6 の数(カード画像) */
+var NM_V20_CH={'6-6-7[E]':[3,4,5,6,7,8],'5-3-6[G]':[9,8,6,5,3,2],'2-2-6[G](HS)':[1,0,1,0,1,0]};
+function nmV20Roll(){var d=1+Math.floor(Math.random()*6);nmV20Set('dr',d);try{btToast('Chart1 dr '+d+' → 6-6-7×'+NM_V20_CH['6-6-7[E]'][d-1]+' ・5-3-6×'+NM_V20_CH['5-3-6[G]'][d-1]+' ・2-2-6×'+NM_V20_CH['2-2-6[G](HS)'][d-1]+' ・VP'+(NM_V20_VP[d-1]-(nmV20St().bal?2:0)));}catch(e){}}
+function nmV20Strip(){var st=nmV20St(),b=function(t,f,on){return '<span onclick="event.stopPropagation();'+f+'" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:24px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:800;'+(on?'background:#ffd24a;color:#14171d':'background:#232a35;color:#cfd8e3')+'">'+t+'</span>';};return '<span style="display:inline-flex;align-items:center;gap:3px;margin-left:8px;font-weight:normal"><span style="color:#8fa6bd;font-size:11px">Chart1 dr</span>'+[1,2,3,4,5,6].map(function(i){return b(i,"nmV20Set('dr',"+i+")",st.dr===i);}).join('')+b('🎲 '+T('振る'),'nmV20Roll()')+'</span>';}
 function nmV20On(){var c=curScen();return !!(c&&c.id==='S20'&&window.NM_VIC20!==false);}
 function nmV20St(){if(!S.nmV20)S.nmV20={dr:0,bal:0};return S.nmV20;}
-function nmV20Hills(){try{return (BTG&&BTG.nodes||[]).map(function(N,i){return (N.elev||0)>=1?i:-1;}).filter(function(i){return i>=0;});}catch(e){return [];}}
+var NM_V20_NOHILL={vBB10:1,vDD10:1}; /* sample-chart1(ダルマ「丘陵ヘクスは40？」): 地図データで高さ1になっている端の BB10・DD10 は絵では開豁地なので数えない(丘陵は40) */
+function nmV20Hills(){try{return (BTG&&BTG.nodes||[]).map(function(N,i){return (N.elev||0)>=1&&!NM_V20_NOHILL[N.nm]?i:-1;}).filter(function(i){return i>=0;});}catch(e){return [];}}
 function nmV20(){var H=nmV20Hills(),ge=nmSuSide('GER'),al=nmSuSide('USA'),have=0;
   H.forEach(function(n){var nm=BTG.nodes[n].nm,o=nmVicOcc(n);if((o==='f'||o==='e')&&nmVicCtrl(nm)!==o)nmVicCtrl(nm,o);var cs=nmVicCtrl(nm)||ge;if(cs===al)have++;});
   var st=nmV20St(),vp=(S.nmLoss&&S.nmLoss.S20)||0,need=st.dr?NM_V20_VP[st.dr-1]-(st.bal?2:0):0;
   return {hill:have,hillN:H.length,hillNeed:30,vp:vp,need:need,dr:st.dr,bal:st.bal};}
-function nmV20Set(k,v){var st=nmV20St();if(k==='vp'){if(!S.nmLoss)S.nmLoss={};S.nmLoss.S20=Math.max(0,(S.nmLoss.S20||0)+v);}else st[k]=v;try{saveState();}catch(e){}try{nmFtBotFill();}catch(e){}if(document.getElementById('nmScnTxt'))nmScnTxtPop('vic');}
+function nmV20Set(k,v){var st=nmV20St();if(k==='vp'){if(!S.nmLoss)S.nmLoss={};S.nmLoss.S20=Math.max(0,(S.nmLoss.S20||0)+v);}else st[k]=v;try{saveState();}catch(e){}try{nmFtBotFill();}catch(e){}try{if(document.getElementById('nmSu'))nmSuDraw();}catch(e){}if(document.getElementById('nmScnTxt'))nmScnTxtPop('vic');}
 function nmLossSumNat(slot,nat){try{var d=nmGeList(slot),n=d.nat||d.pickerNat;if(n!==nat)return 0;return (d.items||[]).reduce(function(a,x){return a+nmVpOf47(n,x);},0);}catch(e){return 0;}}
 (function(){var o=window.nmCasRed;if(typeof o!=='function')return;window.nmCasRed=function(slot){var on=nmV20On(),b=on?nmLossSumNat(slot,'GER'):0;var r=o.apply(this,arguments);if(on){var a=nmLossSumNat(slot,'GER');if(b>a){if(!S.nmLoss)S.nmLoss={};S.nmLoss.S20=(S.nmLoss.S20||0)+(b-a);try{saveState();}catch(e){}}}return r;};})();
 function nmV20PanelHTML(){var V=nmV20(),card='background:#14171d;border-radius:8px;box-shadow:0 3px 0 #0e0e0c,0 4px 2px rgba(0,0,0,.45);',okV=V.need&&V.vp>=V.need,okH=V.hill>=30;
   var btn=function(t,f,on){return '<span onclick="'+f+'" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 6px;border-radius:8px;font-weight:800;font-size:13px;'+(on?'background:#ffd24a;color:#14171d':'background:#232a35;color:#cfd8e3')+'">'+t+'</span>';};
   var h='<div style="margin-top:10px;padding:12px 14px;'+card+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:12px;letter-spacing:2px;color:#ffd24a">VP</b><span style="font-size:12px;color:#8fa6bd">'+T('独の損耗・除去で自動で数えます')+'</span></div>'
    +'<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-size:30px;font-weight:900;color:'+(okV?'#5ee08c':'#fff')+'">'+V.vp+'</span><span style="font-size:16px;color:#8fa6bd">/ '+(V.need||'?')+'</span>'+btn('−',"nmV20Set('vp',-1)")+btn('＋',"nmV20Set('vp',1)")+(okV?'<b style="color:#5ee08c">✓ '+T('達成')+'</b>':'')+'</div>'
-   +'<div style="font-size:12px;color:#8fa6bd;margin:10px 0 4px">'+T('Chart1 の DR(必要な VP)')+'</div><div style="display:flex;gap:4px;flex-wrap:wrap">'+NM_V20_VP.map(function(v,i){return btn((i+1)+'<small style="font-weight:400;margin-left:3px;opacity:.8">'+(v-(V.bal?2:0))+'</small>',"nmV20Set('dr',"+(i+1)+")",V.dr===i+1);}).join('')+btn('☆ '+T('バランス')+' −2',"nmV20Set('bal',"+(V.bal?0:1)+")",!!V.bal)+'</div></div>'
+   +'<div style="font-size:12px;color:#8fa6bd;margin:10px 0 4px">'+T('Chart1 の DR(必要な VP)')+'</div><div style="display:flex;gap:4px;flex-wrap:wrap">'+NM_V20_VP.map(function(v,i){return btn((i+1)+'<small style="font-weight:400;margin-left:3px;opacity:.8">'+(v-(V.bal?2:0))+'</small>',"nmV20Set('dr',"+(i+1)+")",V.dr===i+1);}).join('')+btn('🎲 '+T('振る'),"nmV20Roll()")+btn('☆ '+T('バランス')+' −2',"nmV20Set('bal',"+(V.bal?0:1)+")",!!V.bal)+'</div>'+(V.dr?'<div style="font-size:12px;color:#8fa6bd;margin-top:6px">'+T('部隊の準備の数')+': 6-6-7×'+NM_V20_CH['6-6-7[E]'][V.dr-1]+' ・5-3-6×'+NM_V20_CH['5-3-6[G]'][V.dr-1]+' ・2-2-6×'+NM_V20_CH['2-2-6[G](HS)'][V.dr-1]+'</div>':'')+'</div>'
    +'<div style="margin-top:8px;padding:12px 14px;'+card+'"><div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="font-size:12px;letter-spacing:2px;color:#ffd24a">'+T('丘陵')+'</b><span style="font-size:12px;color:#8fa6bd">'+T('連合の支配。最初は全部独。統制状態のユニットが最後にいた側')+'</span></div>'
    +'<div style="display:flex;align-items:baseline;gap:8px"><span style="font-size:30px;font-weight:900;color:'+(okH?'#5ee08c':'#fff')+'">'+V.hill+'</span><span style="font-size:16px;color:#8fa6bd">/ 30</span><span style="font-size:12px;color:#8fa6bd">('+T('丘陵は全部で')+' '+V.hillN+')</span>'+(okH?'<b style="color:#5ee08c">✓ '+T('T4 終了時なら自動勝利')+'</b>':'')+'</div></div>';
   return h;}
@@ -44151,7 +44156,7 @@ function nmTbxData(c,sh){var sid=c.id,L=sh&&sh.s?String(sh.s).split(/\s*(?=[①�
 function nmTbxK(){return window.NM_TBX===undefined?'3':String(window.NM_TBX||'');}
 function nmTbxCard(kind,c,sh){var k=nmTbxK(),D=nmTbxData(c,sh),G=D.G,ok=G&&G.ok,pc=G&&G.need?Math.max(0,Math.min(100,Math.round(G.have/G.need*100))):0,ac=ok?'#5ee08c':'#ffd060';
   var fx='display:flex!important;flex-direction:row!important;align-items:center!important';
-  var st=G?(G.have+'<small style="font-size:.55em;opacity:.8">/'+G.need+'</small>'):'—',lb=G?T(G.lb):T('達成状況'),rem=G?(ok?'✓ '+T('達成'):T('あと')+' '+Math.max(0,G.need-G.have)):'';
+  var st=G?(G.have+'<small style="font-size:.55em;opacity:.8">/'+G.need+'</small>'):'—',lb=G?T(G.lb):T('達成状況'),rem=G?(ok?'✓ '+T('達成'):isNaN(+G.need)?T('DR未入力'):T('あと')+' '+Math.max(0,G.need-G.have)):'';
   var chip=function(t,bg,fg,bd){return '<span style="display:inline-flex;align-items:center;height:17px;padding:0 7px;border-radius:9px;font-size:10.5px;font-weight:800;white-space:nowrap;background:'+bg+';color:'+fg+';border:1px solid '+(bd||bg)+'">'+t+'</span>';};
   var chips=(D.w?chip(D.w+T('勝利'),'#1b222c',D.wc,'#4a5566'):'')+(D.tm?chip(D.tm,'#2a2410','#ffd24a','#39414f'):'');
   if(k==='1'){
