@@ -36,7 +36,22 @@ with pdfplumber.open(pdf) as P:
     # 表: 塗りのセルが4つ以上つながったもの
     cells=[[r['x0'],r['top'],r['x1'],r['bottom']] for r in pg.rects if r['fill'] and (r['x1']-r['x0'])>0.05*W and (r['bottom']-r['top'])>0.015*H]
     tabs=[list(x.bbox) for x in pg.find_tables() if (x.bbox[3]-x.bbox[1])>=0.05*H]
+    tabs=union(tabs)
     figs=[f for f in figs if not any(ov(f,t) for t in tabs)]
+    # 線で描いた図(図形が3つ以上並ぶもの): 近くの塗りの帯(見出し行)も含めて切り抜く
+    ex=figs+tabs
+    sh=[[o['x0'],o['top'],o['x1'],o['bottom']] for o in pg.curves if 0.03*W<(o['x1']-o['x0'])<0.3*W and (o['bottom']-o['top'])>0.02*H]
+    sh=[v for v in sh if not any(ov(v,e) for e in ex) and v[1]>0.035*H and v[3]<0.96*H]
+    vf=[]
+    for v in sh:
+        for o in vf:
+            if ov([o[0]-0.04*W,o[1]-0.04*W,o[2]+0.04*W,o[3]+0.04*W],v):o[:4]=[min(o[0],v[0]),min(o[1],v[1]),max(o[2],v[2]),max(o[3],v[3])];o[4]+=1;break
+        else:vf.append(v+[1])
+    for o in [o for o in vf if o[4]>=6]:
+        r=o[:4]
+        for q in pg.rects:
+            if q['fill'] and not any(ov([q['x0'],q['top'],q['x1'],q['bottom']],t) for t in tabs) and q['x0']>=r[0]-3 and q['x1']<=r[2]+3 and (r[1]-0.02*H)<q['bottom']<=r[1]+2:r[1]=min(r[1],q['top'])
+        figs.append(r)
     regs=[('img',f) for f in figs]+[('tab',t) for t in tabs]
     # 文字
     cols=[[],[]];inreg=collections_d={}
