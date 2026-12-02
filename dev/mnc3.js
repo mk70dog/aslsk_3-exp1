@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820},hasTouch:true});const e=[];p.on('pageerror',x=>e.push(String(x)));
+await p.goto('file://'+process.argv[3],{timeout:180000});await p.waitForTimeout(4000);
+await p.evaluate(()=>{S.scen=S.scen||{};S.scen.sel='S24';S.nmMode='judge';NAVTAB('los');});await p.waitForTimeout(3000);await p.evaluate(()=>{try{SSEL('S24');}catch(x){}});await p.waitForTimeout(2500);await p.evaluate(()=>{var x=[...document.querySelectorAll('button,div')].filter(function(b){var t=(b.textContent||'').trim();var r=b.getBoundingClientRect();return (t==='×'||t==='✕')&&r.x>1050&&r.y>40&&r.y<100;});if(x[0])x[0].click();});await p.waitForTimeout(1500);
+const shot=async(mode,tab,f)=>{await p.evaluate(([mode,tab])=>{S.nmMode=mode;window.NM_JMCUR=tab;var m=document.getElementById('nmFtMn');if(m)m.remove();try{nmFtActFill();}catch(x){}var bt=document.querySelector('[onclick*="nmFtMenu"]');nmFtMenu(bt);},[mode,tab]);await p.waitForTimeout(700);
+ const r=await p.evaluate(()=>{var m=document.getElementById('nmFtMn');var q=m.getBoundingClientRect();return {x:q.x,y:q.y,width:q.width,height:q.height};});await p.screenshot({path:f+'.full.png'});console.log(JSON.stringify(r));await p.screenshot({path:f,clip:{x:Math.max(0,r.x-4),y:Math.max(0,r.y-4),width:r.width+8,height:Math.min(820-r.y,r.height+8)}});};
+for(const [m,t] of [['judge','game'],['judge','map'],['judge','view'],['online','game'],['online','view']])await shot(m,t,'/tmp/shot/'+process.argv[2]+'_'+m+'_'+t+'.png');
+console.log(JSON.stringify(e));await b.close();})();
