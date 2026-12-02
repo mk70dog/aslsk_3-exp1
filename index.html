@@ -44123,7 +44123,8 @@ if(J.vp){var okv=J.vp.have>=J.vp.need;o+=vch((okv?'✓ ':'')+'VP '+J.vp.have+'/'
 function nmTbxData(c,sh){var sid=c.id,L=sh&&sh.s?String(sh.s).split(/\s*(?=[①②③④⑤⑥⑦⑧])/).filter(Boolean):(c.ssr||[]);var R=(typeof SSR_REFLECT!=='undefined'&&SSR_REFLECT[sid])||{};
   var vt=String(sh?sh.v:(c.vic||'')),tm=/即/.test(vt)?T('即時'):/終了/.test(vt)?T('終了時'):'',wm=vt.match(/→\s*(米|独|ソ|英|仏|伊|日|ポ|ス|フ)\S*勝利/)||vt.match(/(米|独|ソ|英|仏|伊|日|ポーランド|スロバキア)が/),G=null;try{G=nmVicStGen();}catch(e){}
   var NC={ソ:'#e05a4f',独:'#9fb0c2',米:'#5aa0ff',英:'#d9b36c',仏:'#6fa8ff',伊:'#6cc070',日:'#ff8f8f'},w=wm?wm[1]:'';
-  return {n:L.length,ref:Object.keys(R).length,tm:tm,w:w,wc:NC[w.charAt(0)]||'#ffd060',G:G,cond:vt.replace(/^(ゲーム終了時|終了時|各ターン終了時|即時?)\s*/,'').replace(/\s*→.*$/,'')};}
+  var nR=(c.ssr||[]).filter(function(x){return !/^【Chart/.test(typeof x==='string'?x:'');}).length; /* sample-ssrn(ダルマ「タスクバー スペシャルルール3?」S20): 要約(①②③ほか)の数ではなく SSR の数(表の【Chart】は除く)。NM_SSRN=false で従来 */
+  return {n:(window.NM_SSRN!==false&&c.ssr&&c.ssr.length?nR:L.length),ref:Object.keys(R).length,tm:tm,w:w,wc:NC[w.charAt(0)]||'#ffd060',G:G,cond:vt.replace(/^(ゲーム終了時|終了時|各ターン終了時|即時?)\s*/,'').replace(/\s*→.*$/,'')};}
 function nmTbxK(){return window.NM_TBX===undefined?'3':String(window.NM_TBX||'');}
 function nmTbxCard(kind,c,sh){var k=nmTbxK(),D=nmTbxData(c,sh),G=D.G,ok=G&&G.ok,pc=G&&G.need?Math.max(0,Math.min(100,Math.round(G.have/G.need*100))):0,ac=ok?'#5ee08c':'#ffd060';
   var fx='display:flex!important;flex-direction:row!important;align-items:center!important';
