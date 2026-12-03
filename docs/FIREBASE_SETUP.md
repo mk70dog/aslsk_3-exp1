@@ -1,5 +1,7 @@
 # Firebase 同期の準備(1回だけ・約15分)
 
+(ダルマのプロジェクト aslsk-sync は準備済み。URL と API キーはアプリに初期値で入っている。ルールは "$app" の形で aslsk・sumo 共用)
+
 1. https://console.firebase.google.com を Google アカウントで開き「プロジェクトを作成」。名前は例: aslsk-sync。Google アナリティクスはオフでよい。
 2. 左の「構築 → Authentication」→「始める」→「ログイン方法」で「匿名」を有効にして保存。
 3. 「構築 → Realtime Database」→「データベースを作成」→ 場所は「シンガポール(asia-southeast1)」→「ロックモードで開始」。(テストモードは30日で止まるので使わない)
