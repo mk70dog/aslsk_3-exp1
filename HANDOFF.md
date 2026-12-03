@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1795)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1796)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1795 から再開、返事待ちなし。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1796 から再開、返事待ちなし。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+  - v1796(ダルマ「後から修正で武器だけヘクスに置くことは可能？」→「実施」sample-pldrop): 空のヘクスの配置パネル(nmRmVehItems)に4つ目の「⚙ 武器」。nmSuOb の sw/lw/dc をタップで nmPlDrop(S.nmSwDrop に uid:null で置く)、置いてある武器はタップで nmPlDropDel。NM_PLDROP=false で出さない。確認用 dev/pldrop.js
   - v1795(「実施」で取り込み。sample-elimdrop(ダルマ「部隊を除去して武器だけヘクスに置く」): 「除去」で nmElimDrop(nmCasDropSw+最後の MMC/SMC なら持ち主なしの SW・LATW・DC も S.nmSwDrop へ)。nmSwDropSVG で置いてある武器を地図に(金の点線枠)、nmsPayloadMap に drop・受信は送った側の国の分を置き換え。NM_ELIMDROP=false で従来。確認用 dev/elimdrop.js
   - v1794(「実施」で取り込み。sample-mapelim(ダルマ「ここに除去を追加する」=地図のユニットのメニューの状態の行): nmGrpStRows の各行に赤い「除去」→ nmGrpElim(nmGeDelCore で外し S20 独・S47 米は VP 加算、部隊が空ならマーカーも外してメニューを閉じる)。NM_MAPELIM=false で出さない。確認用 dev/mapelim.js
   - v1793(「実施」で sample-bmfix・sample-vpelim を取り込み): 混乱時士気を実カウンターに(独2-3-6[C](HS) bm5→4・米6-6-7[E] bm7→8、ほかはダルマ確認で一致、米3-4-7も7)。部隊のユニット一覧に「除去」nmGeElim(外して S20 独・S47 米なら nmVpOf47 を S.nmLoss に加算、✕ は VP なし)、下バーの VP の数字タップで nmVpPop(− ＋)。NM_GEELIM/NM_VPPOP=false で従来。確認用 dev/vpelim.js
