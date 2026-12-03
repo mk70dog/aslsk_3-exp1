@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1788)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1789)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,8 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-02 いまの作業=v1788 から再開。セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
-  - 2026-12-03 返事待ち: sample-rofpbf(ダルマ「隣接 ROF 2倍にならない」): gEffFp はオート(距離から判定)でも rofMode のグループは gfp にそのまま渡し、g.sh が normal のままで PBF×2/TPBF×3 が付かなかった。rofMode で距離1は sh=pbf、距離0は tpbf にして gfp へ。MMG 5-12: 距離1 5→10・距離0 5→15。NM_ROFPBF=false で従来。確認用 dev/rofpbf.js
+- **【2026-12-02 いまの作業=v1789 から再開、返事待ちなし。セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+  - v1789(「実施」で取り込み。sample-rofpbf(ダルマ「隣接 ROF 2倍にならない」): gEffFp はオート(距離から判定)でも rofMode のグループは gfp にそのまま渡し、g.sh が normal のままで PBF×2/TPBF×3 が付かなかった。rofMode で距離1は sh=pbf、距離0は tpbf にして gfp へ。MMG 5-12: 距離1 5→10・距離0 5→15。NM_ROFPBF=false で従来。確認用 dev/rofpbf.js
   - v1788(「実施」で取り込み。sample-syncretry(ダルマ「2P が vZ1 の部隊を vAA7 に移動したが 1P に出ない、2人とも同期ボタンを押した」2P のログ: 10:54 送信の枠切れ中に移動→429、11:11 再起動直後の送信も 403、11:13 以降は lastHash が今の地図と同じなので「変化なし」で一度も送らず。⇅同期 は自動同期ONだと編成だけでマップを送らない): nmsPush が失敗したら NMS.lastHash='(未送信)' にして、nmsTick が送信の間(nmsPushGap)のあとに送り直す。nmGsSync の手動(⇅同期)は自動同期ONでもマップを送って受け取る。NM_SYNCRETRY=false で従来
   - v1787(「実施」で取り込み。sample-ghwrite(ダルマ 2台のログ: 全体の枠 5000回は73回しか使っていないのに 403「API rate limit exceeded」。ログの「残り○/100」は書き込み(Gist の送信)の別の枠で、1時間100回・2台の合計。09:41 2P 94/100→09:43 403、10:13〜10:27 で32回使い 10:54/10:58 に 403): nmGhRateNote で上限100以下の返事を送信の枠 NM_GH_W に記録し、自動同期の送信の間(nmsPushGap)を「回復までの時間 ÷ (残り−5)/2」で決める(最短30秒・最長3分、残り5以下は回復まで待つ)。ログの「GitHub 使用回数」に送信の枠の残りと送信の間を出す。NM_GHWRITE=false で従来(15秒)
   - v1786(「実施」で取り込み。sample-compassn(ダルマ「Nを無くす」): コンパス(losCompassSVG)の枠の上の N の文字と、上だけ長い白い目盛りをやめ、4つの目盛りを同じに。北は赤い針で見る。全シナリオ共通。NM_CMPN=false で従来
