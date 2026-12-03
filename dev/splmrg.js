@@ -10,7 +10,7 @@ console.log(await p.evaluate(async()=>{await btEnsureGraph();var N=BTG.nodes,id=
  window.__a=a;window.__n=n;window.__sd=sd;NM_SEL_EH=nmSideList(sd).filter(e=>e.grp===a)[0];NM_UNIT1=sd;nmOpenMenuAt(n);await new Promise(r=>setTimeout(r,500));return window.__sw+' '+[...document.querySelectorAll('#btRm')].map(x=>/分割・合流/.test(x.textContent)).join();}));
 await shot('splmrg0.png');
 console.log('open',await clk('^分割・合流'));await shot('splmrg1.png');
-console.log(await clk('^(✓ )?3',0),await clk('^(✓ )?4',0));await shot('splmrg2.png');
+console.log(await p.evaluate(()=>{var b=[...document.querySelectorAll('#btRm [onclick*="nmGeSplTog"]')];b[3].click();return b.length;}));await p.waitForTimeout(400);console.log(await p.evaluate(()=>{var b=[...document.querySelectorAll('#btRm [onclick*="nmGeSplTog"]')];b[2].click();return b.length;}));await shot('splmrg2.png');
 console.log(await clk('^✓ 分ける'));await p.evaluate(()=>{var b=document.querySelector('#btRm');[...b.querySelectorAll('*')].forEach(x=>{if(x.scrollHeight>x.clientHeight+20)x.scrollTop=99999;});});await shot('splmrg3.png');
 console.log(await p.evaluate(()=>nmAllAt(nmHexOfNode(window.__n),window.__sd).map(e=>nmGrpLbl(e.grp)+':'+nmGeList(e.grp).items.map(x=>x.label).join('/')).join(' | ')));
 console.log(await clk('にまとめる$'));await shot('splmrg4.png');
