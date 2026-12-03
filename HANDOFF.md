@@ -14,7 +14,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1799 から再開、返事待ちなし。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1799 から再開、返事待ち: sample-ghcap50(ダルマ「2台で1時間に50回にする」: nmsPushGap で書き込み枠100のうち50まで。最短 144秒(1台25回)・最長10分、残り−50 が5以下なら回復まで待つ。手動の⇅同期・Gistに送るは対象外。NM_GHCAP=100 で従来)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
   - v1799(「実施」で取り込み。sample-dropsync(ダルマ「削除した部隊がマップ上に出る vCC6」・消したのは2Pの自軍(独)。1Pログ: vCC6(node215)の独 LMG を 1P が2回回収し LMG が増えた。原因=置いてある武器の受信が「送った側の国の分を置き換え」で独の LMG が 2P から戻り続けた): drop に番号 did(nmDropIds)、拾う・外す・移動中の回収で nmDropGone、payload に dropGone、受信は nmDropMerge(番号で合わせ消えた番号は消す)。既存の重複は1回「外す」が必要。NM_DROPSYNC=false で従来。確認用 dev/dropsync.js
   - v1798(「実施」で取り込み。sample-mvrec(ダルマ「移動しながらSWの回収」): 歩兵の移動の小窓 nmMvBarHTML に nmMvRecHTML。今いるヘクスの S.nmSwDrop を並べ「⚙ 回収 1MF」→ M.extra+1・dr(CX+1)<6 で成功(nmSwGrpIn/nmSuGiveCore、持ち主は統制の MMC 優先)、同じ武器は MPh 1回(M.recT)。オートダイス OFF は 1〜6 を入力。1ヘクス取り消すでは回収と1MFは戻らない。NM_MVREC=false で出さない。確認用 dev/mvrec.js
   - v1797(ダルマ「ヘクスの支配バッチを手動で追加削除」「武器だけのカウンターを通常のサイズにする」実施 sample-ctrlman): 配置パネル(nmRmVehItems)の地形・マーカーに「⚑ 支配」(勝利ヘクス nmVicHexes のときだけ)→ nmPlCtrl で自軍・敵軍・なし。なしは nmVicCtrl=null、S20 は 'none' を入れて独に戻さない(nmVicCtlCol は none でバッジなし)。占有ヘクスは nmVicUpd で自動に戻る。nmSwDropSVG の大きさ 30→50(部隊と同じ)。NM_CTRLMAN/NM_DROPSZ=false で従来。確認用 dev/ctrlman.js
