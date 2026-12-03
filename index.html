@@ -14398,6 +14398,7 @@ function gAutoBucketedFp(g,ph,m,exFire,ldrPresent){
 // オートモード時、各グループの実際の計算に使うFPを「射撃相手とのレンジ (ヘクス数) → TOTAL FP」パネルと同じロジック(MMCごとの個別レンジ判定)で算出する。
 // マニュアルモードまたはROF/FT該当グループは従来通りgfp()（手動設定のFire Condition）をそのまま使用
 function gEffFp(g,ph,m,exFire,ldrPresent,autoMode){
+  if(autoMode&&g.rofMode&&!isFTGroup(g,m)&&g.range!=null&&window.NM_ROFPBF!==false&&(g.range<=1)){return gfp(Object.assign({},g,{sh:g.range===0?'tpbf':'pbf'}),ph,m,exFire,ldrPresent);} /* sample-rofpbf(ダルマ「隣接 ROF 2倍にならない」): ROF でもう一度撃つ時は距離からの判定を通らず PBF×2/TPBF×3 が付かなかった。距離1は×2・同じヘクスは×3 */
   if(!autoMode||g.rofMode||isFTGroup(g,m))return gfp(g,ph,m,exFire,ldrPresent);
   var bucketed=gAutoBucketedFp(g,ph,m,exFire,ldrPresent);
   if(bucketed!=null)return bucketed;
