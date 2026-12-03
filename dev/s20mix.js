@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820}});const e=[];p.on('pageerror',x=>e.push(String(x)));
+await p.goto('file://'+process.argv[2],{timeout:180000});await p.waitForTimeout(4000);
+await p.evaluate(()=>{S.nmMode='judge';NAVTAB('los');});await p.waitForTimeout(3000);await p.evaluate(()=>{try{SSEL('S20');}catch(x){}});await p.waitForTimeout(4000);await p.evaluate(()=>{var o=document.getElementById('nmTv');if(o)o.remove();});
+await p.evaluate(()=>{nmV20Set('dr',4);nmSuOpen('USA');});await p.waitForTimeout(1200);
+await p.getByText('新しい編成').first().click();await p.waitForTimeout(800);
+const chip=async(t)=>{const L=p.locator('#nmSu .chips >> text="'+t+'"');const n=await L.count();if(n){await L.first().click();await p.waitForTimeout(600);return true;}return false;};
+console.log(await chip('6-6-7'),await chip('6-6-7'),await chip('5-3-6'),await chip('5-3-6'),await chip('9-2'));
+await p.waitForTimeout(800);await p.screenshot({path:'/tmp/shot/mix.png'});
+console.log(await p.evaluate(()=>JSON.stringify(curScen().f.FFR||null)+' nats='+nmSuNats().join(',')));
+console.log(JSON.stringify(e));await b.close();})();
