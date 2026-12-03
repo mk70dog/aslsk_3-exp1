@@ -1,0 +1,13 @@
+// sample-rtcommit: 地図のユニットから開いた潰走マップで匍匐後退を選び「✓ 潰走する」
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820},deviceScaleFactor:2});const E=[];p.on('pageerror',x=>E.push(String(x)));
+await p.goto('file://'+__dirname+'/../index.html',{timeout:180000});await p.waitForTimeout(4000);await p.evaluate(()=>NAVTAB('los'));await p.waitForTimeout(1000);
+await p.evaluate(async()=>{try{localStorage.setItem('nmRtmPos',JSON.stringify({x:20,y:8}));localStorage.setItem('nmRtmPenPos',JSON.stringify({x:20,y:600}));}catch(e){}S.scen=S.scen||{};S.scen.sel='S24';for(var i=0;i<4;i++){try{Draw();}catch(e){}await new Promise(r=>setTimeout(r,1500));}await btEnsureGraph();});
+const r=await p.evaluate(()=>{var N=BTG.nodes,id=nm=>N.findIndex(n=>n.nm===nm),nm=i=>N[i].nm,o={};try{if(!nmSdSet())nmSdAssign('SOV','f',true);}catch(e){}
+ var mk=function(nat,hx,sd,brk){var H=nmHexOfNode(id(hx)),slot=nmGeFreeSlot();var u=nmSuOb(nat).filter(x=>x.kind==='mmc')[0];nmGeAddCore(slot,nat,u.kind,u.label);if(brk)nmGeList(slot).items.forEach(x=>x.broken=true);nmGeSync(slot);var e={boardId:H.boardId,col:H.col,row:H.row,st:{},grp:slot};nmSideList(sd).push(e);return e;};
+ var sdF=nmSuSide('SOV'),sdE=sdF==='f'?'e':'f';mk('SOV','vN7',sdF,true);mk('GER','vO9',sdE,false);mk('GER','vL8',sdE,false);window.__sd=sdF;
+ var it=[];nmUnitMenu(it,nmHexOfNode(id('vN7')),id('vN7'),sdF);eval((it.filter(x=>/潰走/.test(x.t))[0]||{}).f);
+ nmRtmMode('r');NM_RTM.pick=null;var C=nmRtCalc();o.low=C.low.map(q=>nm(q.to));var tap=n=>{window.__H=nmHexOfNode(n);window.losHexAtClient=()=>window.__H;return nmRtmTap(1,1);};tap(C.low[0].to);o.pick=NM_RTM.pick&&(nm(NM_RTM.pick.to)+' low='+NM_RTM.pick.low);try{Draw();}catch(e){}nmRtmBanner();return o;});
+console.log(JSON.stringify(r));await p.waitForTimeout(800);
+await p.evaluate(()=>{document.getElementById('nmRtmBn').style.zIndex='2147483000';});await p.locator('#nmRtmBn').screenshot({path:'/tmp/sm/rtcommit1.png'});
+console.log(await p.evaluate(()=>{nmRtmCommit();var N=BTG.nodes;var at=nmSideList(window.__sd).map(e=>{var n=btNodeOf(e.boardId,e.col,e.row);return N[n].nm+':'+nmGeList(e.grp).items.map(x=>x.label+(x.broken?'(混乱)':'')).join('+');});return JSON.stringify({rtm:!!NM_RTM,done:NM_RT&&NM_RT.done&&{to:N[NM_RT.done.to].nm,low:NM_RT.done.low},units:at,panel:!!document.getElementById('btRm')});}));
+await p.waitForTimeout(1200);await p.evaluate(()=>{var b=document.getElementById('btRm');if(b)b.style.zIndex='2147483000';});await p.locator('#btRm').screenshot({path:'/tmp/sm/rtcommit2.png'});console.log('err',E.length,E.slice(0,2));await b.close();})();
