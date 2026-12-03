@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1801)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1802)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1801 から再開、返事待ち: sample-sxdr(ダルマ「自動ダイスロールになってしまうので手入力を表示する」=支援火器の受け渡しの「回収(dr<6)」nmSxPick が乱数だった: オートダイス OFF なら NM_SX.recP を立てて 1〜6・やめる の行、nmSxPickDr で判定。CX のユニットは +1。NM_SXDR=false で従来。確認用 dev/sxdr.js)。2台のログ: 1P は 16:44 に T5裏 を受信済み。2P は 17:06 に開き直し(前回ログ 13:58 の1件だけ=古い保存)T4表 pfph のまま、書き込み制限が解けた 17:17:05 に受信より先に送信→1P が 17:16:55 に「ターン4 表(準備)」を受け取り戻った。受信は時刻(at)比較なので古いターンでも時刻が新しいと通った。修正: nmTurnAccept=ターン・表裏・フェイズの順(nmTurnOrd)で先の方を受け取り、前なら受け取らずログ。同じ位置は時刻。NM_TURNFWD=false で従来。ほか appUpdVerNo と dev/rel.py の版番号 \d{3}→\d+(v12.1000 で「最新版です v900」になる)。確認用 dev/turnfwd.js)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1802 から再開、返事待ちなし。2台のログ: 1P は 16:44 に T5裏 を受信済み。2P は 17:06 に開き直し(前回ログ 13:58 の1件だけ=古い保存)T4表 pfph のまま、書き込み制限が解けた 17:17:05 に受信より先に送信→1P が 17:16:55 に「ターン4 表(準備)」を受け取り戻った。受信は時刻(at)比較なので古いターンでも時刻が新しいと通った。修正: nmTurnAccept=ターン・表裏・フェイズの順(nmTurnOrd)で先の方を受け取り、前なら受け取らずログ。同じ位置は時刻。NM_TURNFWD=false で従来。ほか appUpdVerNo と dev/rel.py の版番号 \d{3}→\d+(v12.1000 で「最新版です v900」になる)。確認用 dev/turnfwd.js)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+  - v1802(「実施」で取り込み。sample-sxdr(ダルマ「自動ダイスロールになってしまうので手入力を表示する」=支援火器の受け渡しの「回収(dr<6)」nmSxPick が乱数だった): オートダイス OFF なら NM_SX.recP を立てて 1〜6・やめる の行、nmSxPickDr で判定。CX は +1。NM_SXDR=false で従来。確認用 dev/sxdr.js
   - v1801(「実施」で取り込み。sample-turnfwd(ダルマ「ターンが戻ってしまう 同期の制限がかかってすぐ後」2台のログ: 2P が古い保存で開き直し T4表 のまま、書き込み制限が解けた直後に受信より先に送信→1P(T5裏)が時刻比較で受け取り戻った): nmTurnAccept=ターン・表裏・フェイズの順(nmTurnOrd)で先の方だけ受け取る、前ならログ。同じ位置は時刻。手で戻す時は2台とも。NM_TURNFWD=false で従来。appUpdVerNo と dev/rel.py の版番号 \d{3}→\d+(APP_VERSION は v12.1001 のように4桁)。確認用 dev/turnfwd.js
   - v1800(「実施」で取り込み。sample-ghcap50(ダルマ「2台で1時間に50回にする」): nmsPushGap で書き込み枠100のうち50まで。最短 144秒(1台25回)・最長10分、残り−50 が5以下なら回復まで待つ。手動の⇅同期・Gistに送るは対象外。NM_GHCAP=100 で従来
   - v1799(「実施」で取り込み。sample-dropsync(ダルマ「削除した部隊がマップ上に出る vCC6」・消したのは2Pの自軍(独)。1Pログ: vCC6(node215)の独 LMG を 1P が2回回収し LMG が増えた。原因=置いてある武器の受信が「送った側の国の分を置き換え」で独の LMG が 2P から戻り続けた): drop に番号 did(nmDropIds)、拾う・外す・移動中の回収で nmDropGone、payload に dropGone、受信は nmDropMerge(番号で合わせ消えた番号は消す)。既存の重複は1回「外す」が必要。NM_DROPSYNC=false で従来。確認用 dev/dropsync.js
