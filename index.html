@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1804</title>
+<title>ASL SKシリーズv1805</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1804">
+<meta property="og:title" content="ASL SKシリーズv1805">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -11012,7 +11012,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.1004"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.1005"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1805="v1805(ダルマ「レスポンスを最短にすると」→おすすめで実施): Firebase の時、地図は変更から1秒で送る(移動中は送らない)、部隊の登録・ターン表・部隊の状態は3秒ごと(Gist の時は従来の5秒・20秒)。NM_FBFAST=false で従来";
 var APP_VERSION_HIST_v1804="v1804(ダルマ画像: システムのタブに「🔥 同期の方法」が無い): 判定モードのメインメニュー(システムのタブ)にも「🔥 同期の方法」(Gist/Firebase の表示つき)を出す";
 var APP_VERSION_HIST_v1803="v1803(ダルマ「同期の件、何か他にいい方法はない？」→案2 Firebase→sample-firebase→「実施」): 同期の方法に Firebase を追加(メニュー→システム「🔥 同期の方法」で Gist/Firebase 切り替え)。Firebase のときは書き込み回数の制限なし・変わったらすぐ届く。URL・API キーは初期値入り、ルーム鍵を2台で同じに。ログの「Gistに送る」は GitHub のまま。NM_FIREBASE=false で使わない";
 var APP_VERSION_HIST_v1802="v1802(ダルマ「自動ダイスロールになってしまうので手入力を表示する」→sample-sxdr→「実施」): 支援火器の受け渡しの「回収(dr<6)」で、オートダイス OFF なら出目 1〜6 を入れる(CX は +1)。NM_SXDR=false で従来";
@@ -39155,7 +39156,7 @@ function nmsMan(){try{return window.NM_MSMAN!==false&&nmModeNow()==='judge'&&!nm
 function nmsPushGap(){if(window.NM_GHWRITE===false)return 15000;if(nmFbOn())return 3000;var CAP=+(window.NM_GHCAP||50);if(CAP<100){var w0=NM_GH_W,mn=3600000/(CAP/2);if(w0.rem==null||!w0.reset||Date.now()/1000>w0.reset)return mn;var lf=Math.max(0,w0.reset-Date.now()/1000),r0=w0.rem-(100-CAP);if(r0<=5)return Math.max(mn,lf*1000+2000);return Math.min(600000,Math.max(mn,lf*1000/Math.max(1,(r0-5)/2)));}var w=NM_GH_W;if(w.rem==null||!w.reset||Date.now()/1000>w.reset)return 30000;var left=Math.max(0,w.reset-Date.now()/1000),r=w.rem;if(r<=5)return Math.max(60000,left*1000+2000);var g=left*1000/Math.max(1,(r-5)/2);return Math.min(180000,Math.max(30000,g));} /* sample-ghwrite: 書き込みの残り回数と回復までの時間から、2台で分けても足りるように送信の間を決める(最短30秒・最長3分)。NM_GHWRITE=false で従来の15秒 */
 function nmsTick(){if(nmsMode()!=='auto'||!GIST_CONFIGURED()||NMS.busy)return;if(nmsMan())return;if(!(S.scen&&S.scen.sel))return;
   if(document.getElementById('nmDragG'))return;var h=nmsHash();
-  if(NMS.lastHash&&h!==NMS.lastHash){NMS.quiet=0;if(!NMS.dirtyAt)NMS.dirtyAt=Date.now();var G=window.NM_SYNCGAP!==false;if(G&&document.getElementById('nmMvBar'))return; /* sample-syncgap(ダルマ「同期の間隔を調整？」GitHub 403 上限): 移動の途中(1ヘクスごと)は送らず、移動を終えてから送る */if(Date.now()-NMS.dirtyAt>=(G?5000:2500)&&(!G||!NMS.pushAt||Date.now()-NMS.pushAt>=nmsPushGap())){NMS.dirtyAt=0;NMS.pushAt=Date.now();nmsPush();}return;} /* sample-syncgap: 変わってから5秒待ち、前の送信から15秒は空ける。NM_SYNCGAP=false で従来(2.5秒) */
+  if(NMS.lastHash&&h!==NMS.lastHash){NMS.quiet=0;if(!NMS.dirtyAt)NMS.dirtyAt=Date.now();var G=window.NM_SYNCGAP!==false;if(G&&document.getElementById('nmMvBar'))return; /* sample-syncgap(ダルマ「同期の間隔を調整？」GitHub 403 上限): 移動の途中(1ヘクスごと)は送らず、移動を終えてから送る */if(Date.now()-NMS.dirtyAt>=(nmFbOn()&&window.NM_FBFAST!==false?1000:G?5000:2500)&&(!G||!NMS.pushAt||Date.now()-NMS.pushAt>=nmsPushGap())){NMS.dirtyAt=0;NMS.pushAt=Date.now();nmsPush();}return;} /* sample-syncgap: 変わってから5秒待ち、前の送信から15秒は空ける。NM_SYNCGAP=false で従来(2.5秒) */
   NMS.dirtyAt=0;if(!NMS.lastHash){NMS.lastHash=h;if(!NMS.pushed1){NMS.pushed1=1;nmsPush();return;}} /* v1523(ダルマ「マップの同期がまだダメ」): 起動・同期オールにした直後は、変化が無いと送らなかった(前から置いていたカウンターが相手に届かない)。最初に1回送る */
   if(document.visibilityState==='hidden')return; /* v1657: 画面に出ていない時は受信しない */
   var pm=nmFbOn()?1500:window.NM_GH_ADAPT===false?6000:Math.min(20000,6000+Math.max(0,(NMS.quiet||0)-5)*2000); /* sample-ghrate: 相手も自分も変化がない受信が続いたら、6秒→最長20秒まで間を空ける。どちらかが変われば6秒に戻す */
@@ -41474,7 +41475,7 @@ function nmAsTouch(){var ts=nmAsTurnSig(),ps=nmAsPfSig();if(NM_GS.ts!=null&&NM_G
 function nmAsKick(){if(!nmAsOn())return;clearTimeout(NM_GS.kt);NM_GS.kt=setTimeout(function(){try{if(nmsRole()&&GIST_CONFIGURED()&&S.scen&&S.scen.sel)nmGsSync({auto:1});}catch(e){}},1200);}
 /* v1536(ダルマ「同期ライト 状態を変えたらすぐ(約1秒後)に送る」): 自分の編成(ユニット・混乱/PIN/CX/負傷・SW)が変わったら、20秒を待たずに送る */
 (function(){var o=saveState,sig=null;saveState=function(){var r=o.apply(this,arguments);try{if(typeof nmGsBtnOn==='function'&&nmGsBtnOn()&&nmsRole()&&S.scen&&S.scen.sel){var sc=S.scen.sel,G=nmGsOwn((S.savedGroups&&S.savedGroups[sc])||{}),x=sc+JSON.stringify(Object.keys(G).sort().map(function(k){return [k,nmGsGrpCore(G[k])];}));if(sig!==null&&x!==sig)nmAsKick();sig=x;}}catch(e){}return r;};})();
-function nmAsLoop(){if(NM_GS.loop)return;try{NM_GS.ts=nmAsTurnSig();NM_GS.ps=nmAsPfSig();}catch(e){}setTimeout(function(){try{if(nmAsOn()&&nmsRole()&&GIST_CONFIGURED()&&S.scen&&S.scen.sel)nmGsSync({auto:1});}catch(e){}},1500);NM_GS.loop=setInterval(function(){try{if(document.visibilityState!=='visible'||!nmAsOn()||!nmGsBtnOn()||!nmsRole()||!GIST_CONFIGURED()||!(S.scen&&S.scen.sel))return;nmGsSync({auto:1});}catch(e){}},20000);}
+function nmAsLoop(){if(NM_GS.loop)return;try{NM_GS.ts=nmAsTurnSig();NM_GS.ps=nmAsPfSig();}catch(e){}setTimeout(function(){try{if(nmAsOn()&&nmsRole()&&GIST_CONFIGURED()&&S.scen&&S.scen.sel)nmGsSync({auto:1});}catch(e){}},1500);NM_GS.loop=setInterval(function(){try{if(document.visibilityState!=='visible'||!nmAsOn()||!nmGsBtnOn()||!nmsRole()||!GIST_CONFIGURED()||!(S.scen&&S.scen.sel))return;var gap=(nmFbOn()&&window.NM_FBFAST!==false)?3000:20000;if(Date.now()-(NM_GS.lastAuto||0)<gap-500)return;NM_GS.lastAuto=Date.now();nmGsSync({auto:1});}catch(e){}},3000);} /* v1805(ダルマ「おすすめで実施」): Firebase の時は部隊の登録・ターン表・部隊の状態を3秒ごと、地図は変更から1秒で送る(Gist の時は従来の20秒・5秒)。NM_FBFAST=false で従来 */
 function nmAsTurnLbl(t){var ph=(PHASE_SEQ.filter(function(x){return x.id===t.phase;})[0]||{}).lbl||'';return 'ターン'+t.cur+(t.half?' 裏':' 表')+(ph?'('+ph+')':'');}
 function nmGsSync(o){o=o||{};var Q=!!o.auto,sc=S.scen&&S.scen.sel;if(!sc){if(!Q)btToast('シナリオを選んでください');return;}
   if(!GIST_CONFIGURED()){if(!Q)btToast('GitHub Gistの設定がありません(シナリオタブ「BATTLE RECORD」の同期設定でトークンとGist IDを入れてください)');return;}

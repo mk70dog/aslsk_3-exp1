@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1804)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1805)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1804 から再開、返事待ちなし(ダルマが2台で Firebase に切り替えて試す。結果待ち)。2台のログ: 1P は 16:44 に T5裏 を受信済み。2P は 17:06 に開き直し(前回ログ 13:58 の1件だけ=古い保存)T4表 pfph のまま、書き込み制限が解けた 17:17:05 に受信より先に送信→1P が 17:16:55 に「ターン4 表(準備)」を受け取り戻った。受信は時刻(at)比較なので古いターンでも時刻が新しいと通った。修正: nmTurnAccept=ターン・表裏・フェイズの順(nmTurnOrd)で先の方を受け取り、前なら受け取らずログ。同じ位置は時刻。NM_TURNFWD=false で従来。ほか appUpdVerNo と dev/rel.py の版番号 \d{3}→\d+(v12.1000 で「最新版です v900」になる)。確認用 dev/turnfwd.js)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1805 から再開、返事待ちなし(ダルマが2台で Firebase に切り替えて試す。結果待ち)。2台のログ: 1P は 16:44 に T5裏 を受信済み。2P は 17:06 に開き直し(前回ログ 13:58 の1件だけ=古い保存)T4表 pfph のまま、書き込み制限が解けた 17:17:05 に受信より先に送信→1P が 17:16:55 に「ターン4 表(準備)」を受け取り戻った。受信は時刻(at)比較なので古いターンでも時刻が新しいと通った。修正: nmTurnAccept=ターン・表裏・フェイズの順(nmTurnOrd)で先の方を受け取り、前なら受け取らずログ。同じ位置は時刻。NM_TURNFWD=false で従来。ほか appUpdVerNo と dev/rel.py の版番号 \d{3}→\d+(v12.1000 で「最新版です v900」になる)。確認用 dev/turnfwd.js)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+  - v1805(ダルマ「レスポンスを最短にすると」→おすすめで実施): Firebase の時、nmsTick は変更から1秒で送る(移動中は送らない、送信の間 nmsPushGap 3秒)、nmAsLoop の編成同期は3秒ごと(Gist は20秒のまま)。NM_FBFAST=false で従来。ダルマは2台とも Firebase で「つながっている」を確認済み(ルーム鍵はダルマが持つ)
   - v1804: 判定モードのメインメニュー(M3・システムのタブ)に「🔥 同期の方法」が出ていなかった→ システムログの下に追加
   - v1803(「実施」で取り込み。sample-firebase: 同期の方法に Firebase Realtime Database。window.fetch を包み Firebase ON の時だけ api.github.com/gists の GET/PATCH を nmFbFetch で /aslsk/<ルーム鍵>/<ファイル名 .→,> {c,t} に置き換え、受信は EventSource の写し NM_FB.cache。匿名ログイン REST。送る間3秒・受信1.5秒。メニュー→システム「🔥 同期の方法」。ダルマの Firebase プロジェクト aslsk-sync(asia-southeast1、匿名ログイン有効、ルール {"rules":{"$app":{"$room":{".read/.write":"auth != null && $room.length >= 20"}}}} で aslsk と sumo(mk70dog/sumo)が共用)。URL・API キーは NM_FB_DEF に初期値。ルーム鍵は2台で同じ(localStorage aslsk_fb_room)。ログの Gistに送る は GitHub のまま(NM_FB_FETCH0)。NM_FIREBASE=false で使わない。手順 docs/FIREBASE_SETUP.md、偽 Firebase の2ページ確認 dev/firebase.js
   - v1802(「実施」で取り込み。sample-sxdr(ダルマ「自動ダイスロールになってしまうので手入力を表示する」=支援火器の受け渡しの「回収(dr<6)」nmSxPick が乱数だった): オートダイス OFF なら NM_SX.recP を立てて 1〜6・やめる の行、nmSxPickDr で判定。CX は +1。NM_SXDR=false で従来。確認用 dev/sxdr.js
