@@ -14,7 +14,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-02 いまの作業=v1790 から再開、返事待ちなし。セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1790 から再開、返事待ち: sample-rtlowman(ダルマ「匍匐潰走で終了できない？」: 潰走マップで隣の匍匐ヘクスを手でタップすると「手動」扱いで「まだ行き先(林・建物)ではありません」の赤い警告。サンプルは経路が隣の匍匐ヘクス1つだけなら「匍匐後退 6/6MF」・阻止なし・警告なし。NM_RTLOWMAN=false で従来。確認用 dev/rtlowman.js)。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
   - v1790(「実施」で取り込み。同期の Gist ID は 8ebcb51b204283e9ac7250f63d519eba。sample-loggist(ダルマ「別のiPadのログをGitHub同期で共有してクロードに渡す」→「実施」): システムログの画面に「⇅ Gistに送る」。同期の Gist に aslsk_log_p1.txt / aslsk_log_p2.txt(nmsRole)としてログ全文を PATCH(送信の枠を1回使う)。Claude 側は Gist の URL をもらって WebFetch で読めるか未確認(シェルからの api.github.com は 403)。NM_LOGGIST=false で出さない
   - v1789(「実施」で取り込み。sample-rofpbf(ダルマ「隣接 ROF 2倍にならない」): gEffFp はオート(距離から判定)でも rofMode のグループは gfp にそのまま渡し、g.sh が normal のままで PBF×2/TPBF×3 が付かなかった。rofMode で距離1は sh=pbf、距離0は tpbf にして gfp へ。MMG 5-12: 距離1 5→10・距離0 5→15。NM_ROFPBF=false で従来。確認用 dev/rofpbf.js
   - v1788(「実施」で取り込み。sample-syncretry(ダルマ「2P が vZ1 の部隊を vAA7 に移動したが 1P に出ない、2人とも同期ボタンを押した」2P のログ: 10:54 送信の枠切れ中に移動→429、11:11 再起動直後の送信も 403、11:13 以降は lastHash が今の地図と同じなので「変化なし」で一度も送らず。⇅同期 は自動同期ONだと編成だけでマップを送らない): nmsPush が失敗したら NMS.lastHash='(未送信)' にして、nmsTick が送信の間(nmsPushGap)のあとに送り直す。nmGsSync の手動(⇅同期)は自動同期ONでもマップを送って受け取る。NM_SYNCRETRY=false で従来
