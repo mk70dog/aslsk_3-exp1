@@ -4575,7 +4575,7 @@ var SCN=[
    ssr:["穀物ヘクスは全て「浸水（Marsh）」ヘクスとして扱う：いかなるユニットも進入できず、障害物・ヒンドランスとしても機能しない。浸水ヘクスに煙幕は配置できない。またCC6の森マスは開豁地（Open Ground）として扱う（森の絵柄は無視する）","独軍が初期配置するLMGは、必ずそれぞれ別々のヘクスに設置しなければならない","T4以降、独軍はMPh(移動フェイズ)またはAPh(突撃フェイズ)中に、南端・東端・西端のボード端（Q10〜Q1）から脱出できる"],
    f:{GER:{elr:5,u:["【初期配置：ヘクス列X〜S間、ヘクス番号2〜8】2-3-8[E]×2・8-0・7-0・LMG3-8×2","【T1以降、南端・東端・西端のQ10〜Q1から進入】5-4-8[E]×4・9-1・8-0・LMG3-8×1・DC30-1×1"]},
       USA:{elr:5,u:["【初期配置：Z7】7-4-7[E]×1・8-0×1","【初期配置：CC7】7-4-7[E]×1","【T1以降、CC7から進入】7-4-7[E]×5・9-2・9-1・8-1"]}}},
-  {id:"S20",losSSR:"BrushToOrchard",atk:"USA",north:"right",northLos:"up",
+  {id:"S20",losSSR:"BrushToOrchard",atk:"USA",north:"right",northLos:"up",northScreen:"right", /* sample-s20north(ダルマ「方位が合っていない」): 地図は回さず横長(カードと同じ向き)で出しているので、北は画面の右 */
    unusableHexes:[{board:"u",hexes:["P0","P1","P2","P3","P4","P5","P6","P7","P8","P9","P10"]},{board:"v",hexes:["R0","R1","R2","R3","R4","R5","R6","R7","R8","R9","R10"]}], // 2026-09修正(Kato指示「S20 uP0-uP10・vR0-vR10 使用不可」): 前回はP/R列とも仮でボードvにまとめて登録していたが(要修正指示のコメント残置)、今回P列=ボードu、R列=ボードvと明示されたため2盤面に分けて訂正
    maps:[{id:"u",range:{from:"W",to:"GG"},dir:"A0",pos:{col:0,row:0},letterPos:"bl"},{id:"v",range:{from:"R",to:"GG"},dir:"GG0",pos:{col:1,row:0},letterPos:"tr",rot:180,letterRot:-90}],mapNote:"ボードu(左)とボードv(右)を横並び配置(横長、縦置きではない)。北は右方向", // 2026-09追加(ダルマ「LOSタブ全体を左90度回転」): northLosを"right"→"up"に変更(サムネイル/バッジのnorth:"right"は変更なし、LOSタブのS_LOS.viewRot算出にのみ影響)。 // 2026-09追加(ダルマ指示): LOSタブでv盤を180度回転(rot:180)。既存のS3/S17と同じ確立済みの機構(印刷面が接続のため反転配置されている盤面向け)を流用。 // 2026-09新規追加(ダルマ提供シナリオPDFより実装)。2026-09修正(ダルマ提供の実物シナリオカード画像で確認): 前回(v6.32)はnorthLos削除・axis:v(縦置き)・letterPos:tlとしたが誤り。実物画像では北矢印は右向き、盤は横長1枚の帯としてu(左)/v(右)で描かれ、"u"の文字は左下(bl)。よってnorthLos:"right"を復元し、axis指定を削除、letterPosをu:bl/v:trに訂正。pos{col,row}はu=col0(左)・v=col1(右)のまま維持(実物画像の配置と一致)。2026-09再修正(ダルマ指摘): 使用ボードプレビューの赤色マーカー(hasFill)はrangeだけでなくdirも必須(コード上`bd.range&&bd.dir`)だったため、dir未設定だったuは赤マーカーが全く表示されない不具合があった。実物画像は継ぎ目(u/vの境界)を挟んで赤帯が連続して見えるよう、u側はrange末尾(GG)が右端=継ぎ目側になる標準順(dir:"A0")、v側はrange末尾(GG)が左端=継ぎ目側になる反転順(dir:"GG0")と判明(計算検証済み: u=68.8-100%が赤、v=0-46.9%が赤、境界で連続)。両方に反映。2026-09再修正(ダルマ指摘「矢印が右になっていない」): シナリオタブのプレビュー矢印は`sc.northDisp||sc.north`しか見ておらずnorthLosは見ていない(S4/S5/S6/S7/S9/S10/S14/S15/S16/S19が意図的にnorth:upを維持しnorthLosだけをLOSタブ専用にしている既存パターンがあるため、共通関数の参照先にnorthLosを追加するのは他シナリオへの影響が大きく不可)。S20は実物カード画像に「N▶」と明記されているため、S20個別にnorth:"right"を追加してバッジもLOSタブ回転も両方rightに統一した。ボードv/u/r/s/tの画像データを追加し表示可能であることを確認済み。
    // pos/range/letterPosは実物シナリオカード画像(2026-09)で最終確認済み。北は右方向(northLos:right)、u=左/v=右、横長配置。
@@ -54285,7 +54285,7 @@ function LOS_PAGE(){
   h+='<div style="position:relative">';
   // 2026-08変更(Kato指示): 「左90/右90」ボタンによる手動回転もコンパスの矢印に反映する。
   // シナリオ自動設定時の基準(baseViewRot、北=上になる角度)からの差分だけ矢印を回転させる。
-  var compassAngle=((S_LOS.viewRot-S_LOS.baseViewRot)%360+360)%360;
+  var compassAngle=((S_LOS.viewRot-S_LOS.baseViewRot+(sc&&sc.northScreen&&window.NM_NSCR!==false?({up:0,right:90,down:180,left:270})[sc.northScreen]||0:0))%360+360)%360; /* sample-s20north: 回さない時に北が上でないシナリオ(northScreen)はその向きから */
   h+=nmRmPanelHTML();try{h+=nmAcqCardHTML();}catch(e){}
   h+=nmStallPopHTML(); /* v343 */h+=nmVmvPopHTML(); /* v665 */h+=nmMvBarHTML(); /* v528 */
   h+='<div class="los-compass nmHvHide" style="position:absolute;top:6px;left:6px;z-index:5;pointer-events:none">';
