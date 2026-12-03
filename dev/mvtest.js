@@ -9,5 +9,5 @@ for(const c of q){await p.mouse.click(c.x,c.y);await p.waitForTimeout(700);}
 console.log(await p.evaluate(()=>{var pushed=0;var o0=nmsPush;var r={test:NM_MOVE&&NM_MOVE.test,used:nmMvUsed(),at:(function(){var eh=NM_MOVE.eh;return BTG.nodes[btNodeOf(eh.boardId,eh.col,eh.row)].nm;})()};nmGsSync({});return JSON.stringify(r);}));
 await p.locator('#nmMvBar').screenshot({path:'/tmp/sm/mvtest_bar.png'});
 const r=await p.evaluate(()=>{var eh=NM_MOVE.eh,q=nmClientOfNode(btNodeOf(eh.boardId,eh.col,eh.row));return {x:q.x-260,y:q.y-140,width:420,height:260};});await p.screenshot({path:'/tmp/sm/mvtest_map.png',clip:r});
-console.log(await p.evaluate(()=>{var b=[...document.querySelectorAll('#nmMvBar button')].filter(x=>/テスト終了/.test(x.textContent))[0];b.click();var eh=nmSideList('f').filter(e=>e.grp===window.__s)[0];return 'after '+BTG.nodes[btNodeOf(eh.boardId,eh.col,eh.row)].nm+' move='+!!NM_MOVE+' st='+JSON.stringify(eh.st);}));
+console.log(await p.evaluate(()=>{var b=[...document.querySelectorAll('#nmMvBar button')].filter(x=>/終える\(元に戻す/.test(x.textContent))[0];b.click();var eh=nmSideList('f').filter(e=>e.grp===window.__s)[0];return 'after '+BTG.nodes[btNodeOf(eh.boardId,eh.col,eh.row)].nm+' move='+!!NM_MOVE+' st='+JSON.stringify(eh.st);}));
 console.log(JSON.stringify(e));await b.close();})();
