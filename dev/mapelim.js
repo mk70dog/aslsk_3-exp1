@@ -1,0 +1,12 @@
+// sample-mapelim: 地図のユニットのメニューの状態の行に「除去」
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820},deviceScaleFactor:2});const e=[];p.on('pageerror',x=>e.push(String(x)));
+await p.goto('file://'+__dirname+'/../index.html',{timeout:180000});await p.waitForTimeout(4000);
+await p.evaluate(()=>{S.nmMode='judge';NAVTAB('los');});await p.waitForTimeout(3000);await p.evaluate(()=>{try{SSEL('S20');}catch(x){}});await p.waitForTimeout(4000);await p.evaluate(()=>{var o=document.getElementById('nmTv');if(o)o.remove();});
+console.log(await p.evaluate(async()=>{S.nmV20={dr:2,bal:0};if(!S.nmLoss)S.nmLoss={};S.nmLoss.S20=1;await btEnsureGraph();var N=BTG.nodes,id=nm=>N.findIndex(n=>n.nm===nm),n=id('vZ8');
+ var sd=nmSuSide('GER'),H=nmHexOfNode(n),slot=nmGeFreeSlot();nmGeAddCore(slot,'GER','smc','7-0');nmGeAddCore(slot,'GER','mmc','4-3-6[C]');nmGeAddCore(slot,'GER','mmc','2-3-6[C](HS)');nmGeList(slot).items.forEach(x=>x.broken=true);nmGeSync(slot);nmSideList(sd).push({boardId:H.boardId,col:H.col,row:H.row,st:{},grp:slot});window.__s=slot;window.__n=n;
+ NM_SEL_EH=nmSideList(sd).filter(e=>e.grp===slot)[0];NM_UNIT1=sd;nmOpenMenuAt(n);await new Promise(r=>setTimeout(r,500));var bs=[...document.querySelectorAll('#btRm button,#btRm [onclick]')].filter(b=>/nmGrpElim/.test(b.getAttribute('onclick')||''));return 'elimBtns '+bs.length;}));
+await p.waitForTimeout(600);await p.evaluate(()=>{var b=document.getElementById('btRm');if(b)b.style.zIndex='2147483000';});await p.locator('#btRm').screenshot({path:'/tmp/sm/mapelim1.png'});
+console.log(await p.evaluate(async()=>{var bs=[...document.querySelectorAll('#btRm [onclick]')].filter(b=>/nmGrpElim/.test(b.getAttribute('onclick')||''));bs[1].click();await new Promise(r=>setTimeout(r,500));var o={vp:S.nmLoss.S20,left:nmGeList(window.__s).items.map(x=>x.label).join(',')};
+ var b2=[...document.querySelectorAll('#btRm [onclick]')].filter(b=>/nmGrpElim/.test(b.getAttribute('onclick')||''));o.btns2=b2.length;['0','0'].forEach(()=>{var c=[...document.querySelectorAll('#btRm [onclick]')].filter(b=>/nmGrpElim/.test(b.getAttribute('onclick')||''))[0];if(c)c.click();});await new Promise(r=>setTimeout(r,500));o.vp2=S.nmLoss.S20;o.marker=nmSideList(nmSuSide('GER')).filter(e=>e.grp===window.__s).length;o.rm=!!document.getElementById('btRm');return JSON.stringify(o);}));
+console.log(JSON.stringify(e));await b.close();})();
