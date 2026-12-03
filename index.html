@@ -40371,8 +40371,12 @@ function nmSxGive(n,ci,toSlot,toPid){var R=NM_SX,list=nmSxList(),c=list[ci];if(!
 function nmSxDrop(n,ci,trash){var R=NM_SX,c=nmSxList()[ci];if(!c)return;nmBkSnap(trash?'支援火器を捨てる':'支援火器を配置');nmSxTake(R.slot,c);nmGeSync(R.slot);
   if(!trash){var H=nmHexOfNode(R.n),sc=nmSuScen();if(!S.nmSwDrop)S.nmSwDrop={};if(!S.nmSwDrop[sc])S.nmSwDrop[sc]=[];S.nmSwDrop[sc].push({b:H.boardId,c:H.col,r:H.row,nat:nmGeList(R.slot).nat,kind:c.kind,id:c.id,uid:c.uid||null});}
   nmStSave();nmSxRe(n);}
-function nmSxPick(n,di,pid){var R=NM_SX,sc=nmSuScen(),H=nmHexOfNode(R.n),L=S.nmSwDrop[sc],mine=nmSxDrops(H),x=mine[di];if(!x)return;
-  var dr=1+Math.floor(Math.random()*6),ok=dr<6;try{logResult(function(){return {tabLbl:'MAP 回収',text:nmSxName(x.kind,x.id)+' 回収dr'+dr+' → '+(ok?'成功':'失敗'),color:ok?'#00aa55':'#cc3333',detail:null};});}catch(e){} /* v438: 回収dr<6 */
+/* sample-sxdr(ダルマ「自動ダイスロールになってしまうので手入力を表示する」): 支援火器の受け渡しの「回収(dr<6)」。オートダイス OFF なら出目 1〜6 を入れる(CX は +1) */
+function nmSxPickDr(n,dr){var R=NM_SX;if(!R||!R.recP)return;var P=R.recP;R.recP=null;nmSxPick(n,P.di,P.pid,dr);}
+function nmSxPick(n,di,pid,drIn){var R=NM_SX,sc=nmSuScen(),H=nmHexOfNode(R.n),L=S.nmSwDrop[sc],mine=nmSxDrops(H),x=mine[di];if(!x)return;
+  if(drIn==null&&window.NM_SXDR!==false&&!nmAdOn()){R.recP={di:di,pid:pid};nmSxRe(n);return;}
+  var cxU=false;try{cxU=!!(nmGeList(R.slot).items||[]).filter(function(q){return q.pid===pid;}).some(function(q){return q.cx;});}catch(e){}
+  var dr0=drIn!=null?drIn:1+Math.floor(Math.random()*6),dr=dr0+(window.NM_SXDR!==false&&cxU?1:0),ok=dr<6;try{logResult(function(){return {tabLbl:'MAP 回収',text:nmSxName(x.kind,x.id)+' 回収dr'+dr+' → '+(ok?'成功':'失敗'),color:ok?'#00aa55':'#cc3333',detail:null};});}catch(e){} /* v438: 回収dr<6 */
   if(!ok){btToast('回収dr'+dr+': 失敗(dr<6で回収)');nmSxRe(n);return;}btToast('回収dr'+dr+': 成功');nmBkSnap('支援火器を拾う');nmDropGone(sc,x);L.splice(L.indexOf(x),1);
   if(x.kind==='sw'){var uid=x.uid;var used=nmGeSwUsed();if(!uid||used[uid]){var j=0;while(used[x.id+'_'+j])j++;uid=x.id+'_'+j;}nmSwGrpIn(R.slot,uid,pid);}else nmSuGiveCore(R.slot,pid,{kind:x.kind,id:x.id});nmGeSync(R.slot);nmStSave();nmSxRe(n);}
 function nmSxName(kind,id){if(kind==='dc')return 'DC 30-1';if(kind==='lw'){var w=LATW_DATA.filter(function(x){return x.id===id;})[0];return w?w.lbl:id;}var t=SWT.filter(function(x){return x.id===id;})[0];return t?swLblT(t.lbl):id;}
@@ -40390,7 +40394,7 @@ function nmRmSxItems(n){var R=NM_SX;if(!R)return nmRMenuItems(n);var it=[],L=NM_
     if(tg.length)it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">渡す</span>',btns:tg});
     it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">このヘクスに</span>',btns:[['置く',"nmSxDrop("+n+","+ci+",0)"],['捨てる',"nmSxDrop("+n+","+ci+",1)"]]});});
   var dr=nmSxDrops(H);if(dr.length){it.push({sep:1});dr.forEach(function(x,di){it.push({ic:'fire',img:nmSuSwImg(x.kind,x.id,30),t:nmSxName(x.kind,x.id)+' <span style="font-size:11px;color:#c8a032">このヘクスに置いてある</span>'});
-    var tg2=its.filter(function(q){return !q.broken;}).map(function(q){return [q.label.replace(/\[.*$/,''),"nmSxPick("+n+","+di+","+q.pid+")"];});if(tg2.length)it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">回収(dr&lt;6)</span>',btns:tg2});});}
+    var tg2=its.filter(function(q){return !q.broken;}).map(function(q){return [q.label.replace(/\[.*$/,''),"nmSxPick("+n+","+di+","+q.pid+")"];});var RP=NM_SX&&NM_SX.recP;if(RP&&RP.di===di&&window.NM_SXDR!==false){var pq=its.filter(function(q){return q.pid===RP.pid;})[0];it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#ffd070">'+(pq?pq.label.replace(/\[.*$/,''):'')+' 回収の dr'+(pq&&pq.cx?'(CX +1)':'')+'</span>',btns:[1,2,3,4,5,6].map(function(k){return [String(k),"nmSxPickDr("+n+","+k+")"];}).concat([['やめる',"NM_SX.recP=null;nmSxRe("+n+")"]])});}else if(tg2.length)it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">回収(dr&lt;6)</span>',btns:tg2});});}
   if(!nmSxList().length&&!dr.length)it.push({ic:'info',t:'この編成は支援火器を持っていません'});
   it.push({sep:1});it.push({ic:'hex',t:'編成の準備を開く',sub:'OBから支援火器を持たせる',f:"BtRmClose();nmSuOpen('"+d.nat+"')"});
   return it;}
