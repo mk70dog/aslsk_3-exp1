@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1809</title>
+<title>ASL SKシリーズv1810</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1809">
+<meta property="og:title" content="ASL SKシリーズv1810">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -11012,7 +11012,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.1009"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.1010"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1810="v1810(ダルマ画像「コレは削除」: 部隊のメニューの「移動の記録(臨機射撃)」を出さない・記録もしない(移動中の「ここで攻撃を受ける」を使う)。NM_MVLOG=true で戻る)";
 var APP_VERSION_HIST_v1809="v1809(移動の小窓に「🎯 ここで攻撃を受ける」。そのヘクスで一時停止して位置を同期、相手が撃った結果(混乱・PIN・除去)をユニットごとに入れる。混乱・PINは「分けてここに残す」(新しい部隊・SWも一緒・移動済み)、残りは「移動を続ける」(MFはそのまま)/「全員ここで止まる」。NM_MVATK=false で出さない)";
 var APP_VERSION_HIST_v1808="v1808(部隊のメニューに「移動の記録(臨機射撃)」。移動を終えた時の道すじ(ヘクス・累計MF)を部隊に残して同期し、地図に番号つきで表示。リアル盤で撃ったヘクスの「🎯 ここで撃った」で部隊をそこに置き(FFNAM・開豁地はFFMOを入れる)、撃った後「ここで止まった」/「〜に戻す」。記録はその手番だけ。NM_MVLOG=false で出さない)";
 var APP_VERSION_HIST_v1807="v1807(地図のメニューの士気チェックの上に「分割・合流」。専用の小窓で、分割は残る/新しい部隊の箱にカウンター・持っているSW・状態を出し、タップで移して「✓ 分ける」。合流はまとめた後の中身を見せて1回で。NM_SPLMRG=false で出さない)";
@@ -49366,7 +49367,7 @@ function nmRmSmItems(n){var G=NM_GE;if(!G)return nmRMenuItems(n);var H=NM_RM_HEX
    移動を終えた時、通ったヘクスと累計MFを部隊の状態 st.mvRt に残す(地図の同期で相手にも届く)。
    部隊のメニュー「移動の記録(臨機射撃)」→ 地図に道すじ+ヘクスごとの「ここで撃った」→ 部隊をそのヘクスに置いて射撃(FFNAM・開豁地なら FFMO を入れる)
    → 「ここで止まった」/「〜に戻す」。st.mvRt はこの手番(ターン・表裏)だけ表示。NM_MVLOG=false で出さない */
-var NM_ML=null;
+var NM_ML=null;if(window.NM_MVLOG===undefined)window.NM_MVLOG=false; /* v1810(ダルマ画像「コレは削除」): 移動の記録(臨機射撃)は出さない・記録もしない(v1809 の「ここで攻撃を受ける」を使う)。NM_MVLOG=true で戻る */
 function nmMlTk(){var t=S.turn||{};return (+t.cur||1)*10+(+t.half||0);}
 function nmMlSave(M,eh,st){if(window.NM_MVLOG===false||M.test)return;if(eh.veh||eh.gun){delete st.mvRt;return;}var rh=(S_LOS.route&&S_LOS.route.hexes)||[],h=[];rh.forEach(function(c){if(c.vcaChange)return;var l=h[h.length-1];if(l&&l[0]===c.boardId&&l[1]===c.col&&l[2]===c.row){l[3]=c.moveCum!=null?c.moveCum:l[3];return;}h.push([c.boardId,c.col,c.row,c.moveCum!=null?c.moveCum:(c.cum||0),c.terrain||'']);});
   if(h.length<2){delete st.mvRt;return;}st.mvRt={h:h,im:M.im||'n',tk:nmMlTk(),at:Date.now()};delete st.ffRet;}
