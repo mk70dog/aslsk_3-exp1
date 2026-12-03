@@ -13525,7 +13525,7 @@ function appForceUpdate(){
    アプリ更新を押したら、まずサーバーの sw.js(小さいファイル)の APP_VERSION を見る。いまの版と同じなら「最新版です vNNN」で終わり(読み込み直さない)。
    新しい版がある・確認できない時は従来どおり更新する */
 var appForceUpdateRun=appForceUpdate;
-function appUpdVerNo(v){var m=String(v||'').match(/v12\.(\d{3})/);return m?800+(+m[1]):null;}
+function appUpdVerNo(v){var m=String(v||'').match(/v12\.(\d+)/);return m?800+(+m[1]):null;}
 appForceUpdate=function(){
   if(!navigator.onLine){try{showToast('オフラインのため更新できません','red');}catch(e){}return;}
   var en=(typeof S!=='undefined'&&S&&S.lang==='en');try{showToast(en?'Checking for updates…':'最新版か確認中…','blu');}catch(e){}
@@ -41379,6 +41379,10 @@ function nmAiNoSync(){try{return typeof btActive==='function'&&!!btActive();}cat
 function nmJsLv(){if(nmAiNoSync())return 'none';var v=S.nmJSync;return v==='none'||v==='all'?v:'lite';}
 function nmJsSet(v){try{if(S.nmMode!=='judge'&&S.nmMode!=='online'){var m0=nmModeNow();if(m0==='judge'||m0==='online')S.nmMode=m0;}}catch(e){} /* 同期オールで nmsMode が auto になっても判定モードのまま */S.nmJSync=v;try{saveState();}catch(e){}try{nmsStart();}catch(e){}try{nmFtActFill();}catch(e){}try{if(v!=='none')nmAsKick();}catch(e){}btToast(T('同期')+': '+(v==='none'?T('ナシ'):v==='all'?T('オール(部隊の登録・ターン表・部隊の状態・マップ)'):T('ライト(部隊の登録・ターン表)')));}
 function nmAsOn(){try{if(nmModeNow()==='judge'&&nmJsLv()==='none')return false;}catch(e){}return S.nmAsOn!==false;}
+/* sample-turnfwd(ダルマ「ターンが戻ってしまう 同期の制限がかかってすぐ後」2台のログ: 1P は 16:44 に T5裏 を受け取っていたが、2P は 17:06 に開き直した時の古い T4表 のまま 17:17:05 に先に送り(受け取る前)、1P が 17:16:55 にそれを受け取って T4表 に戻った): 
+   ターン表の受信は「時刻が新しい方」ではなく「ターン・表裏・フェイズが先の方」を受け取る。相手のほうが前なら受け取らず、ログに残す(こちらの次の送信で相手が追いつく)。同じ位置なら従来どおり時刻で。NM_TURNFWD=false で従来 */
+function nmTurnOrd(t){if(!t)return -1;var ids=(typeof PHASE_SEQ!=='undefined'?PHASE_SEQ:[]).map(function(x){return x.id;}),pi=Math.max(0,ids.indexOf(t.phase||'rph'));return (+t.cur||1)*1000+(+t.half||0)*100+pi+(t.ended?50:0);}
+function nmTurnAccept(t){if(window.NM_TURNFWD===false)return (t.at||0)>(S.nmAsTurnAt||0);var ro=nmTurnOrd(t),lo=nmTurnOrd(S.turn);if(ro>lo)return true;if(ro<lo){try{if(NM_GS.tfw!==ro){NM_GS.tfw=ro;nmDbg('ターン表: 相手('+nmAsTurnLbl(t)+')がこちら('+nmAsTurnLbl(S.turn)+')より前なので受け取らない');}}catch(e){}return false;}return (t.at||0)>(S.nmAsTurnAt||0);}
 function nmAsTurnSig(){var t=S.turn||{};return [t.cur,t.half,t.phase,t.ended?1:0].join('|');}
 function nmAsPfSig(){var p=S.pfTracker||{};return String(p.used||0);}
 function nmAsTouch(){var ts=nmAsTurnSig(),ps=nmAsPfSig();if(NM_GS.ts!=null&&NM_GS.ts!==ts)S.nmAsTurnAt=Date.now();if(NM_GS.ps!=null&&NM_GS.ps!==ps)S.nmAsPfAt=Date.now();NM_GS.ts=ts;NM_GS.ps=ps;}
@@ -41414,7 +41418,7 @@ function nmGsSync(o){o=o||{};var Q=!!o.auto,sc=S.scen&&S.scen.sel;if(!sc){if(!Q)
       var Me=nmGsSt('nmEdAck'),PE=P.edits||{},nAp=0;Object.keys(PE).forEach(function(k){var e=PE[k];if(!e||!e.at||(Me[k]||0)>=e.at)return;nmGsApplyEdit(sc,k,e);Me[k]=e.at;nAp++;});
       if(nAp){got.push('判定結果'+nAp+'編成');own=nmGsOwn(S.savedGroups[sc]||{});nOwn=Object.keys(own).length;ack=Me;needSend=true;}
       var sg=function(M){return JSON.stringify(Object.keys(M).filter(function(k){return /^相手/.test(k);}).sort().map(function(k){return [k,M[k]];}));};if(sg(old)!==sg(G))got.push('編成'+nIn);
-      if(P.turn&&(P.turn.at||0)>(S.nmAsTurnAt||0)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;S.nmAsTurnAt=t.at;try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}got.push(nmAsTurnLbl(t));turn=t;}
+      if(P.turn&&nmTurnAccept(P.turn)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;S.nmAsTurnAt=Math.max(t.at||0,S.nmAsTurnAt||0);try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}got.push(nmAsTurnLbl(t));turn=t;}
       if(P.pf&&(P.pf.at||0)>(S.nmAsPfAt||0)){S.pfTracker=S.pfTracker||{};S.pfTracker.used=P.pf.used||0;S.nmAsPfAt=P.pf.at;var L=null;try{L=nmPfLimit();}catch(e){}got.push('PF 残り'+(L?(L.limit-(P.pf.used||0))+'/'+L.limit:'?'));pf=P.pf;}
       NM_GS.ts=nmAsTurnSig();NM_GS.ps=nmAsPfSig();
       if(got.length||!Q){NM_GS.at=Date.now();try{saveState();}catch(e){}try{Draw();}catch(e){}try{var ijE=document.getElementById('nmIj');if(NM_IJ&&!NM_IJ.vfStage&&ijE&&ijE.style.display!=='none')nmIjDraw();}catch(e){}try{nmFtBotFill();}catch(e){}try{if(NM_SU)nmSuDraw();}catch(e){}}} /* ダルマ報告「AB判定のバーが表示しない」+ログ: 自動同期の受信のたびに、ステップ2で隠れているスポット判定まで描き直して判定の準備(nmIjGo)をやり直し、ステップ2のパネルを閉じて隠れたスポット判定が残っていた。見えている時だけ描き直す */

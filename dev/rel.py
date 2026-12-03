@@ -5,7 +5,7 @@ import re,sys,os
 root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 p=lambda f:os.path.join(root,f)
 s=open(p('index.html'),encoding='utf-8').read()
-m=re.search(r'APP_VERSION="ASLSK3M-v12\.(\d{3})"',s);old=800+int(m.group(1));new=old+1
+m=re.search(r'APP_VERSION="ASLSK3M-v12\.(\d+)"',s);old=800+int(m.group(1));new=old+1
 hist=sys.argv[1] if len(sys.argv)>1 else ''
 if not hist.startswith('v%d('%new):hist='v%d(%s'%(new,hist) if not hist.startswith('(') else 'v%d%s'%(new,hist)
 h='var APP_VERSION_HIST_v%d="v%d('%(old,old);assert s.count(h)==1,'HIST行が見つからない'
