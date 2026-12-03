@@ -53965,12 +53965,12 @@ function losCompassSVG(angleDeg){
   // 主要4方位の目盛り(N/E/S/W、Nだけ長め+明るい色で強調)
   [0,90,180,270].forEach(function(a){
     var rad=a*Math.PI/180;
-    var inR=(a===0)?R-6:R-3.5;
+    var nn=window.NM_CMPN!==false,inR=(a===0&&!nn)?R-6:R-3.5;
     var x1=cx+Math.sin(rad)*inR,y1=cy-Math.cos(rad)*inR;
     var x2=cx+Math.sin(rad)*R,y2=cy-Math.cos(rad)*R;
-    h+=ln(x1,y1,x2,y2,(a===0)?1.8:1.2,(a===0)?'#e8eef5':'#8899aa');
+    h+=ln(x1,y1,x2,y2,(a===0&&!nn)?1.8:1.2,(a===0&&!nn)?'#e8eef5':'#8899aa');
   });
-  h+='<text x="'+cx+'" y="'+(cy-R+11)+'" font-size="6.5" fill="#e8eef5" font-weight="bold" text-anchor="middle">N</text>';
+  if(window.NM_CMPN===false)h+='<text x="'+cx+'" y="'+(cy-R+11)+'" font-size="6.5" fill="#e8eef5" font-weight="bold" text-anchor="middle">N</text>'; /* sample-compassn(ダルマ「Nを無くす」): 枠の上の N の文字と、上だけ長い目盛りをやめる(北は赤い針で見る)。NM_CMPN=false で従来 */
   // 針(北=ダークレッド/南=ダークブルーグレーの2色羅針盤スタイル)。角度分だけ回転。
   h+='<g transform="rotate('+angleDeg+' '+cx+' '+cy+')">';
   h+='<polygon points="'+cx+','+(cy-12)+' '+(cx-3)+','+cy+' '+(cx+3)+','+cy+'" fill="#8b1e1e" opacity="0.9"/>';
