@@ -37441,6 +37441,7 @@ function nmUnitMenu(it,H,n,sd){
     it.push({ic:'hex',t:nmGrpLbl(eh.grp)+'を編集',sub:'ユニットを加える・外す(射撃タブの編成'+eh.grp+'も同じ内容になる)',f:"nmGeOpen("+n+",'"+sd+"','"+eh.grp+"')"}); /* v1413(ダルマ指示「〜を編集を回復の上に表示」) */
     if(nmLwList(eh).length||nmPfWep(nmGeList(eh.grp).nat))/* sample-lwtop(ダルマ「回復ボタンの上に軽対戦車兵器・機関銃で攻撃にする」) */ it.push({ic:'fire',t:'軽対戦車兵器'+(nmLwList(eh).some(function(x){return x.mg;})?'・機関銃':'')+'で攻撃',sub:(nmLwList(eh).map(function(x){return x.w.lbl;}).join('・')||'PFはこのシナリオでは使わない設定')+'　車両・建物内の歩兵へ',f:"nmLwOpen("+n+",'"+sd+"')"}); /* v417 / v431 */
     var nbk=nmGeList(eh.grp).items.filter(function(x){return x.broken;}).length;if(nbk||window.NM_NEED===0)it.push({ic:'sel',t:nbk?'回復(混乱'+nbk+')':'回復',sub:nbk?'混乱しているユニットの回復。指揮官回復・自己回復をダイスで':'混乱しているユニットはいません(この部隊の回復パネル)',f:"nmRlOpen("+n+",'"+sd+"')"}); /* v416 → v1439(ダルマ「回復を追加」→ rlm2_1): 混乱がなくても出す。開くのはこの部隊の回復パネル */
+    if(window.NM_SPLMRG!==false){try{var _sm=nmSmCan(sd,eh);if(_sm)it.push({ic:'hex',t:'分割・合流',sub:_sm,f:"nmSmOpen("+n+",'"+sd+"','"+eh.grp+"')"});}catch(e){}} /* sample-splmrg */
     if(window.NM_MCQ_ON!==0)it.push({ic:'sel',t:'士気チェック(MC・PTC)',sub:'攻撃の結果と別に振る時(指揮官がやられた後のMC・手でかけるPTCなど)',f:"NM_MCQ={sd:'"+sd+"',slot:'"+eh.grp+"',r:null,k:Date.now()};NM_RM_SUB='mcq';btRmReopen("+n+")"}); /* sample-mcq */
     if(nbk)it.push({ic:'move',t:'潰走(混乱'+nbk+')',sub:'混乱したユニットを林・建物へ(6MF)。潰走義務・阻止の士気チェック・潰走できない時の除去',f:"nmRtmStartAt("+n+",'"+sd+"')"}); /* v430 → v947: 地図表示で */
     var hasDc=!!eh.dcPlaced;try{hasDc=hasDc||nmSuDcList(eh.grp).length>0;}catch(e){hasDc=true;}if(hasDc)it.push({ic:'fire',t:eh.dcPlaced?'爆薬(DC)を爆発させる → '+BTG.nodes[eh.dcPlaced.n].nm:'爆薬(DC)を配置',sub:eh.dcPlaced?'AFPh(前進射撃フェイズ): X#未満で30FP(TEM)':'隣接ヘクスへ設置(DCを持つ統制状態の分隊)',f:"nmDcOpen("+n+",'"+sd+"')"}); /* v430 */
@@ -46616,15 +46617,15 @@ function nmGeMoveUnit(k,pid,k2,nat){var L=nmGeList(k).items||[],i=-1;L.forEach(f
 function nmGeSplitDo(n){var G=NM_GE;if(!G||!G.spl||!G.spl.length)return;var H=NM_RM_HEX;if(!H)return;var eh=nmAllAt(H,G.sd).filter(function(e){return e.grp===G.slot;})[0];if(!eh)return;var d=nmGeList(G.slot),nat=d.nat,nk=nmGeFreeSlot();if(!nk){btToast(T('空いている編成がありません'));return;}
   nmBkSnap('部隊を分割');try{nmGrpTagFreeze(nat);var TM=nmGrpTagMap(),t0=TM.t[G.slot]||'A';TM.t[G.slot]=t0.replace(/\+$/,'')+'1';TM.t[nk]=t0.replace(/\+$/,'')+'2';}catch(e){}var sel=G.spl.slice(),nm=[];sel.forEach(function(pid){var y=nmGeMoveUnit(G.slot,pid,nk,nat);if(y)nm.push(y.label);});
   var ne={boardId:eh.boardId,col:eh.col,row:eh.row,st:JSON.parse(JSON.stringify(eh.st||{})),grp:nk};nmSideList(G.sd).push(ne);G.spl=[];
-  try{nmDbg('部隊を分割: '+nmGrpLbl(G.slot)+' → '+nmGrpLbl(nk)+' ('+nm.join(' ')+')');}catch(e){}try{saveState();}catch(e){}Draw();btToast(nmGrpLbl(nk)+' '+T('を作りました'));NM_RM_SUB='grpedit';btRmReopen(n);}
+  try{nmDbg('部隊を分割: '+nmGrpLbl(G.slot)+' → '+nmGrpLbl(nk)+' ('+nm.join(' ')+')');}catch(e){}try{saveState();}catch(e){}Draw();btToast(nmGrpLbl(nk)+' '+T('を作りました'));NM_RM_SUB=(G.from||'grpedit');btRmReopen(n);}
 function nmGeMergeDo(n,k){var G=NM_GE;if(!G||!k||k===G.slot)return;var H=NM_RM_HEX;if(!H)return;var d=nmGeList(k),nat=nmGeList(G.slot).nat||d.nat,lb=nmGrpLbl(k);nmBkSnap('部隊を合流');try{nmGrpTagFreeze(nat);var TM=nmGrpTagMap(),ta=TM.t[G.slot],tb=TM.t[k];if(ta&&tb){var w=nmGrpTagCmp(ta,tb)<=0?ta:tb;TM.t[G.slot]=/\+$/.test(w)?w:w+'+';}delete TM.t[k];}catch(e){}
   (d.items||[]).slice().forEach(function(x){nmGeMoveUnit(k,x.pid,G.slot,nat);});
   (nmGeList(k).sw||[]).slice().forEach(function(u){nmSwGrpOut(k,u);nmSwGrpIn(G.slot,u,null);});
   try{(nmSuLwList(k)||[]).slice().reverse().forEach(function(e,j,a){nmSuLwDel(k,a.length-1-j);nmSuLwAdd(G.slot,e.id,null);});}catch(e){}
   try{(nmSuDcList(k)||[]).slice().forEach(function(){nmSuDcDel(k,0);nmSuDcAdd(G.slot,null);});}catch(e){}
   nmGeSync(k);nmGeSync(G.slot);var L=nmSideList(G.sd);for(var i=L.length-1;i>=0;i--){var e=L[i];if(e&&e.grp===k&&e.boardId===H.boardId&&e.col===H.col&&e.row===H.row)L.splice(i,1);}
-  try{nmDbg('部隊を合流: '+lb+' → '+nmGrpLbl(G.slot));}catch(e){}try{saveState();}catch(e){}Draw();btToast(lb+' '+T('を合流しました'));NM_RM_SUB='grpedit';btRmReopen(n);}
-function nmGeSplTog(n,pid){var G=NM_GE;if(!G)return;G.spl=G.spl||[];var i=G.spl.indexOf(pid);if(i>=0)G.spl.splice(i,1);else G.spl.push(pid);NM_RM_SUB='grpedit';btRmReopen(n);}
+  try{nmDbg('部隊を合流: '+lb+' → '+nmGrpLbl(G.slot));}catch(e){}try{saveState();}catch(e){}Draw();btToast(lb+' '+T('を合流しました'));NM_RM_SUB=(G.from||'grpedit');btRmReopen(n);}
+function nmGeSplTog(n,pid){var G=NM_GE;if(!G)return;G.spl=G.spl||[];var i=G.spl.indexOf(pid);if(i>=0)G.spl.splice(i,1);else G.spl.push(pid);NM_RM_SUB=(G.from||'grpedit');btRmReopen(n);}
 function nmRmGrpEditItems(n){
   var G=NM_GE;if(!G)return nmRMenuItems(n);var L=NM_SIDE_LBL[G.sd],d=nmGeList(G.slot),nat=d.nat,it=[],nc=(UNITS[nat]&&UNITS[nat].col)||'#ccddee';
   function q(x){return String(x).replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
@@ -49331,6 +49332,28 @@ function nmRmMcqItems(n){var Q=NM_MCQ,it=[];it.push({ic:'back',t:'← 戻る',su
   it.push({row:1,ic:'mc',t:'種類',btns:R.map(function(x){return [(Q.r===x[0]?'✓':'')+x[1],"NM_MCQ.r='"+x[0]+"';NM_MCQ.k=Date.now();NM_MC=null;nmMcqRe("+n+")"];})});
   if(!Q.r){it.push({ic:'info',t:'<span style="color:#8fa6bd;font-size:13px">PTC=混乱しないでPINだけ・NMC=修正なしのMC・1〜4MC=DR+1〜+4</span>'});return it;}
   nmMcSection(it,n,eh,Q.r,'mcq:'+Q.slot+':'+Q.r+':'+Q.k,'nmMcqRe',{pick:1});return it;}
+/* sample-splmrg(ダルマ「士気チェックの上に分割・合流を追加 部隊の分割 合流がわかりやすく実施できる」): 専用の小窓。NM_SPLMRG=false で出さない */
+function nmSmOth(sd,H,slot){var o=[];try{nmAllAt(H,sd).forEach(function(e){if(e.grp&&e.grp!==slot&&!e.veh&&!e.gun&&o.indexOf(e.grp)<0)o.push(e.grp);});}catch(e){}return o;}
+function nmSmCan(sd,eh){if(!eh||!eh.grp||eh.veh||eh.gun)return '';var H={boardId:eh.boardId,col:eh.col,row:eh.row},n=(nmGeList(eh.grp).items||[]).length,o=nmSmOth(sd,H,eh.grp).length,a=[];if(n>=2)a.push('2つに分ける');if(o)a.push('同じヘクスの部隊('+o+')とまとめる');return a.join('・');}
+function nmSmOpen(n,sd,slot){NM_GE={sd:sd,slot:slot,spl:[],from:'splmrg'};NM_RM_SUB='splmrg';btRmReopen(n);}
+function nmSmCtr(un,x,sz){var c=vaslCtrHTML('u:'+un+'|'+x.label,sz);if(!c&&/\[/.test(x.label))c=vaslCtrHTML('u:'+un+'|'+x.label.replace(/\[.*$/,''),sz);if(!c&&!/\[/.test(x.label))['[E]','[1]','[2]','[G]'].some(function(q){c=vaslCtrHTML('u:'+un+'|'+x.label+q,sz);return !!c;});return c||('<span style="padding:2px 4px;border:1px solid #556;border-radius:4px">'+x.label+'</span>');}
+function nmSmBox(ttl,col,L,un,emp){return '<div style="flex:1;min-width:130px;border:2px solid '+col+';border-radius:10px;padding:6px 8px"><div style="font-size:12px;font-weight:800;color:'+col+';margin-bottom:4px">'+ttl+'</div><div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-height:44px">'+(L.length?L.map(function(x){return nmSmCtr(x.nat||un,x,40);}).join(''):'<span style="color:#6b7f95;font-size:12px">'+emp+'</span>')+'</div></div>';}
+function nmRmSmItems(n){var G=NM_GE;if(!G)return nmRMenuItems(n);var H=NM_RM_HEX,d=nmGeList(G.slot),un=d.nat,its=d.items||[],sp=G.spl||[],me=nmGrpLbl(G.slot),it=[];
+  it.push({ic:'back',t:'← 戻る',sub:'メニューに戻る',f:"NM_GE=null;btRmReopen("+n+")"});
+  it.push({sep:1,lbl:'分割 ― '+me+' を2つに分ける'});
+  if(its.length<2)it.push({ic:'info',t:'<span style="color:#8fa6bd">ユニットが1個なので分けられません</span>'});
+  else{var keep=its.filter(function(x){return sp.indexOf(x.pid)<0;}),mv=its.filter(function(x){return sp.indexOf(x.pid)>=0;});
+    it.push({ic:'info',t:'<div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">'+nmSmBox(me+' に残る','#5dade2',keep,un,'(全部移すことはできない)')+'<div style="align-self:center;font-size:24px;color:#ffd060">→</div>'+nmSmBox('新しい部隊','#3ca878',mv,un,'下で移すユニットをタップ')+'</div>'});
+    it.push({row:1,ic:'sel',t:'移すユニットをタップ<div style="font-size:11px;color:#8899aa">もう一度タップで戻す。持っているSWも一緒に移る</div>',btns:its.map(function(x,i){var on=sp.indexOf(x.pid)>=0;return [(on?'✓ ':'')+'<span style="display:inline-flex;align-items:center;gap:3px">'+nmGeNo(i)+nmSmCtr(x.nat||un,x,30)+'<span style="margin-left:3px">'+x.label+'</span>'+nmGeCarHTML(G.slot,x.pid,d.nat,18)+nmGeStHTML(x)+'</span>',"nmGeSplTog("+n+","+x.pid+")"];})});
+    var ok=sp.length&&sp.length<its.length;
+    it.push({ic:'move',t:'<span style="color:'+(ok?'#3ca878':'#6b7f95')+';font-weight:800">✓ 分ける('+(ok?mv.length+'個で新しい部隊を作る':'移すユニットを選んでください')+')</span>',sub:'同じヘクスに置く。状態(混乱・PIN・移動済みなど)はそのまま',f:ok?"nmGeSplitDo("+n+")":"btToast(T('移すユニットを選んでください'))"});}
+  var oth=nmSmOth(G.sd,H,G.slot);
+  it.push({sep:1,lbl:'合流 ― 同じヘクスの部隊を '+me+' にまとめる'});
+  if(!oth.length)it.push({ic:'info',t:'<span style="color:#8fa6bd">同じヘクスにほかの部隊がいません</span>'});
+  oth.forEach(function(k){var dk=nmGeList(k),lk=nmGrpLbl(k);
+    it.push({row:1,ic:'hex',t:'<div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">'+nmSmBox(lk+'(なくなる)','#e59866',dk.items||[],dk.nat,'(中身なし)')+'<div style="align-self:center;font-size:24px;color:#ffd060">→</div>'+nmSmBox('まとめた後の '+me,'#5dade2',its.concat(dk.items||[]),un,'')+'</div>',btns:[['✓ '+lk+' を '+me+' にまとめる',"nmGeMergeDo("+n+",'"+k+"')"]]});});
+  return it;}
+(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='splmrg'){NM_RM_SUB=null;return nmRmSmItems(n);}return o.apply(this,arguments);};})();
 (function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;return nmRmMcqItems(n);}return o.apply(this,arguments);};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
 function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:NM_MOVE.test?'試し移動':'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
