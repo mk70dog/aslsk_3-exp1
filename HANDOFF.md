@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1792)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1793)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,23 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1792 から再開、返事待ち: sample-vpelim(ダルマ「ユニットの手動削除を追加してVPに反映」「VPの手動調整の追加」→選択「除去ボタン追加」「下バーVPタップで−＋」: 部隊のユニット一覧に「除去」nmGeElim(外して S20 独・S47 米なら nmVpOf47 を S.nmLoss に足す。✕ は従来どおり VP なし)、下バーの VP の数字タップで nmVpPop(− ＋)。NM_GEELIM/NM_VPPOP=false で従来。確認用 dev/vpelim.js)、sample-bmfix(ダルマ 実カウンター確認: 混乱時士気 独2-3-6=4・4-3-6=5・4-4-7=7・2-3-7=6・4-6-7=7・2-4-7=6、米5-3-6=7・6-6-7=8。データと違うのは 独2-3-6[C](HS) bm5→4、米6-6-7[E] bm7→8 の2つだけ。米3-4-7[E](HS) bm7 は実カウンターも7で変更なし)。ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-03 / v1791)
-
-## 0. いまの作業(作業の区切りごとに更新して push する)
-
-- v1654(ダルマ「マップ上側がぼやけている？」「ipadバージョンアップ後」): 時計の帯(--nmsat)の上限 24px→60px。iPadOS更新で帯が高くなり、地図が帯の下に入ってOSにぼかされていた(推定)。システムログの見出しに「上の帯: safe-area-inset-top / --nmsat / アイコンかSafari」を追加(確認用)。
-
-- v1655(ダルマ「いくつ以下で成功を表示する」→sample-bogok→「実施」): ボグ判定の DRM の札の右に緑の札「DR 11以下で成功(原DR 11−DRM 以下)」、DRM≧10 は「原DR 2でも成功しない(必ずボグ)」(NM_BOGOK=0 で消す)。
-
-- v1656(ダルマ「同期エラー」ログ: 08:47〜09:44 自動同期失敗 送信 403 が続いた): fetch のラッパー(NM_GH_BO)で Gist への書き込みが 403/429 のとき GitHub のメッセージ・残り回数をログに出し、retry-after(なければ 60秒→倍々 最大10分)書き込みを止める(止めている間は 429「待機中」を返す)。ログの先頭に「GitHub書き込み:」行。原因は短時間の書き込みすぎ(secondary rate limit)と推定、要ログ確認。
-
-- v1657(ログ「GitHub 403: API rate limit exceeded ... 残り回数 0」=1時間5000回の上限): Gist の受信(GET)に ETag(If-None-Match)を付け、変わっていなければ 304(回数に数えない)で前の中身を使う(NM_GH_EC、NM_GH_ETAG=0 で無効)。画面が隠れている時はマップ同期の受信をしない。上限のときは x-ratelimit-reset まで書き込みを止める。ログに「受信 変化なし N回・あり M回」。
-
-- v1658(ダルマ「側面？」S21 T-34@vS6(向き下)←PzIV@tZ0 が「側面に命中」): btHitFacing の境界線上の幅 ±0.5°→±1.5°。地図の画像のヘクスがゆがんでいて向きの角度が 89.0°/149.8°… とずれ、境界線上(30°)が 30.9°になっていた。境界線上は攻撃側に不利な面(3.2.4)=前面。
-
-- v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
-
-- **【2026-12-03 いまの作業=v1791 から再開、返事待ち: sample-rtcommit(ダルマ「匍匐後退 6/6MF と表示し、終了方法は？」: 地図のユニットから開いた潰走マップ(M.real)には確定がなく「終了」は閉じるだけ。帯に緑の「✓ 潰走する」→ nmRtmCommit が選んだ経路(匍匐後退・行き先・手で引いた経路、手動は行き先に着いていること)で nmRtGo(第4引数 PX)と同じ処理→潰走の結果パネル。NM_RTCOMMIT=false で出さない。確認用 dev/rtcommit.js)。セッション session_01QrxZq7SKF2q6xNPnzdC2zq。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+- **【2026-12-03 いまの作業=v1793 から再開、返事待ちなし。2台のログ(Gist aslsk_log_p1/p2.txt)は api.github.com/gists/ID を WebFetch で要約として読める(raw は robots で不可)。1P 11:59:51 に「応答なし10.5秒」(v1790更新直後の地図タップ)、1P ヘッダー陣営GERと地図myNat USAのずれ、どちらも未調査。旧: 2026-12-02 v1790、セッション session_01QrxZq7SKF2q6xNPnzdC2zq。】**
+  - v1793(「実施」で sample-bmfix・sample-vpelim を取り込み): 混乱時士気を実カウンターに(独2-3-6[C](HS) bm5→4・米6-6-7[E] bm7→8、ほかはダルマ確認で一致、米3-4-7も7)。部隊のユニット一覧に「除去」nmGeElim(外して S20 独・S47 米なら nmVpOf47 を S.nmLoss に加算、✕ は VP なし)、下バーの VP の数字タップで nmVpPop(− ＋)。NM_GEELIM/NM_VPPOP=false で従来。確認用 dev/vpelim.js
   - v1792(「実施」で取り込み。sample-rtcommit(ダルマ「匍匐後退 6/6MF と表示し、終了方法は？」): 地図のユニットから開いた潰走マップ(M.real)の帯に緑の「✓ 潰走する」→ nmRtmCommit が選んだ経路(匍匐後退・行き先・手で引いた経路、手動は行き先に着いていること)で nmRtGo(第4引数 PX)と同じ処理→潰走の結果パネル。NM_RTCOMMIT=false で出さない。確認用 dev/rtcommit.js
   - v1791(「実施」で取り込み。sample-rtlowman(ダルマ「匍匐潰走で終了できない？」): 潰走マップで手で引いた経路が隣の匍匐ヘクス1つだけなら匍匐後退(全MF・阻止なし・行き先でなくてよい SK 3.6)として表示、「まだ行き先ではありません」の警告を出さない。nmRtmManSet で pick.low、nmRtmManTap は手動の匍匐からも続けて引ける。NM_RTLOWMAN=false で従来。確認用 dev/rtlowman.js
   - v1790(「実施」で取り込み。同期の Gist ID は 8ebcb51b204283e9ac7250f63d519eba。sample-loggist(ダルマ「別のiPadのログをGitHub同期で共有してクロードに渡す」→「実施」): システムログの画面に「⇅ Gistに送る」。同期の Gist に aslsk_log_p1.txt / aslsk_log_p2.txt(nmsRole)としてログ全文を PATCH(送信の枠を1回使う)。Claude 側は Gist の URL をもらって WebFetch で読めるか未確認(シェルからの api.github.com は 403)。NM_LOGGIST=false で出さない
