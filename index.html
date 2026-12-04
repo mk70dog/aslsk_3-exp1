@@ -49430,8 +49430,8 @@ function nmSmOpp(eh){if(window.NM_SMOPP===false||!eh||!eh.grp)return false;try{i
 function nmSmGhost(eh){if(window.NM_SMOPP===false||!eh||!eh.grp||eh.veh||eh.gun||eh.hip||nmOppTmp(eh))return false;try{if(!/^相手/.test(eh.grp))return false;var d=nmGeList(eh.grp);return !(d.items||[]).length&&!(d.sw||[]).length;}catch(e){return false;}}
 (function(){var o=nmAllAt;nmAllAt=function(H,sd){var r=o.apply(this,arguments);try{if(r&&r.length)r=r.filter(function(e){return !nmSmGhost(e);});}catch(e){}return r;};})();
 (function(){var o=nmGrpSVG;nmGrpSVG=function(eh){try{if(nmSmGhost(eh))return '';}catch(e){}return o.apply(this,arguments);};})();
-/* sample-gesw(ダルマ「分割合流はバックをブラックにする」→「ブラックではなく混乱などと同じ色」): 編成の画面の「分割・合流」ボタンを 混乱 などのボタン(.rmB)と同じ地・影に */
-(function(){try{var st=document.createElement('style');st.textContent='#btRm .rmIt:has(.nmSmBtnMk){background:#14171d!important;border:none!important;border-radius:3px!important;box-shadow:0 3px 0 #0e0e0c,0 4px 2px rgba(0,0,0,.45)!important}';document.head.appendChild(st);}catch(e){}})();
+/* sample-gesw(ダルマ「分割合流はバックをブラックにする」→「ブラックではなく混乱などと同じ色」→「影はなし」): 編成の画面の「分割・合流」ボタンを 混乱 などのボタン(.rmB)と同じ地に、影なし */
+(function(){try{var st=document.createElement('style');st.textContent='#btRm .rmIt:has(.nmSmBtnMk){background:#14171d!important;border:none!important;border-radius:3px!important;box-shadow:none!important}';document.head.appendChild(st);}catch(e){}})();
 (function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;return nmRmMcqItems(n);}return o.apply(this,arguments);};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
 function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:NM_MOVE.test?'試し移動':'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
