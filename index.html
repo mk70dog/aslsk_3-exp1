@@ -49434,7 +49434,7 @@ function nmSmGhost(eh){if(window.NM_SMOPP===false||!eh||!eh.grp||eh.veh||eh.gun|
 (function(){var o=nmGrpSVG;nmGrpSVG=function(eh){try{if(nmSmGhost(eh))return '';}catch(e){}return o.apply(this,arguments);};})();
 /* sample-gesw(ダルマ「分割合流はバックをブラックにする」→「ブラックではなく混乱などと同じ色」→「影はなし」): 編成の画面の「分割・合流」ボタンを 混乱 などのボタン(.rmB)と同じ地に、影なし */
 (function(){try{var st=document.createElement('style');st.textContent='#btRm .rmIt:has(.nmSmBtnMk){background:#14171d!important;border:none!important;border-radius:3px!important;box-shadow:none!important}';document.head.appendChild(st);}catch(e){}})();
-(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;return nmRmMcqItems(n);}return o.apply(this,arguments);};})();
+(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;if(window.NM_MCQWIDE!==false)NM_RM_CUR='mcq';return nmRmMcqItems(n);} /* sample-mcqwide(ダルマ「マップメニュー士気チェックも通常通り横長の画面で表示」): NM_MCQWIDE=false で従来 */return o.apply(this,arguments);};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
 function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:NM_MOVE.test?'試し移動':'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
 /* v1630(ダルマ「全て実施」): 砲のカウンターの下に操作する兵(乗員=緑・非正規=橙・なし=赤)。NM_GUNOPLBL=0 で消す */
