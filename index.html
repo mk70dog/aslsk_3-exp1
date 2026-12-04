@@ -49370,7 +49370,7 @@ function nmRmSmItems(n){var G=NM_GE;if(!G)return nmRMenuItems(n);var H=NM_RM_HEX
   oth.forEach(function(k){var dk=nmGeList(k),lk=nmGrpLbl(k);
     it.push({row:1,ic:'hex',t:'<div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">'+nmSmBox(lk+'(なくなる)','#e59866',(dk.items||[]).map(function(x){return {x:x,k:k};}),dk.nat,'(中身なし)')+'<div style="align-self:center;font-size:24px;color:#ffd060">→</div>'+nmSmBox('まとめた後の '+me,'#5dade2',its.map(function(x){return {x:x,k:G.slot};}).concat((dk.items||[]).map(function(x){return {x:x,k:k};})),un,'')+'</div>'+nmSmGrpSt(G.sd,H,k)+nmSmGrpSt(G.sd,H,G.slot),btns:[['✓ '+lk+' を '+me+' にまとめる',"nmGeMergeDo("+n+",'"+k+"')"]]});});
   return it;}
-(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='splmrg'){NM_RM_SUB=null;return nmRmSmItems(n);}return o.apply(this,arguments);};})();
+(function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='splmrg'){NM_RM_SUB=null;if(window.NM_SMWIDE!==false)NM_RM_CUR='splmrg';return nmRmSmItems(n);} /* sample-smwide(ダルマ「分割合流はこの画面(横長)にする」): 地図のメニューから開いても横長(rmFull)。NM_SMWIDE=false で従来 */return o.apply(this,arguments);};})();
 /* v1808(ダルマ「相手が分隊の移動画面を確認して臨機射撃ができるようにする」→「リアル盤の後で確認する」→実施):
    移動を終えた時、通ったヘクスと累計MFを部隊の状態 st.mvRt に残す(地図の同期で相手にも届く)。
    部隊のメニュー「移動の記録(臨機射撃)」→ 地図に道すじ+ヘクスごとの「ここで撃った」→ 部隊をそのヘクスに置いて射撃(FFNAM・開豁地なら FFMO を入れる)
