@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820},deviceScaleFactor:2});
+await p.goto('file:///home/claude/aslsk_3-exp1/index.html',{timeout:180000});await p.waitForTimeout(4000);
+await p.evaluate(()=>{S.nmMode='judge';NAVTAB('los');});await p.waitForTimeout(3000);await p.evaluate(()=>{try{SSEL('S20');}catch(x){}});await p.waitForTimeout(4000);await p.evaluate(()=>{var o=document.getElementById('nmTv');if(o)o.remove();});
+const q=await p.evaluate(async()=>{await btEnsureGraph();var N=BTG.nodes,id=nm=>N.findIndex(x=>x.nm===nm),n=id('vZ7');var sd='f',H=nmHexOfNode(n),slot=nmGeFreeSlot();nmGeAddCore(slot,'USA','mmc','6-6-7[E]');nmGeSync(slot);nmSideList(sd).push({boardId:H.boardId,col:H.col,row:H.row,st:{},grp:slot});Draw();await new Promise(r=>setTimeout(r,300));nmMvStart(n,sd);await new Promise(r=>setTimeout(r,500));nmMvTest();await new Promise(r=>setTimeout(r,300));return ['vZ8','vZ9','vZ10','vAA10'].map(x=>nmClientOfNode(id(x)));});
+for(const c of q){await p.mouse.click(c.x,c.y);await p.waitForTimeout(600);}
+await p.evaluate(()=>{document.querySelectorAll('.btToast,#btToast').forEach(x=>x.remove());});
+const clip=await p.evaluate(()=>{var eh=NM_MOVE.eh,q=nmClientOfNode(btNodeOf(eh.boardId,eh.col,eh.row));return {x:q.x-330,y:q.y-200,width:420,height:300};});
+await p.screenshot({path:'/tmp/sm/tr_map.png',clip});
+const B=(t,c,bg,sub)=>`<div style="margin:7px 0;padding:11px;white-space:normal;border-radius:12px;background:${bg||'#26323f'};color:${c||'#e8eef5'};font-weight:800;font-size:17px;text-align:center;border:1px solid #3a4a5a">${t}${sub?`<div style="font-size:11px;font-weight:600;opacity:.85">${sub}</div>`:''}</div>`;
+const H=(c,t)=>`<div style="color:${c};font-weight:800;font-size:14px;margin-bottom:2px">${t}</div>`;
+const bar=async (f,h)=>{await p.evaluate(h=>{var b=document.getElementById('nmMvBar');b.style.width='300px';b.style.maxWidth='300px';b.innerHTML='<div style="padding:10px 12px;width:100%;box-sizing:border-box;white-space:normal;font-family:inherit;color:#e8eef5">'+h+'</div>';},h);await p.waitForTimeout(300);await p.locator('#nmMvBar').screenshot({path:'/tmp/sm/'+f});};
+await bar('trA.png',H('#9fd3ff','A 道すじを残して自分でなぞる')+'<div style="font-size:12px;color:#8fa6bd">試し移動を終えても橙の点線と番号が地図に残る。本番の移動はいつも通り1ヘクスずつタップ(点線が目印)</div><div style="font-size:22px;font-weight:800;color:#ffd060;margin-top:6px">移動中 2/6MF</div><div style="font-size:12px;color:#ffb020">試しの道すじ ②まで済み(あと2ヘクス)</div>'+B('■ ここで止まる','#111','#ffb020')+B('🎯 ここで攻撃を受ける')+B('✕ 試しの線を消す'));
+await bar('trB.png',H('#ffb020','B この道すじで本番にする(一度に)')+'<div style="font-size:12px;color:#8fa6bd">試し移動の小窓にボタンを1つ追加。押すと同じ道すじで本番の移動を終えるところまで進める</div><div style="font-size:22px;font-weight:800;color:#ffd060;margin-top:6px">🧪 試し移動中 4/6MF</div>'+B('✓ この道すじで本番にする','#111','#3ca878','起点から AA10 まで本番の移動(4MF)')+B('■ 終える(元に戻す)')+B('↶ 1ヘクス取り消す'));
+await bar('trC.png',H('#6fe08a','C 道すじに沿って1ヘクスずつ進む')+'<div style="font-size:12px;color:#8fa6bd">本番の移動で「次へ」を押すたびに試しの道すじの次のヘクスへ。途中で止まる・攻撃を受けるもできる</div><div style="font-size:22px;font-weight:800;color:#ffd060;margin-top:6px">移動中 2/6MF</div>'+B('▶ 次のヘクスへ(③ Z10)','#111','#3ca878','試しの道すじ 2/4')+B('▶▶ 最後まで進む(AA10)')+B('■ ここで止まる','#111','#ffb020')+B('🎯 ここで攻撃を受ける'));
+await b.close();})();
