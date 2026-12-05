@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-05 / v1819)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-05 / v1820)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,7 +14,8 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1819 から再開、返事待ち: sample-ghclr(ダルマ「試しを消す方法は？」→案1+案2「両方」: nmStLegendHTML を包んで凡例に橙の「✕ 試しの線」札=nmGhClear、nmRMenuItems を包んで その部隊(grp・veh が一致)のヘクスのメニューの最後に「試しの線を消す」。確認 dev/mvghost.js)。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
+- **【2026-12-03 いまの作業=v1820 から再開、返事待ちなし(v1820 で 試しの線を消す札・メニュー を本番に。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
+  - v1820(→sample-ghclr→実施): ダルマ「試しを消す方法は？」→案1+案2「両方」: nmStLegendHTML を包んで凡例に橙の「✕ 試しの線」札=nmGhClear、nmRMenuItems を包んで その部隊(grp・veh が一致)のヘクスのメニューの最後に「試しの線を消す」。確認 dev/mvghost.js
   - v1819(ダルマ「試し移動した後にラインを残して本番の移動をトレース」→sample-mvtrace 案A→sample-mvghost→実施): ダルマ「案A ... サンプル」(sample-mvtrace の3案から A): 試し移動の nmMvCancel(test)で nmGhSave → NM_MVGHOST={h:[[b,c,r,累計MF]],grp,veh,sd,sc}(この iPad だけ・同期しない)。地図に nmGhSVG(橙の点線と番号、本番でなぞり済みは灰色)。本番の移動の小窓に nmGhBarHTML「試しの道すじ ① まで済み(あと1ヘクス)」/外れた・別の部隊の表示+「✕ 試しの線を消す」nmGhClear。その部隊の本番の移動を終える(nmMvEnd)と消える。NM_MVGHOSTON=false で出さない。確認 dev/mvghost.js
   - v1818(ダルマ「マークは必要ない？」→説明(青枠の印・S47の要塞化)→「実施」): nmPlMkShow(mk0)=NM_PLMARK===true か、そのヘクスにマークがある か nmFortScen()(S47)の時だけ「マーク」の big を出す(枠の列数も減らす)。出さない時に NM_PL.kind=mark なら resid に。確認 dev/plres.js
   - v1817(→sample-plres→実施): ダルマ画像=配置パネル「残留火力マーカーを配置可能にする サンプル」: 地形・マーカーの枠に「✸ 残留」big(resid)→ 1・2・4・6・8・12・16・20・24・30・36FP のタイル(nmResTileSVG)と「残留を消す」= nmPlRes(S_LOS.resid に置く・変える・消す、地図の札・同期は今と同じ)。NM_PLRES=false で出さない。確認 dev/plres.js
