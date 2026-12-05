@@ -1,4 +1,4 @@
-# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-05 / v1821)
+# ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-06 / v1821)
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -14,7 +14,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1821 から再開、返事待ち: sample-newphoto(ダルマが Gemini で作った35枚=国籍9×(成功・失敗・撃破)+故障4・走行不能・ROF3。960×540 JPEG で末尾の <script> に入れ BADGE_NAT_PHOTO/_FAIL/_KILL を国籍キーの [b64,1](バッジ左下)に、BADGE_PHOTO_MALF/IMM/ROFMG/ROFHIT も差し替え(前のは NM_PH_OLD)。nmResImgShow が NM_RES_NAT=r.nat を立て、nmResPhotoTag0 は国籍キーがあればその国、無ければ枢軸=GER・他=USA。NM_NEWPHOTO=false で前の写真。確認 dev/newphoto.js。気になる点: スロバキア成功の写真のヘルメットにロレーヌ十字)。v1821 で 試しの線を消すの位置 を本番に。v1820 で 試しの線を消す札・メニュー を本番に。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
+- **【2026-12-03 いまの作業=v1821 から再開、返事待ち: sample-newphoto(ダルマが Gemini で作った35枚=国籍9×(成功・失敗・撃破)+故障4・走行不能・ROF3。960×540 JPEG で末尾の <script> に入れ BADGE_NAT_PHOTO/_FAIL/_KILL を国籍キーの [b64,1](バッジ左下)に、BADGE_PHOTO_MALF/IMM/ROFMG/ROFHIT も差し替え(前のは NM_PH_OLD)。nmResImgShow が NM_RES_NAT=r.nat を立て、nmResPhotoTag0 は国籍キーがあればその国、無ければ枢軸=GER・他=USA。NM_NEWPHOTO=false で前の写真。確認 dev/newphoto.js。気になる点: スロバキア成功(SLO ok)の写真のヘルメットにロレーヌ十字と青い線→ダルマが Gemini で作り直すかもしれない。届いたら sample-newphoto の末尾 <script> の BADGE_NAT_PHOTO の SLO だけ差し替える(960×540 q76 の base64、[b64,1])。次: ダルマの「実施」で sample-newphoto を main に入れて版を上げる。指示書 docs/GEMINI_RESULT_IMAGES.md は「今の写真をお手本に添付」が効いた)。v1821 で 試しの線を消すの位置 を本番に。v1820 で 試しの線を消す札・メニュー を本番に。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
   - v1821(→sample-ghpos→実施): ダルマ画像「お試し線消すを対戦車兵器の上に表示」: 部隊のメニューの「試しの線を消す」を、軽対戦車兵器(なければ 分割・合流/士気チェック)の項目の前に入れる。NM_GHPOS=false で最後。確認 dev/mvghost.js
   - v1820(→sample-ghclr→実施): ダルマ「試しを消す方法は？」→案1+案2「両方」: nmStLegendHTML を包んで凡例に橙の「✕ 試しの線」札=nmGhClear、nmRMenuItems を包んで その部隊(grp・veh が一致)のヘクスのメニューの最後に「試しの線を消す」。確認 dev/mvghost.js
   - v1819(ダルマ「試し移動した後にラインを残して本番の移動をトレース」→sample-mvtrace 案A→sample-mvghost→実施): ダルマ「案A ... サンプル」(sample-mvtrace の3案から A): 試し移動の nmMvCancel(test)で nmGhSave → NM_MVGHOST={h:[[b,c,r,累計MF]],grp,veh,sd,sc}(この iPad だけ・同期しない)。地図に nmGhSVG(橙の点線と番号、本番でなぞり済みは灰色)。本番の移動の小窓に nmGhBarHTML「試しの道すじ ① まで済み(あと1ヘクス)」/外れた・別の部隊の表示+「✕ 試しの線を消す」nmGhClear。その部隊の本番の移動を終える(nmMvEnd)と消える。NM_MVGHOSTON=false で出さない。確認 dev/mvghost.js
