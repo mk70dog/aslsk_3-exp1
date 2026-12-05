@@ -41005,11 +41005,12 @@ function nmVehEndAsk(mode,L){var o=document.getElementById('nmVehEnd');if(o)o.re
 function nmMvEnd(mode){var M=NM_MOVE;if(!M)return;nmMvSync();var eh=M.eh,st=nmStOf(eh),u=nmMvUsed();if(!M.vwOk){try{nmMvSync();var VL=nmVehEndIssues(M);if(VL.length){nmVehEndAsk(mode||'',VL);return;}}catch(e){console.log('vehEnd',e);}}
   if(eh.veh){if(mode==='mot')st.mv='mot';else st.mv=u>3?4:(u>1?3:(u>0?1:0));}else if(u>0)st.mv=1;
   try{nmMlSave(M,eh,st);}catch(e){console.log('mvlog',e);} /* v1808 */
+  try{if(window.NM_MVGHOST&&!M.test&&NM_MVGHOST.grp===eh.grp)NM_MVGHOST=null;}catch(e){} /* sample-mvghost: 本番の移動を終えたら試しの線を消す */
   NM_MOVE=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e){}BtRmClose();Draw();
   btToast(eh.veh?('止まりました: '+(mode==='mot'?'Motion':(u+'MP使用'))):('止まりました: '+u+'MF使用'));}
 function nmMvTest(){var M=NM_MOVE;if(!M)return;var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.facing=o.f;e.tca=o.t;e.st=o.st;e.ce=o.ce;M.test=true;M.recT=[];M.recP=null;M.extra=0;M.ceDone=0;try{if(S_LOS.route&&S_LOS.route.hexes)S_LOS.route.hexes=S_LOS.route.hexes.slice(0,1);}catch(x){}try{nmDbg('試し移動を始めた(同期しない)');}catch(x){}btToast(T('試し移動: 進むヘクスをタップ。本番ではなく、同期もしません'));try{Draw();}catch(x){}}
 function nmMvTestOn(){try{return typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.test&&window.NM_MVTEST!==false;}catch(e){return false;}}
-function nmMvCancel(){var M=NM_MOVE;if(!M)return;var wasT=!!M.test;var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.facing=o.f;e.tca=o.t;e.st=o.st;e.ce=o.ce;NM_MOVE=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e2){}BtRmClose();Draw();btToast(wasT?T('試し移動を終えて元の場所に戻しました'):'移動を取り消しました');try{if(wasT)nmDbg('試し移動を終えた(元に戻した)');}catch(e3){}}
+function nmMvCancel(){var M=NM_MOVE;if(!M)return;var wasT=!!M.test;if(wasT){try{nmGhSave(M);}catch(eG){console.log('ghost',eG);}}var e=M.eh,o=M.orig;e.boardId=o.b;e.col=o.c;e.row=o.r;e.facing=o.f;e.tca=o.t;e.st=o.st;e.ce=o.ce;NM_MOVE=null;if(S_LOS.routeMode)LosToggleRouteMode();S_LOS.route=null;try{saveState();}catch(e2){}BtRmClose();Draw();btToast(wasT?T('試し移動を終えて元の場所に戻しました'):'移動を取り消しました');try{if(wasT)nmDbg('試し移動を終えた(元に戻した)');}catch(e3){}}
 function nmCeBlockMsg(eh){try{var st=(eh&&eh.st)||{};if(st.stun||st.shock)return '麻痺・Shockの車両はCEにできません(7.7)';if(st.fired==='準備')return '準備射撃(PFPh)で撃った車両は、このMPhにハッチを切り替えられません(7.7)';if(st.fired==='移動射撃')return '移動中射撃をした車両は、このMPhにハッチを切り替えられません(7.7)';}catch(e){}return '';} /* v1135 */
 function nmMvCE(n,v){var M=NM_MOVE;if(!M)return;v=!!v;if(!!M.eh.ce===v){btRmReopen(n);return;}var bm=nmCeBlockMsg(M.eh);if(bm&&!(v===false&&(M.eh.st||{}).stun)){btToast(bm);btRmReopen(n);return;}if(M.ceDone){btToast('ハッチの切り替えはMPh(移動フェイズ)中1回まで(7.7)');btRmReopen(n);return;}if(M.ce0===undefined)M.ce0=!!M.eh.ce;M.ceDone=1;M.eh.ce=v;try{nmRmCE(v,n);}catch(e){S_LOS.mfVehicleCE=v;btRmReopen(n);}} /* v1135: ヘクスメニューも1回まで */
 function nmMvMenu(n){var M=NM_MOVE;if(!M||!S_LOS.routeMode)return [];var eh=M.eh,v=eh.veh?nmAfv(eh.veh):null,u=nmMvUsed(),it=[],en=nmNodeOfEh(eh);
@@ -42181,6 +42182,7 @@ function nmMvBarHTML(){var M=NM_MOVE;if(!M&&S_LOS.routeMode&&!btActive())return 
       +(lock?'<div style="font-size:10.5px;color:#8fa6bd">このMPh(移動フェイズ)の切り替えは済み(7.7)</div>':'')
       +'<div style="display:flex;gap:6px;margin-top:6px">'+(M.stopped?B('▶ 発進 1MP','nmMvStopGo(0)'):B('⏸ 停止 1MP','nmMvStopGo(1)'))+'</div>';}
   if(M.atk&&!v){try{ext+=nmMaHTML(M,B);btns='';}catch(e){console.log('mvatk',e);}} /* v1809 */
+  if(!M.test){try{ext+=nmGhBarHTML(M,B);}catch(e){console.log('ghost',e);}} /* sample-mvghost */
   if(!v&&window.NM_MVREC!==false){try{ext+=nmMvRecHTML(M,B);}catch(e){console.log('mvrec',e);}} /* sample-mvrec */
   var info='<div style="min-width:0;line-height:1.25"><div style="font-size:12px;color:'+(M.test?'#ffb020':'#7fd0a0')+';font-weight:800">'+(M.test?'🧪 '+T('試し移動中(本番ではない・同期しない)'):'移動中'+im)+'</div><div style="font-size:15px;font-weight:800;color:#fff;white-space:nowrap">'+nm+(v?'':'　<span style="color:#ffd070">'+u+(cap?'/'+cap:'')+un+'</span>')+'</div>'+ext+'<div style="font-size:11px;color:#aab4c0;margin-top:4px">'+(M.atk?'攻撃の結果を入れるまで進めない':M.stopped?'停止中: 進むには「発進」':'進むヘクスをタップ')+'</div>'+(function(){if(v)return '';try{var m=losStackMFDetails().members[0],U=(m&&m.units)||[];var o=U.filter(function(u){return u.over>0||u.ng;});if(!o.length)return '';return '<div style="font-size:11px;color:#ffb060;margin-top:2px">'+o.map(function(u){return u.label.replace(/\[.*$/,'')+' '+u.pp+'/'+u.ipc+'PP '+(u.ng?'(指揮官は2PPまで)':'−'+u.over+'MF');}).join('<br>')+'</div>';}catch(e){return '';}})()+'</div>';
   var stop='onpointerdown="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()" onclick="event.stopPropagation()"';
@@ -49445,6 +49447,18 @@ function nmResTileSVG(v,z){var c=z/2,st=function(x,y,r1,r2,k){var p=[];for(var i
 function nmPlRes(n,v){var H=NM_RM_HEX;if(!H)return;try{nmBkSnap('残留火力');}catch(e){}if(!S_LOS.resid)S_LOS.resid={};var k=nmResKey(H);if(v>0)S_LOS.resid[k]=v;else delete S_LOS.resid[k];try{nmStSave();}catch(e){}try{nmDbg('残留火力を手で'+(v>0?'置いた: '+v+'FP':'消した')+' '+((BTG.nodes[n]||{}).nm||''));}catch(e){}NM_RM_VEH=NM_PL.sd||'f';btRmReopen(n);try{Draw();}catch(e){}}
 /* v1818(ダルマ「マークは必要ない？」→「実施」): 配置パネルの「マーク」は S47(要塞化)と、すでにマークがあるヘクスだけ出す。NM_PLMARK=true でいつも出す */
 function nmPlMkShow(mk0){if(window.NM_PLMARK===true)return true;if(mk0)return true;try{return !!nmFortScen();}catch(e){return false;}}
+/* sample-mvghost(ダルマ「試し移動した後にラインを残して本番の移動をトレースしてできるようにする」→案A): 試し移動を「終える」と道すじ(ヘクス・累計MF)を NM_MVGHOST に残し、地図に橙の点線と番号(nmGhSVG)。
+   本番の移動はいつも通りタップでなぞる。小窓に「試しの道すじ ②まで済み(あと2ヘクス)」と「✕ 試しの線を消す」。その部隊の本番の移動を終えると消える。同期しない(この iPad だけ)。NM_MVGHOSTON=false で出さない */
+var NM_MVGHOST=null;
+function nmGhSave(M){if(window.NM_MVGHOSTON===false)return;var rh=(S_LOS.route&&S_LOS.route.hexes)||[],h=[];rh.forEach(function(c){if(c.vcaChange)return;var l=h[h.length-1];if(l&&l[0]===c.boardId&&l[1]===c.col&&l[2]===c.row){if(c.moveCum!=null)l[3]=c.moveCum;return;}h.push([c.boardId,c.col,c.row,c.moveCum!=null?c.moveCum:0]);});NM_MVGHOST=h.length>=2?{h:h,grp:M.eh.grp,veh:M.eh.veh||null,sd:M.sd,sc:S.scen&&S.scen.sel}:null;if(NM_MVGHOST)btToast('試し移動の道すじを地図に残しました(点線)。本番の移動でなぞってください');}
+function nmGhOn(){var G=NM_MVGHOST;if(!G||window.NM_MVGHOSTON===false)return null;if(G.sc&&S.scen&&S.scen.sel!==G.sc){NM_MVGHOST=null;return null;}return G;}
+function nmGhDone(M){var G=nmGhOn();if(!G||!M)return -1;if((M.eh.grp||null)!==(G.grp||null)||(M.eh.veh||null)!==(G.veh||null))return -1;var rh=((S_LOS.route&&S_LOS.route.hexes)||[]).filter(function(c){return !c.vcaChange;}),k=0,last=null;rh.forEach(function(c){var key=c.boardId+':'+c.col+':'+c.row;if(key===last)return;last=key;var g=G.h[k];if(g&&g[0]===c.boardId&&g[1]===c.col&&g[2]===c.row)k++;else k=-999;});return k<0?-2:k-1;}
+function nmGhClear(){NM_MVGHOST=null;try{Draw();}catch(e){}btToast('試しの線を消しました');}
+function nmGhBarHTML(M,B){var G=nmGhOn();if(!G)return '';var d=nmGhDone(M),n=G.h.length-1,t;if(d===-1)t='試し移動の線があります(別の部隊)';else if(d===-2)t='試しの道すじから外れています';else{var C='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';t=d>=n?'試しの道すじの終わりまで来ました':d<=0?'試しの道すじ: 点線の '+C.charAt(0)+' へ(あと'+n+'ヘクス)':'試しの道すじ '+C.charAt(d-1)+' まで済み(あと'+(n-d)+'ヘクス)';};
+  return '<div style="margin-top:6px;font-size:12px;color:#ffb020;font-weight:800">'+t+'</div>'+B('✕ 試しの線を消す','nmGhClear()').replace('flex:0 0 auto','flex:0 0 auto;width:100%');}
+function nmGhSVG(dl){var G=nmGhOn();if(!G)return '';var P=G.h.map(function(x){var g=losColRowToGlobalCanon(x[0],x[1],x[2]);return g?losCanonicalToDisplay(g.x,g.y,dl):null;});if(P.filter(Boolean).length<2)return '';var d=-1;try{if(NM_MOVE&&!NM_MOVE.test)d=nmGhDone(NM_MOVE);}catch(e){}
+  var h='<g style="pointer-events:none" opacity=".9"><polyline points="'+P.filter(Boolean).map(function(q){return q.x+','+q.y;}).join(' ')+'" fill="none" stroke="#ff9d1c" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/>';
+  P.forEach(function(q,i){if(!q||!i)return;var dn=d>=i;h+='<circle cx="'+q.x+'" cy="'+q.y+'" r="11" fill="'+(dn?'#6b7f95':'#ff9d1c')+'" stroke="#111" stroke-width="2" opacity="'+(dn?'.55':'1')+'"/><text x="'+q.x+'" y="'+(q.y+4.5)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#111">'+i+'</text>';});return h+'</g>';}
 (function(){var o=nmRMenuItems;nmRMenuItems=function(n){if(NM_RM_SUB==='mcq'){NM_RM_SUB=null;if(window.NM_MCQWIDE!==false)NM_RM_CUR='mcq';return nmRmMcqItems(n);} /* sample-mcqwide(ダルマ「マップメニュー士気チェックも通常通り横長の画面で表示」): NM_MCQWIDE=false で従来 */return o.apply(this,arguments);};})();
 /* sample-selhi(ダルマ「選択中のカウンターをわかるようにする サンプル」): 移動中のカウンターを地図で目立たせる。NM_SELHI=1 点滅枠/2 枠+札/3 前に出す+ヘクス+他を暗く、0で従来 */
 function nmSelHiEh(){try{if(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.eh)return {eh:NM_MOVE.eh,sd:NM_MOVE.sd||'f',lb:NM_MOVE.test?'試し移動':'移動中'};}catch(e){}try{var P=NM_HEXSEL;if(window.NM_HEXSW!==0&&P&&P.eh&&document.getElementById('btRm')&&(nmSideList(P.sd)||[]).indexOf(P.eh)>=0)return {eh:P.eh,sd:P.sd,lb:'選択中'};}catch(e){}return null;}
@@ -54717,7 +54731,7 @@ function LOS_PAGE(){
   h+=nmStatusOverlaySVG(dispLayout);} /* v405: マーカーの状態(混乱・ピン・走行不能など) */
   if(!btOnD){try{h+=nmGunOpSVG(dispLayout);}catch(e){}}
   try{h+=nmSelHiSVG(dispLayout);}catch(e){} /* sample-selhi: 選択中(移動中)のカウンターを目立たせる */
-  h+=nmDcOverlaySVG(dispLayout); /* v430: 爆薬 */try{h+=nmSwDropSVG(dispLayout);}catch(e){} /* sample-elimdrop */try{h+=nmMlSVG(dispLayout);}catch(e){} /* v1808 */
+  h+=nmDcOverlaySVG(dispLayout); /* v430: 爆薬 */try{h+=nmSwDropSVG(dispLayout);}catch(e){} /* sample-elimdrop */try{h+=nmMlSVG(dispLayout);}catch(e){} /* v1808 */try{h+=nmGhSVG(dispLayout);}catch(e){} /* sample-mvghost */
   h+=nmResOverlaySVG(dispLayout); /* v409: 残留火力 */
   h+=nmIpZoneSVG(dispLayout); /* v620: 初期配置のエリア */
   h+=nmRtmSVG(dispLayout); /* v934: 潰走・阻止の地図 */
