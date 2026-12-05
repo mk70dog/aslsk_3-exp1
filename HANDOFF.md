@@ -14,7 +14,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-03 いまの作業=v1821 から再開、返事待ち: ダルマが Gemini で判定結果の写真を作り直し中(指示書 docs/GEMINI_RESULT_IMAGES.md: 映画のワンシーン風・16:9・文字なし・右下1/4を空ける。国籍ごと4枚 res_[GER|USA|GBR|SOV|ITA|FFR|POL|SLO|ALM]_[ok|hit|ng|kill].jpg と共通8枚 res_malf_[latw|sw|gun|veh]・res_immob・res_rof_[mg|veh|gun]。届いたら BADGE_NAT_PHOTO/_FAIL/_KILL を国籍別にし、判定した側の国籍で出す(無ければ今の独・米)。1280×720 JPEG に縮めて組み込む)。v1821 で 試しの線を消すの位置 を本番に。v1820 で 試しの線を消す札・メニュー を本番に。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
+- **【2026-12-03 いまの作業=v1821 から再開、返事待ちなし(判定結果の写真の作り直しは見送り: Gemini の詩的な風景写真を試したが、ダルマ「今の任務成功画像の方がわかりやすくていい」。指示書 docs/GEMINI_RESULT_IMAGES.md は残すが使わない)。v1821 で 試しの線を消すの位置 を本番に。v1820 で 試しの線を消す札・メニュー を本番に。v1819 で 試し移動の線を残す を本番に。前: v1818 で 配置パネルのマークを通常は出さない。)】**
   - v1821(→sample-ghpos→実施): ダルマ画像「お試し線消すを対戦車兵器の上に表示」: 部隊のメニューの「試しの線を消す」を、軽対戦車兵器(なければ 分割・合流/士気チェック)の項目の前に入れる。NM_GHPOS=false で最後。確認 dev/mvghost.js
   - v1820(→sample-ghclr→実施): ダルマ「試しを消す方法は？」→案1+案2「両方」: nmStLegendHTML を包んで凡例に橙の「✕ 試しの線」札=nmGhClear、nmRMenuItems を包んで その部隊(grp・veh が一致)のヘクスのメニューの最後に「試しの線を消す」。確認 dev/mvghost.js
   - v1819(ダルマ「試し移動した後にラインを残して本番の移動をトレース」→sample-mvtrace 案A→sample-mvghost→実施): ダルマ「案A ... サンプル」(sample-mvtrace の3案から A): 試し移動の nmMvCancel(test)で nmGhSave → NM_MVGHOST={h:[[b,c,r,累計MF]],grp,veh,sd,sc}(この iPad だけ・同期しない)。地図に nmGhSVG(橙の点線と番号、本番でなぞり済みは灰色)。本番の移動の小窓に nmGhBarHTML「試しの道すじ ① まで済み(あと1ヘクス)」/外れた・別の部隊の表示+「✕ 試しの線を消す」nmGhClear。その部隊の本番の移動を終える(nmMvEnd)と消える。NM_MVGHOSTON=false で出さない。確認 dev/mvghost.js
