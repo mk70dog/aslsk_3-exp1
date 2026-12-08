@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1822</title>
+<title>ASL SKシリーズv1823</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1822">
+<meta property="og:title" content="ASL SKシリーズv1823">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -11012,7 +11012,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.1022"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.1023"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1823="v1823(A⇄B入れ替えの同名関数を修正(v832版を有効に)・smokeに同名関数チェック";
 var APP_VERSION_HIST_v1822="v1822(判定結果の写真を国籍別の新しい写真に(35枚)";
 var APP_VERSION_HIST_v1821="v1821(ダルマ「お試し線消すを対戦車兵器の上に表示」: 部隊のメニューの「試しの線を消す」を軽対戦車兵器(なければ 分割・合流/士気チェック)の上に。NM_GHPOS=false で最後)";
 var APP_VERSION_HIST_v1820="v1820(ダルマ「試しを消す方法は？」→両方: 試しの線は、地図の左上の凡例の「✕ 試しの線」の札と、その部隊のメニューの「試しの線を消す」でも消せる)";
@@ -41637,7 +41638,7 @@ function nmToolRunN(n){var k=NM_TOOL;NM_TOOL=null;NM_FACE=null;NM_RM_VEH=0;NM_GM
 
 
 /* v832(ダルマ指示「マップでA B時 使いやすく 便利なアイデア」1〜6): ②A⇄B入れ替え ④A・Bをドラッグで置き直す ⑥Bのそばに小さな情報板(⚡判定・⇄) */
-function nmAbSwap(){if(!S_LOS.pxA||!S_LOS.pxB)return;try{nmBkSnap('A⇄B');}catch(e){}var a=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=a;try{gunAcqReset();}catch(e){}try{saveState();}catch(e){}Draw();LosRunPixel();btToast('AとBを入れ替えました');}
+function nmAbSwap(){if(!S_LOS.pxA||!S_LOS.pxB){btToast('起点(A)と目標(B)を選んでから押してください');return;}try{nmBkSnap('A⇄B');}catch(e){}var a=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=a;try{gunAcqReset();}catch(e){}try{saveState();}catch(e){}Draw();LosRunPixel();btToast('AとBを入れ替えました');}
 var NM_ABD=null;
 (function(){if(window.__nmAbInit)return;window.__nmAbInit=1;
   var near=function(p,h){return p&&h&&Math.abs(p.x-h.gx)<6&&Math.abs(p.y-h.gy)<6;};
@@ -43547,7 +43548,7 @@ var NM_HQ_IC={fire:['#e0a040','<path d="M3 15l7-2.4 3-.3 1.6-1.7H21v2h-8.4l-1.1 
  ref:['#c8c8d0','<path d="M4 5.5C7 4 10 4.2 12 6c2-1.8 5-2 8-.5V19c-3-1.5-6-1.3-8 .5-2-1.8-5-2-8-.5z"/><path d="M12 6v13.5"/>']};
 function nmHqIc(k,sz){var d=NM_HQ_IC[k]||NM_HQ_IC.ref;return '<span style="flex:0 0 '+(sz+10)+'px;height:'+(sz+10)+'px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid #4a5566;background:#1b222c;color:#e6ecf2"><svg viewBox="0 0 24 24" width="'+sz+'" height="'+sz+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d[1]+'</svg></span>';}
 /* v647(ダルマ指示「ツールバーに←→を追加」): AとBを入れ替える */
-function nmAbSwap(){if(!(S_LOS.pxA&&S_LOS.pxB)){btToast('起点(A)と目標(B)を選んでから押してください');return;}var t=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=t;S_LOS.result=null;try{LosRunPixel();}catch(e){}try{Draw();}catch(e){}btToast('AとBを入れ替えました');}
+/* v1823: 同名で v832 版を上書きしていたため改名(使われない旧版) */function nmAbSwapOld647(){if(!(S_LOS.pxA&&S_LOS.pxB)){btToast('起点(A)と目標(B)を選んでから押してください');return;}var t=S_LOS.pxA;S_LOS.pxA=S_LOS.pxB;S_LOS.pxB=t;S_LOS.result=null;try{LosRunPixel();}catch(e){}try{Draw();}catch(e){}btToast('AとBを入れ替えました');}
 
 var NM_HQ_ALL=false;
 function nmHqLite(){try{return nmModeNow()==='judge';}catch(e){return false;}}

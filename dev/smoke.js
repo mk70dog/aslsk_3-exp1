@@ -35,4 +35,5 @@ await step('メインメニュー',()=>{var hq=document.getElementById('nmHq');i
 // 7 old tabs open
 for(const t of ['fire','gun','afv','latw','mc','aphcc','rally']){await step('旧タブ '+t,(t)=>{var m=document.getElementById('nmFtMn');if(m)m.remove();try{NAVTAB(t);}catch(x){return 'EXC '+x;}return S.tab||'';},t);}
 await p.evaluate(()=>NAVTAB('los'));
+{/* v1823: 同じ名前の関数(行頭 function X()が2つ以上あれば後ろが勝って前が黙って無効になる */const src=require('fs').readFileSync(require('path').resolve(__dirname,'../index.html'),'utf8');const C={};src.split('\n').forEach((l,i)=>{const m=/^function\s+([\w$]+)\s*\(/.exec(l);if(m)(C[m[1]]=C[m[1]]||[]).push(i+1);});const OK={nmVfEh:1};const D=Object.keys(C).filter(k=>C[k].length>1&&!OK[k]);console.log((D.length?'✗ ':'○ ')+'同名関数 : '+(D.length?D.map(k=>k+'@'+C[k].join('/')).join(', '):'なし'));D.forEach(k=>E.push('DUPFN '+k));}
 console.log('TOTAL errors: '+E.length);await b.close();})();
