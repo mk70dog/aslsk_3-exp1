@@ -1,0 +1,41 @@
+// v1824: 設定(NM_ スイッチ)のオン・オフで、決まった操作の結果が変わるかを比べる
+// node dev/flageff.js base            → 基準(2回)と、各操作で読まれたスイッチを /tmp/fe/base.json に
+// node dev/flageff.js force '{"NM_X":0}' → 値を指定して比較 → /tmp/fe/run_force.json
+// node dev/flageff.js run i n         → 読まれたスイッチの i 番目から n 件を反転して比較 → /tmp/fe/run_i.json
+// 乱数は固定(毎操作の前に種を戻す)。反転値は書き方から決める(!==false 型→false、それ以外→true)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const fs=require('fs'),path=require('path');
+const APP=path.resolve(__dirname,'../index.html'),SRC=fs.readFileSync(APP,'utf8');fs.mkdirSync('/tmp/fe',{recursive:true});
+const NAMES=(()=>{const all=new Set(SRC.match(/window\.NM_[A-Z0-9_]+/g).map(x=>x.slice(7)));
+  const dec=new Set([...(SRC.match(/(?:var|let|const)\s+NM_[A-Z0-9_]+/g)||[]).map(x=>x.split(/\s+/)[1]),...(SRC.match(/,\s*NM_[A-Z0-9_]+\s*=/g)||[]).map(x=>x.replace(/[,=\s]/g,''))]);
+  return [...all].filter(n=>!dec.has(n)).sort();})();
+const flipOf=n=>{const neg=(SRC.match(new RegExp('window\\.'+n+'\\s*(?:!==|===)\\s*false','g'))||[]).length,num=(SRC.match(new RegExp('window\\.'+n+'\\s*(?:===|!==|==|>|<|>=|<=)\\s*\\d','g'))||[]).length;return neg?false:(num?0:true);};
+const INIT=([names,force])=>{var R=window.__FC={},PH=window.__PH={cur:'load'};var s=12345;window.__seed=function(){s=12345;};Math.random=function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  Date.now=(function(o){var b=o();return function(){return b+(performance.now()|0);};})(Date.now);
+  names.forEach(function(n){var v=(force&&n in force)?force[n]:undefined,fixed=force&&n in force;R[n]={};Object.defineProperty(window,n,{configurable:true,get:function(){R[n][PH.cur]=(R[n][PH.cur]||0)+1;return v;},set:function(x){if(!fixed)v=x;}});});};
+const PROBES=[
+ ['setup',async p=>p.evaluate(async()=>{S.scen=S.scen||{};S.scen.sel='S3';await btEnsureGraph();Draw();await new Promise(r=>setTimeout(r,600));return 'ok';})],
+ ['draw',async p=>p.evaluate(()=>{Draw();return 'ok';})],
+ ['bars',async p=>p.evaluate(()=>{try{nmFtActFill();}catch(e){}try{nmFtBotFill();}catch(e){}return 'ok';})],
+ ['inf',async p=>p.evaluate(async()=>{var A=BTG.nodes[131],B=BTG.nodes[134];S_LOS.friendHexes.length=0;S_LOS.enemyHexes.length=0;S_LOS.pxA={x:A.x,y:A.y};S_LOS.pxB={x:B.x,y:B.y};LosRunPixel();nmIjOpen();nmIjSet('nat','GER');nmIjSet('cp',1);var ob=nmSuOb('GER');nmIjCnt('mmc|'+ob.filter(x=>x.kind==='mmc')[0].id,2);nmIjPlaceNow();var J=NM_IJ;J.eb=1;J.bnat='USA';nmIjSet('bcp',1);var bo=nmSuOb('USA').filter(x=>x.kind==='mmc');nmIjBCnt(bo[0].kind+'|'+bo[0].id,1);nmIjBPutCs();var tx=function(){return ['nmIj','btRm'].map(function(i){var e=document.getElementById(i);return e?e.innerText.replace(/\s+/g,' '):'-';}).join(' ¦ ');};var r=[tx()];__seed();nmIjGo();await new Promise(q=>setTimeout(q,700));r.push(tx());for(const ph of ['準備','臨機','防御','前進射']){var b=[...document.querySelectorAll('#btRm button,#btRm .rmIt,#btRm [onclick]')].filter(x=>x.innerText.trim()===ph)[0];if(b){b.click();await new Promise(q=>setTimeout(q,400));}r.push(ph+(b?'':'(なし)')+': '+tx());var d=[...document.querySelectorAll('#btRm [onclick]')].filter(x=>x.innerText.trim()==='4')[0];if(d){__seed();d.click();await new Promise(q=>setTimeout(q,500));r.push(tx());}}return r.join('|');})],
+ ['veh',async p=>p.evaluate(async()=>{var A=BTG.nodes[131],B=BTG.nodes[133];try{nmIjClose();}catch(x){}S_LOS.pxA={x:A.x,y:A.y};S_LOS.pxB={x:B.x,y:B.y};LosRunPixel();nmIjOpen();var v=AFV_DATA.filter(x=>(x.nat||'').split('/')[0]==='GER'&&x.ma&&nmAfvTurret(x))[0],t=AFV_DATA.filter(x=>(x.nat||'').split('/')[0]==='USA'&&x.ma)[0];NM_RM_HEX=nmHexOfN(NM_IJ.a);nmRmSetVeh(NM_IJ.a,v.id,'f');NM_RM_HEX=nmHexOfN(NM_IJ.b);nmRmSetVeh(NM_IJ.b,t.id,'e');BtRmClose();NM_FACE=null;nmIjOpen();var tx=function(){return ['nmIj','btRm'].map(function(i){var e=document.getElementById(i);return e?e.innerText.replace(/\s+/g,' '):'-';}).join(' ¦ ');};var r=[tx()];__seed();nmIjGo();await new Promise(q=>setTimeout(q,700));r.push(tx());var q=document.getElementById('nmWrQk');if(q)q.click();return r.join('|');})],
+ ['los',async p=>p.evaluate(async()=>{var o=[];for(const [a,b] of [[131,134],[131,133],[20,150],[60,90]]){var A=BTG.nodes[a],B=BTG.nodes[b];if(!A||!B)continue;S_LOS.pxA={x:A.x,y:A.y};S_LOS.pxB={x:B.x,y:B.y};LosRunPixel();await new Promise(r=>setTimeout(r,200));o.push(JSON.stringify(S_LOS.result,(k,v)=>typeof v==='function'?0:v));}return o.join('|');})],
+ ['menu',async p=>p.evaluate(()=>{try{nmIjClose();}catch(x){}var o=[];[131,133,134].forEach(n=>{try{o.push(JSON.stringify(nmRMenuItems(n),(k,v)=>typeof v==='function'?0:v));}catch(e){o.push('E');}});return o.join('|');})],
+ ['hq',async p=>p.evaluate(()=>{try{nmHqOpen();}catch(e){return 'E';}return 'ok';})],
+ ['mainmenu',async p=>p.evaluate(()=>{var hq=document.getElementById('nmHq');if(hq)hq.remove();var b=[...document.querySelectorAll('button')].filter(x=>(x.getAttribute('onclick')||'').indexOf('nmFtMenu(')>=0)[0];if(b)b.click();return 'ok';})],
+ ['tabs',async p=>p.evaluate(()=>{var m=document.getElementById('nmFtMn');if(m)m.remove();var o=[];['fire','gun','afv','mc','rally','los'].forEach(t=>{try{NAVTAB(t);o.push(t+':'+(document.querySelector('main,#app,body')||document.body).innerText.length);}catch(x){o.push('E');}});return o.join(',');})],
+];
+const fp=async p=>p.evaluate(()=>{var t=document.body.innerText.replace(/\d{1,2}:\d{2}(:\d{2})?/g,'HH:MM');var v=[];document.querySelectorAll('body *').forEach(function(e){if(e.offsetParent!==null||e.tagName==='svg'){var c=typeof e.className==='string'?e.className:'';var st=e.getAttribute('style')||'';v.push(e.tagName+'.'+c+'#'+e.id+(/color|background|display|border|font/.test(st)?'~'+st.replace(/\s+/g,'').slice(0,80):''));}});var h=t+'\n'+v.join('\n');if(window.__RAW)return h;var x=0;for(var i=0;i<h.length;i++)x=(x*31+h.charCodeAt(i))|0;return x+':'+h.length+'|'+document.documentElement.className;});
+async function runOnce(b,force){const p=await b.newPage({viewport:{width:1180,height:820}});const err=[];p.on('pageerror',x=>err.push(String(x).slice(0,150)));
+  await p.addInitScript(INIT,[NAMES,force||null]);if(process.env.FE_RAW)await p.addInitScript(()=>{window.__RAW=1;});await p.goto('file://'+APP,{timeout:180000});await p.waitForTimeout(3500);await p.evaluate(()=>NAVTAB('los'));await p.waitForTimeout(1200);
+  const out={_load:await fp(p)};for(const [nm,fn] of PROBES){await p.evaluate(n=>{window.__PH.cur=n;window.__seed();},nm);let r;try{r=await fn(p);}catch(e){r='EXC '+String(e).slice(0,100);}await p.waitForTimeout(400);out[nm]=String(r).replace(/blob:[^"')\s\\]+/g,'B').slice(0,20000);out[nm+'#fp']=await fp(p);}
+  const reads=await p.evaluate(()=>window.__FC);await p.close();return {out,reads,err};}
+(async()=>{const mode=process.argv[2];const b=await chromium.launch();
+ if(mode==='base'){const a=await runOnce(b),c=await runOnce(b);const noisy=Object.keys(a.out).filter(k=>a.out[k]!==c.out[k]);
+   const read={};for(const n in a.reads){const ph=Object.keys(a.reads[n]);if(ph.length)read[n]=ph;}
+   fs.writeFileSync('/tmp/fe/base2.json',JSON.stringify(c.out));fs.writeFileSync('/tmp/fe/base.json',JSON.stringify({out:a.out,noisy,read,names:NAMES,err:a.err}));console.log('noisy',noisy,'read',Object.keys(read).length,'/',NAMES.length,'err',a.err.length);}
+ else if(mode==='force'){const B=JSON.parse(fs.readFileSync('/tmp/fe/base.json','utf8'));const F=JSON.parse(process.argv[3]);const R={};for(const f in F){const r=await runOnce(b,{[f]:F[f]});const diff=Object.keys(B.out).filter(k=>!B.noisy.includes(k)&&r.out[k]!==B.out[k]);R[f]={flip:F[f],read:B.read[f],diff,err:r.err.slice(0,3)};console.log(f,JSON.stringify(F[f]),diff.join(',')||'-');}fs.writeFileSync('/tmp/fe/run_force.json',JSON.stringify(R));}
+ else{const B=JSON.parse(fs.readFileSync('/tmp/fe/base.json','utf8'));const list=Object.keys(B.read).sort();const i=+process.argv[3],n=+process.argv[4];const R={};
+   for(const f of list.slice(i,i+n)){const fv=flipOf(f);let r;try{r=await runOnce(b,{[f]:fv});}catch(e){R[f]={flip:fv,exc:String(e).slice(0,100)};continue;}
+     const diff=Object.keys(B.out).filter(k=>!B.noisy.includes(k)&&r.out[k]!==B.out[k]);R[f]={flip:fv,read:B.read[f],diff,err:r.err.slice(0,3)};console.log(f,fv,diff.join(',')||'-');
+     fs.writeFileSync('/tmp/fe/run_'+i+'.json',JSON.stringify(R));}}
+ await b.close();})();

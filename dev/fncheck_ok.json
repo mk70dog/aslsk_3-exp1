@@ -1,0 +1,6 @@
+{"dup":{"nmVfEh":"後ろの版が null 安全な上位互換。前の版が無効でも問題なし(2026-12-08 確認)"},
+ "replace":{
+  "scenarioObTokens":{"n":2,"why":"一時差し替え。finally で元に戻す(v?? 砲の数え上げ用)"},
+  "ROFFAIL_IMG_TAG":{"n":1,"why":"ROF維持失敗の画像を出さない(意図した無効化)"},
+  "LosMotionAttemptRollDelay":{"n":1,"why":"直前の宣言(同じ版の中)を写して停止処理 NM_MRSTALL を足した作り直し。前に包む処理なし"}
+ }}

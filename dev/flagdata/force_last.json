@@ -1,0 +1,1 @@
+{"NM_VMENU_DUP":{"flip":1,"read":["menu"],"diff":["_load","setup#fp","draw#fp","bars#fp","inf#fp","los#fp","menu","menu#fp","hq#fp","mainmenu#fp","tabs#fp"],"err":[]},"NM_STCTR":{"flip":1,"read":["inf"],"diff":["_load","setup#fp","draw#fp","bars#fp","inf#fp","los#fp","menu#fp","hq#fp","mainmenu#fp","tabs#fp"],"err":[]}}

@@ -5,11 +5,11 @@ const step=async(nm,fn,arg)=>{const n0=E.length;let r='';try{r=await p.evaluate(
 await step('mode',()=>nmModeNow()+' scen='+(S.scen&&S.scen.sel));
 await step('setup',async()=>{S.scen=S.scen||{};S.scen.sel='S3';await btEnsureGraph();Draw();await new Promise(r=>setTimeout(r,600));return 'ok';});
 const setAB=async(a,bn)=>p.evaluate(async([a,bn])=>{try{nmIjClose();}catch(x){}S_LOS.friendHexes.length=0;S_LOS.enemyHexes.length=0;var A=BTG.nodes[a],B=BTG.nodes[bn];S_LOS.pxA={x:A.x,y:A.y};S_LOS.pxB={x:B.x,y:B.y};LosRunPixel();await new Promise(r=>setTimeout(r,500));nmIjOpen();return !!NM_IJ;},[a,bn]);
-const dice=async()=>p.evaluate(async()=>{nmIjGo();await new Promise(r=>setTimeout(r,800));document.querySelectorAll('[id*=esImg],[class*=esImg]').forEach(x=>x.remove());var t=(document.getElementById('ijRes')||{}).innerText||'';var m=document.getElementById('nmMfMiss');if(m){var s=m.innerText;m.remove();return 'BLOCK '+s.replace(/\s+/g,' ');}return t.replace(/\s+/g,' ').slice(-230);});
+const dice=async()=>p.evaluate(async()=>{nmIjGo();await new Promise(r=>setTimeout(r,800));document.querySelectorAll('[id*=esImg],[class*=esImg]').forEach(x=>x.remove());var t=(document.getElementById('ijRes')||document.querySelector('#btRm .rmBox')||document.getElementById('btRm')||{}).innerText||''; /* v1824: v1752 で1画面になり ijRes が無くなったため btRm を読む */var m=document.getElementById('nmMfMiss');if(m){var s=m.innerText;m.remove();return 'BLOCK '+s.replace(/\s+/g,' ');}return t.replace(/\s+/g,' ').slice(-230);});
 // 1 infantry vs infantry
 await setAB(131,134);
 await step('歩兵→歩兵 編成',()=>{nmIjSet('nat','GER');nmIjSet('cp',1);var ob=nmSuOb('GER');nmIjCnt('mmc|'+ob.filter(x=>x.kind==='mmc')[0].id,2);nmIjPlaceNow();var J=NM_IJ;J.eb=1;J.bnat='USA';nmIjSet('bcp',1);var bo=nmSuOb('USA').filter(x=>x.kind==='mmc');nmIjBCnt(bo[0].kind+'|'+bo[0].id,1);nmIjBPutCs();return 'pick='+NM_IJ.pick+' tgt='+NM_IJ.tgt;});
-for(const ph of ['pfph','dff','dfph','afph']){await step('歩兵 '+ph,async(ph)=>{nmIjSet('ph',ph);await new Promise(r=>setTimeout(r,500));return '';},ph);console.log('   → '+await dice());}
+for(const ph of ['pfph','dff','dfph','afph']){await step('歩兵 '+ph,async(ph)=>{nmIjSet('ph',ph);await new Promise(r=>setTimeout(r,500));/* v1824: 1画面ではフェイズを画面のボタンで選ぶ */if(!document.querySelector('#btRm')){try{nmIjGo();}catch(e){}await new Promise(r=>setTimeout(r,600));}var lb={pfph:'準備',dff:'臨機',dfph:'防御',afph:'前進射'}[ph];var b=[...document.querySelectorAll('#btRm [onclick]')].filter(x=>x.innerText.trim()===lb)[0];if(b){b.click();await new Promise(r=>setTimeout(r,400));}return b?'フェイズ '+lb:'フェイズボタンなし';},ph);console.log('   → '+await dice());}
 await step('MC全員',()=>{var b=[...document.querySelectorAll('#ijRes button,#ijRes .rmIt')].filter(x=>/全員の士気チェックを振る/.test(x.textContent))[0];if(b){b.click();return 'clicked';}return 'no MC';});
 // 2 vehicle vs vehicle
 await setAB(131,133);
@@ -35,5 +35,5 @@ await step('メインメニュー',()=>{var hq=document.getElementById('nmHq');i
 // 7 old tabs open
 for(const t of ['fire','gun','afv','latw','mc','aphcc','rally']){await step('旧タブ '+t,(t)=>{var m=document.getElementById('nmFtMn');if(m)m.remove();try{NAVTAB(t);}catch(x){return 'EXC '+x;}return S.tab||'';},t);}
 await p.evaluate(()=>NAVTAB('los'));
-{/* v1823: 同じ名前の関数(行頭 function X()が2つ以上あれば後ろが勝って前が黙って無効になる */const src=require('fs').readFileSync(require('path').resolve(__dirname,'../index.html'),'utf8');const C={};src.split('\n').forEach((l,i)=>{const m=/^function\s+([\w$]+)\s*\(/.exec(l);if(m)(C[m[1]]=C[m[1]]||[]).push(i+1);});const OK={nmVfEh:1};const D=Object.keys(C).filter(k=>C[k].length>1&&!OK[k]);console.log((D.length?'✗ ':'○ ')+'同名関数 : '+(D.length?D.map(k=>k+'@'+C[k].join('/')).join(', '):'なし'));D.forEach(k=>E.push('DUPFN '+k));}
+{/* v1823/v1824: 黙って効かなくなる関数の検査(dev/fncheck.js) */const cp=require('child_process');let o='',bad=false;try{o=cp.execFileSync('node',[require('path').resolve(__dirname,'fncheck.js')],{encoding:'utf8'});}catch(x){o=String(x.stdout||x);bad=true;}process.stdout.write(o);if(bad)E.push('FNCHECK '+o.replace(/\s+/g,' ').slice(0,200));}
 console.log('TOTAL errors: '+E.length);await b.close();})();
