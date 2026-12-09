@@ -44780,8 +44780,10 @@ function nmIjShooters(nA){var H=nmHexOfNode(nA),out=[];if(!H)return out;
 /* v1425 B: 歩兵の射撃で目標が車両の時「機関銃(MMG 4-10)で車両を撃つ(砲兵器)」。スポット判定の中なら A の機関銃の項目に切り替える */
 function nmMfMgRows(it,n,M,te,tn,ti,d,blk){if(!te||!te.veh||blk||!M||!M.slot)return;nmLwMgList(M.slot).forEach(function(x){if(d>x.w.rng)return;
   it.push({ic:'fire',t:'<span style="color:#7ec8e3">'+x.w.nm0+(x.mg?' 機関銃で車両を撃つ(砲兵器)':' で車両を撃つ(軽対戦車兵器)')+'</span>',sub:x.mg?'命中(TH'+nmMgVttTH(d,false)+')→TK(MG列)。通常射程'+x.w.rng+'まで・FPが半分になる時は撃てない':'命中(TH'+(d<=6?10:9)+')→TK(ATR列)。射程'+x.w.rng+'まで',f:"nmMfMgGo("+n+",'"+M.sd+"','"+x.w.id+"',"+tn+","+ti+")"});});}
-function nmMfMgGo(n,sd,wid,tn,ti){var J=NM_IJ;try{if(J&&J.emb){var sh=nmIjShooters(J.a),ix=sh.findIndex(function(o){return o.mode==='lw'&&o.wid===wid;});if(ix>=0){nmIjStageBack();J.pick=ix;J.ea=0;nmIjStageGo();return;}}}catch(e){console.log('mgGo',e);}
-  NM_LW_PRE=wid;nmLwOpen(n,sd);try{NM_TGT_EH=nmSideList(sd==='f'?'e':'f')[ti];}catch(e){}nmLwSet(n,'tgt',tn);}
+function nmMfMgGo(n,sd,wid,tn,ti){var ph0=null;try{if(!NM_PHU){var m0={pfph:'PFPh',dff:'DFF',dfph:'DFPh',afph:'AFPh'};ph0=m0[String(S.fireSub||'').toLowerCase()]||null;}}catch(e){} /* fix-mgph(ダルマ「フェイズを選択して攻撃方法を選択して次の画面に移動しても次の画面でフェイズ選択が未選択」): 歩兵の射撃で選んだフェイズを軽対戦車兵器・機関銃の画面に引き継ぐ */
+  var phSet=function(n2){if(!ph0||!NM_LW)return;try{NM_PHU=false;nmLwSet(n2,'ph',ph0);NM_PHU=false;nmLwRe(n2);}catch(e){}};
+  var J=NM_IJ;try{if(J&&J.emb){var sh=nmIjShooters(J.a),ix=sh.findIndex(function(o){return o.mode==='lw'&&o.wid===wid;});if(ix>=0){nmIjStageBack();J.pick=ix;J.ea=0;nmIjStageGo();try{if(NM_LW)phSet(NM_LW.n);}catch(e){}return;}}}catch(e){console.log('mgGo',e);}
+  NM_LW_PRE=wid;nmLwOpen(n,sd);try{NM_TGT_EH=nmSideList(sd==='f'?'e':'f')[ti];}catch(e){}nmLwSet(n,'tgt',tn);phSet(n);}
 function nmIjBHasVeh(sd){try{var J=NM_IJ;if(!J||J.b==null)return true;var H=nmHexOfNode(J.b);if(!H)return true;return nmAllAt(H,sd==='f'?'e':'f').some(function(e){return !!e.veh;});}catch(e){return true;}}
 function nmIjHasNat(x,nat){return (x.nat||'').split('/').indexOf(nat)>=0;}
 /* シナリオに登場する車両・砲(国籍ごと) */
