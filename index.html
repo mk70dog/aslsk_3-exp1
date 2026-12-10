@@ -39639,7 +39639,9 @@ function nmRmRtItems(n){var R=NM_RT;if(!R)return nmRMenuItems(n);var it=[],L=NM_
   return it;}
 /* v890(ダルマ指示「エリート 非エリートは選択したユニットで自動的に反映する」): DCを持つ兵士(なければ編成の最初の分隊)のクラスで自動。[E]=エリート */
 function nmDcAutoElite(slot){try{var L=nmGeList(slot),dc=nmSuDcList(slot),own=dc[0]&&dc[0].own,its=(L.items||[]).filter(function(i){return i&&i.kind==='mmc';});var u=null;if(own!=null)u=its.filter(function(i){return i.pid===own;})[0]||null;if(!u)u=its[0]||null;if(!u)return null;return {e:/\[E\]/.test(u.label||''),u:u.label};}catch(e){return null;}}
-function nmDcOpen(n,sd){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh||!eh.grp)return;var ae=nmDcAutoElite(eh.grp);NM_DC={n:n,sd:sd,slot:eh.grp,elite:!!(ae&&ae.e),eliteU:ae&&ae.u,cap:false,cx:false,tk:0,raw:0,res:null,to:null,tem:null,back:nmPanelFrom(n)};NM_DCU=[];try{var rmo=document.getElementById('btRm');if(rmo)rmo.style.visibility='hidden';}catch(e){}nmDcpDraw();}
+/* sample-dccx(ダルマ「DC配置 CXの場合は？」→「反映させる」): 置く部隊(ヘクスの印)が CX なら、DCの画面の「CX（爆発のDR+1）」を最初から入れておく(4.3)。NM_DCCX=false で従来(手で入れる) */
+function nmDcAutoCx(eh,slot){if(window.NM_DCCX===false)return false;try{if(eh&&nmStOf(eh).cx)return true;}catch(e){}try{var its=nmGeList(slot).items||[];if(its.some(function(x){return x&&x.kind!=='smc'&&x.cx;}))return true;}catch(e){}return false;}
+function nmDcOpen(n,sd){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh||!eh.grp)return;var ae=nmDcAutoElite(eh.grp);NM_DC={n:n,sd:sd,slot:eh.grp,elite:!!(ae&&ae.e),eliteU:ae&&ae.u,cap:false,cx:nmDcAutoCx(eh,eh.grp),tk:0,raw:0,res:null,to:null,tem:null,back:nmPanelFrom(n)};NM_DCU=[];try{var rmo=document.getElementById('btRm');if(rmo)rmo.style.visibility='hidden';}catch(e){}nmDcpDraw();}
 function nmDcEh(){var D=NM_DC;return D?nmAllAt(nmHexOfNode(D.n),D.sd).filter(function(e){return e.grp===D.slot&&!e.veh&&!e.gun;})[0]||null:null;}
 function nmDcRe(n){if(document.getElementById('nmDcp')){nmDcpDraw();return;}NM_RM_SUB='dcp';btRmReopen(n);}
 function nmDcPlace(n,to){var D=NM_DC,eh=nmDcEh();if(!eh)return;if(D.pf){btToast(T('準備射撃で撃った兵士はDCを置けません(4.3)'));return;}var its=nmGeList(D.slot).items,dcs=nmSuDcList(D.slot);
