@@ -38441,6 +38441,8 @@ function nmVfTgtAspect(B){try{var V=NM_VF;if(!B||!B.tu)return '';var J={front:'�
   var tur=B.te&&B.te.veh&&nmAfvTurret(nmAfv(B.te.veh));return '目標の向き: 車体は'+J[h]+'(AF'+af(h,'hull')+')'+(tur?'・砲塔は'+J[t]+'(AF'+af(t,'turret')+')':'')+(B.te&&B.te.facing==null?'(向き未設定→撃つ側を向いているとして)':'');}catch(e){return '';}}
 /* v804(プレイ前確認): 迫撃砲はいつも地域目標(ATT)。林の目標へは空中炸裂でTEMが+1の代わりに−1(6.9) */
 function nmVfIsAtt(B){var V=NM_VF;return !!(V&&(V.att||(B&&B.gd&&B.gd.thType==='area')));}
+/* v1840(ダルマ「ダイス 1x1 ノーエフェクト なぜ？」MTR 50mm で DRM +8): 地域目標(ATT)の TEM を IFT の DRM に足す処理が、画面を描き直すたびに足し直していた(TEM+2 が4回で +8)。元の DRM を覚えて、毎回「元+TEM」にする。NM_ATTIDRM=false で従来 */
+function nmVfAttIdrm(R,B){if(window.NM_ATTIDRM===false){R.idrm=(R.idrm||0)+nmVfAttTem(B);return;}if(R.idrmB==null)R.idrmB=R.idrm||0;R.idrm=R.idrmB+nmVfAttTem(B);}
 function nmVfAttTem(B){var V=NM_VF,N=BTG.nodes[V.tgt]||{},t=N.tem||0;var mt=!!(B&&B.gd&&B.gd.gsType==='MTR');if(mt&&/Woods|Forest|林|森/.test(N.terr||''))t=-1;return t+nmHaOf(V,V.from,V.tgt,mt);} /* v1250: 迫撃砲以外のATTは高度優位もIFTへ */
 function nmVfAttAdj(B,ev){var V=NM_VF,r={th:ev.th,adj:0,l:[],err:null,att:false};var smk=V.ammo==='Smoke'||V.ammo==='WP';if(!smk&&!nmVfIsAtt(B))return r;r.att=true;
   if(ev.rng===0)r.err='自ヘクス(射程0)には地域目標(ATT)で撃てません(3.2.4)';
@@ -38610,7 +38612,7 @@ function nmRmVFireItems(n){
   if(R.notes.some(function(t){return /故障/.test(t);})){var ss=nmStOf(B.eh);it.push({ic:'sel',t:(ss.mal?'✓ ':'')+'撃った'+(B.v?'車両に「主砲故障」':'砲に「故障」')+'の印',f:"nmVfApplyMal("+n+")"});} /* v405 */
   if(R.wp&&B.te&&!B.te.veh)nmMcSection(it,n,B.te,'MC'+(R.wpDrm?(R.wpDrm>0?'+':'')+R.wpDrm:''),'wp:'+V.tgt+':'+V.a+V.b,'nmVfRe'); /* v440: WPのNMC(sample-wptem: TEM分の加減入り) */
   if(R.hit&&!R.smk){
-    if(nmVfIsAtt(B)&&B.mode==='ITT')R.idrm=(R.idrm||0)+nmVfAttTem(B); /* v439: ATTはTEMをIFTへ */
+    if(nmVfIsAtt(B)&&B.mode==='ITT')nmVfAttIdrm(R,B); /* v439: ATTはTEMをIFTへ */
     if(B.mode==='VTT')it.push({ic:'tgt',t:'<span style="display:inline-block;width:fit-content;max-width:100%;padding:2px 10px;border:1px solid #c8a032;border-radius:10px;background:#1d1a12;color:#ffd070;font-size:14px;font-weight:600;letter-spacing:.5px">TK# '+(R.basic==null?'なし':(R.basic+(R.raw===2?'×2(CH)':'')+(R.face==='rear'?'+1(背面)':'')+'−AF'+R.af+' = <b>'+R.tk+'</b>'))+'</span>',sub:nmVfTgtAspect(B)+'　'+(R.tk!=null?'2D6が'+R.tk+'未満で撃破・同じで'+(R.loc==='hull'?'走行不能':'ショック')+'・'+(R.tk+1)+'で'+(V.ammo==='HE'?(R.loc==='turret'?'ショック':'走行不能'):'ショックの可能性'):'')});
     else it.push({ic:'tgt',t:'<span>'+(R.ch?'クリティカル(TEM反転) ':'')+R.fp+'FP　'+IFT_LBL[ci(R.fp)]+'列'+(R.idrm?'　DRM '+sg(R.idrm):'')+'</span>',sub:'IFTで効果を判定'+(!V.res2?'<div style="margin-top:8px">'+nmIftTblHTML(R.fp,R.idrm||0)+'</div>':'')}); /* ダルマ「他もIFTの場合には同じ表を表示する」 */
     var O=V.res2;
@@ -45659,7 +45661,7 @@ function nmIjNvDraw(){var J=NM_IJ,V=NM_VF;if(!J||!V)return;var hA=document.getEl
       else h+='<div class="ijS" style="margin-top:6px">'+T('TK判定のダイス')+' <span style="color:#8fa6bd;font-size:11px">'+T(nmAdOn()?'入力しなければ自動で振る':'出目を入力してください(オートダイスOFF)')+'</span></div><div class="ijRow" style="align-items:center">'+dice('c1','赤','#ff9090')+'<span style="width:12px"></span>'+dice('c2','白','#e8eef4')+'</div>';}
     if(R.ife){var ri=rm(R.ife.r);h+='<div class="nvRt" style="margin-top:6px">'+diceEmojiStr(V.a,V.b)+' IFE '+R.ife.fp+'FP('+R.ife.col+'列) '+R.raw+(R.ife.drm?'+'+R.ife.drm:'')+'='+R.fin+' → <b style="color:'+ri.c+'">'+ri.t+'</b> <span class="nvDim">命中判定なし・DRM=TEM・妨害</span></div>';var im=[];try{nmMcSection(im,n,te,R.ife.r,'vife:'+V.tgt+':'+V.a+V.b,'nmVfRe');}catch(e){}h+=nmIjItemsHTML(im);}
     if(R.wp&&te&&!te.veh){var wm=[];try{nmMcSection(wm,n,te,'MC'+(R.wpDrm?(R.wpDrm>0?'+':'')+R.wpDrm:''),'wp:'+V.tgt+':'+V.a+V.b,'nmVfRe');}catch(e){}h+=nmIjItemsHTML(wm);}
-    if(R.hit&&!R.smk&&B.mode==='ITT'){if(nmVfIsAtt(B))R.idrm=(R.idrm||0)+nmVfAttTem(B);
+    if(R.hit&&!R.smk&&B.mode==='ITT'){if(nmVfIsAtt(B))nmVfAttIdrm(R,B);
       h+='<div class="nvRt" style="margin-top:6px">'+(R.ch?'クリティカル(TEM反転) ':'')+R.fp+'FP '+IFT_LBL[ci(R.fp)]+'列'+(R.idrm?' DRM '+sg(R.idrm):'')+'</div>'+(!O?'<div style="margin-top:8px">'+nmIftTblHTML(R.fp,R.idrm||0)+'</div>':'');
       if(O){h+='<div class="nvRt">'+diceEmojiStr(V.c1,V.c2)+' '+O.c+(R.idrm?' '+sg(R.idrm):'')+' <b style="color:'+O.col+'">'+O.t+'</b> <span class="nvDim">'+O.iftCol+'列</span></div>';
         var im2=[];try{if(V.ph==='DFF'&&V.ammo==='HE'){var vr=Math.min(12,Math.floor(R.fp/2)),vk=nmResKey(nmHexOfNode(V.tgt)),vc=(S_LOS.resid||{})[vk]||0;if(vr>0)im2.push({ic:'fire',t:(vc>=vr?'✓ ':'')+'残留火力 '+vr+'FPを'+BTG.nodes[V.tgt].nm+'に置く',sub:'臨機射撃のHE',f:vc<vr?"nmResSet("+V.tgt+","+vr+");nmVfRe("+n+")":''});}
