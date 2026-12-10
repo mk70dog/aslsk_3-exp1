@@ -37609,6 +37609,9 @@ function btDragEnd(){var D=NM_DRAG;NM_DRAG=null;var b=document.getElementById('n
 function nmDragPick(cx,cy){
   if(typeof btActive==='function'&&btActive()){var bp=btDragPick(cx,cy);return bp?{bt:bp}:null;} /* v462: 対戦モードのドラッグ移動 */
   if(typeof btActive!=='function'||S_LOS.panMode||S_LOS.routeMode&&false)return null;
+  try{if(window.NM_DRAGSEL!==false){var pe=window.NM_DRAG_PREF||((document.getElementById('btRm')&&typeof NM_SEL_EH!=='undefined')?NM_SEL_EH:null);if(pe){var psd=(S_LOS.friendHexes||[]).indexOf(pe)>=0?'f':((S_LOS.enemyHexes||[]).indexOf(pe)>=0?'e':null);
+    if(psd){var pn=btNodeOf(pe.boardId,pe.col,pe.row),PN=pn!=null?BTG.nodes[pn]:null;if(PN){var pc=nmClientOfNode(pn),m1=(PN.nb||[]).filter(function(m){return m!=null&&BTG.nodes[m];})[0],st=m1!=null?(function(q){return Math.hypot(q.x-pc.x,q.y-pc.y);})(nmClientOfNode(m1)):0,hf=st*0.42;
+      if(hf&&Math.abs(cx-pc.x)<=hf&&Math.abs(cy-pc.y)<=hf){if(!(pe&&!nmOppTmp(pe)&&psd===nmOppLockSd()))return {sd:psd,ref:pe};}}}}}}catch(x){} /* v1836(ダルマ「選択中でないユニットをドラッグしてしまう」): 選択中(メニューで選んだ)のユニットの絵の上をつかんだら、となりのヘクスにはみ出していても、同じヘクスにほかの部隊がいても、選択中のユニットを動かす。NM_DRAGSEL=false で従来 */
   var hx=losHexAtClient(cx,cy);if(!hx)return null;
   try{if(window.NM_DRAGNB!==false&&!nmAllAt(hx,'f').length&&!nmAllAt(hx,'e').length){var n0=btNodeOf(hx.boardId,hx.col,hx.row),N0=n0!=null?BTG.nodes[n0]:null,c0=N0?nmClientOfNode(n0):null,best=null;
     if(N0&&c0)(N0.nb||[]).forEach(function(m){if(m==null||!BTG.nodes[m])return;var H=nmHexOfNode(m);if(!H||(!nmAllAt(H,'f').length&&!nmAllAt(H,'e').length))return;var cm=nmClientOfNode(m),st=Math.hypot(cm.x-c0.x,cm.y-c0.y),hf=st*0.42,d=Math.hypot(cx-cm.x,cy-cm.y);if(Math.abs(cx-cm.x)<=hf&&Math.abs(cy-cm.y)<=hf&&(!best||d<best.d))best={H:H,d:d};});
