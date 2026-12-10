@@ -46569,7 +46569,7 @@ function nmLwCalc(){var W=NM_LW,w=nmLwW(W.wid);if(!w||W.tgt==null)return null;va
   add(TN.tem||0,'TEM'); /* v695: Motionの車両目標もTEM(対戦車タブと同じ) */add(nmHaOf(W,A,T,false),'高所'); /* v1250: 手動(⑤高所)にも対応 */add((los&&los.hindranceDrm)||0,'妨害');
   var its=nmGeList(W.slot).items,pinF=its.length&&its.every(function(x){return x.kind==='smc'||x.pinned||x.broken;})&&its.some(function(x){return x.pinned;});
   if(w.backblast&&AN.bldgT){r.bb=1;if(W.bbAtk||pinF){r.bbAtk=1;r.bbPin=!!pinF;}else add(2,'後方噴射');} /* v1736(ダルマ「pf psk 建物から撃てる？」→実施): 4.4.3 +2 TH DRM か、後方噴射の攻撃(ヘクスの全員に1FP列・赤のdrだけ・TEMなし)を選ぶ。PINの射手は+2を選べない */
-  Ld=nmRlLdr(its);if(Ld&&its.some(function(x){return x.kind!=='smc'&&!x.broken;}))add(Ld.c,'指揮官');
+  Ld=nmRlLdr(its);if(Ld&&(window.NM_LWLDRP===false||Ld.c<0)&&its.some(function(x){return x.kind!=='smc'&&!x.broken;}))add(Ld.c,'指揮官'); /* v1843(ダルマ「ATR射撃時に指揮官の +1 が発生するのを自動でなしにして」): 指揮は任意なので、負傷などで修正がプラスの指揮官は命中判定に使わない(0も足さない)。NM_LWLDRP=false で従来 */
   if(its.length&&its.every(function(x){return x.kind==='smc'||x.pinned||x.broken;})&&its.some(function(x){return x.pinned;}))add(2,'PIN');
   if(tgtType==='gun'){var tg=nmGun(te.gun)||{},gsz=tg.targetSize||tg.size||'avg';add(gsz==='small'?1:gsz==='large'?-1:0,'目標サイズ');}
   if(fv){add(VEH_SIZE_DRM[fv.targetSize||'avg']||0,'目標サイズ');var mv=btMovingTargetDRM(tu);add(mv,'移動目標');if(!mv&&(/^atr/.test(w.id)||w.mg||w.atr))add(rng===1?-2:rng===2?-1:0,'Case25');}
