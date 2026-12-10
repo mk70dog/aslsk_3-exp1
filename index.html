@@ -39358,8 +39358,14 @@ function nmCCApply(n){var C=NM_CC,H=nmHexOfNode(C.n),Z=nmCcAtkInit();if(!Z||C.ap
    DRM=指揮官(MMCと一緒)・車両がMotion+2・走行不能−1・CE−1・機関銃なし−1。DR<CCVで撃破(残骸)、=CCVで走行不能。原DR2でMMC参加なら指揮官誕生。
    車両の反撃: CMG(CEならAAMGも)のFP(Motionは½)対歩兵の防御FPで白兵戦表、除去/損耗を編成へ */
 var NM_CV=null;
-function nmCvOpen(n,isd,react){var ve0=nmAllAt(nmHexOfNode(n),isd==='f'?'e':'f').filter(function(x){return x.veh;})[0];react=!!(react||NM_CVREACT);NM_CVREACT=0;NM_CV={n:n,isd:isd,vk:0,use:{},done:{},hist:[],pa:{},ce:!!(ve0&&ve0.ce),raw:0,res:null,craw:0,cres:null,promo:null,react:react,mot:react,fired:false};NM_RM_SUB='ccv';btRmReopen(n);}
-function nmCvRe(n){if(NM_CV&&NM_CV.mx&&NM_MX){nmMxRe();return;}NM_RM_SUB='ccv';btRmReopen(n);}
+function nmCvOpen(n,isd,react){var ve0=nmAllAt(nmHexOfNode(n),isd==='f'?'e':'f').filter(function(x){return x.veh;})[0];react=!!(react||NM_CVREACT);NM_CVREACT=0;NM_CV={n:n,isd:isd,vk:0,use:{},done:{},hist:[],pa:{},ce:!!(ve0&&ve0.ce),raw:0,res:null,craw:0,cres:null,promo:null,react:react,mot:react,fired:false};try{nmCvDoneLoad();}catch(e){}NM_RM_SUB='ccv';btRmReopen(n);}
+/* v1834(ダルマ「一度選んだ指揮官は選べないように修正する」3.8): 対車両の白兵戦で攻撃済みのユニット(指揮官も)・車両の反撃で使った機関銃と攻撃された歩兵を、画面を閉じて開き直しても同じターン・同じヘクスの間は残す。NM_CVKEEP=false で従来(開き直すと消える) */
+function nmCvDoneKey(){var C=NM_CV,t=S.turn||{};return C?[(S.scen&&S.scen.sel)||'',t.cur||1,t.half||0,C.n,C.react?'r':'c'].join('|'):'';}
+function nmCvDoneLoad(){if(window.NM_CVKEEP===false)return;var C=NM_CV,M=S.nmCvDone||{},k=nmCvDoneKey(),v=M[k];if(!v)return;C.done=JSON.parse(JSON.stringify(v.done||{}));if(v.cvd)C.cvd=JSON.parse(JSON.stringify(v.cvd));if(v.cvl)C.cvl=JSON.parse(JSON.stringify(v.cvl));if(v.hist)C.hist=v.hist.slice();}
+function nmCvDoneSave(){if(window.NM_CVKEEP===false)return;var C=NM_CV;if(!C)return;var k=nmCvDoneKey(),M=S.nmCvDone||(S.nmCvDone={}),any=Object.keys(C.done||{}).length||(C.cvl&&C.cvl.length);if(!any){if(M[k]){delete M[k];try{saveState();}catch(e){}}return;}
+  var t=S.turn||{},pre=[(S.scen&&S.scen.sel)||'',t.cur||1,t.half||0].join('|')+'|';Object.keys(M).forEach(function(x){if(x.indexOf(pre)!==0)delete M[x];});
+  var v={done:C.done||{},cvd:C.cvd||null,cvl:C.cvl||null,hist:C.hist||[]},js=JSON.stringify(v);if(JSON.stringify(M[k]||null)!==js){M[k]=JSON.parse(js);try{saveState();}catch(e){}}}
+function nmCvRe(n){try{nmCvDoneSave();}catch(e){}if(NM_CV&&NM_CV.mx&&NM_MX){nmMxRe();return;}NM_RM_SUB='ccv';btRmReopen(n);}
 function nmCvSides(){var C=NM_CV,H=nmHexOfNode(C.n),vs=C.isd==='f'?'e':'f',il=nmAllAt(H,C.isd).filter(function(x){return x.grp&&!x.veh&&!x.gun;}),vl=nmAllAt(H,vs).filter(function(x){return x.veh;});
   return {H:H,vs:vs,P:il.length?{list:il,grp:il.map(function(x){return x.grp;}).join('+')}:null,vl:vl,veh:vl[Math.min(C.vk,vl.length-1)]||null};}
 function nmCvKind(x){if(x.kind==='smc')return 'smc';var D=UNITS[x.nat]||{},u=(D.mmc||[]).filter(function(q){return q.lbl===x.label;})[0];if(/乗員/.test(x.label))return 'crew';return (u&&u.hs)?'hs':'sq';}
