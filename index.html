@@ -39432,7 +39432,46 @@ function nmCvAmbItems(it,n,C,sg){var N=BTG.nodes[C.n]||{},tOk=!C.react&&!C.noPa&
   it.push({row:1,ic:'',t:'',btns:[['🎲 '+T('不意打ちdrを振る'),"nmCvAmbDr('auto')"]]});
   if(D.i&&D.v&&C.ambRes&&!C.ambManual)it.push({ic:'info',t:'<span>'+T('歩兵')+' '+D.i+sg(M.i.m)+'='+C.ambRes.fi+' / '+T('車両')+' '+D.v+sg(M.v.m)+'='+C.ambRes.fv+' → <b style="color:#3ca878">'+(C.amb==='i'?T('歩兵の不意打ち成功'):C.amb==='v'?T('車両の不意打ち成功'):T('不意打ちなし'))+'</b></span>',sub:C.amb?T('成功側が攻撃DRM−1・相手+1。成功側が全攻撃を先に行う'):''});
   it.push({row:1,ic:'sel',t:'<span style="font-size:12px">'+T('手で選ぶ')+'</span>',btns:[[(!C.amb?'✓':'')+'なし',"nmCvAmbSet(null)"],[(C.amb==='i'?'✓':'')+'こちら −1',"nmCvAmbSet('i')"],[(C.amb==='v'?'✓':'')+'相手 +1',"nmCvAmbSet('v')"]]});}
-function nmCvCtrItems(it,n,C,sg){
+/* sample-cvsplit(ダルマ「車両への白兵戦 車両の反撃は各ユニットごとに実施する」→「実施」SK4 3.8): 車両の反撃を、目標の歩兵(1ユニットずつ・まとめても可)と使う機関銃(CMG・RMG・AAMG(CE)・IFE)を選んで何回かに分ける。
+   機関銃は1回ずつ、歩兵も攻撃されるのは1回だけ。比は機関銃のFP 対 目標のCCV(分隊5・乗員4・HS3・SMC2、ほかと一緒なら+1)。除去=目標全員、損耗=目標から無作為に1つ。NM_CVSPLIT=false で従来(全員へ1回) */
+function nmCvW(){var C=NM_CV,S0=nmCvSides();if(!S0.veh)return [];var v=S0.veh,vd=nmAfv(v.veh)||{},m=vd.mg||{},ms=v.mgSt||{},o=[];
+  if(m.cmg&&!ms.cmg&&nmAfvTurret(vd))o.push({k:'cmg',l:'CMG',fp:+m.cmg});if(m.rmg&&!ms.rmg)o.push({k:'rmg',l:'RMG',fp:+m.rmg});if(m.aamg&&!ms.aamg&&C.ce)o.push({k:'aamg',l:'AAMG',fp:+m.aamg});
+  try{var cal=parseInt(String(vd.ma&&vd.ma.cal||vd.cal||''),10);if(cal&&cal<=15&&nmAfvTurret(vd)&&vd.ife)o.push({k:'ife',l:'IFE',fp:+vd.ife});}catch(e){}return o;}
+function nmCvCcv(x,withOther){var k=nmCvKind(x);return k==='smc'?(withOther?1:2):k==='crew'?4:k==='hs'?3:5;}
+function nmCvSpCalc(){var C=NM_CV,S0=nmCvSides();if(!S0.P||!S0.veh)return null;var st=S0.veh.st||{};if(st.shock)return {err:'ショック中は反撃できない'};if(st.stun)return {err:'スタン中は反撃できない(7.10)'};
+  var D=C.cvd||{w:{},t:{}},W=nmCvW().filter(function(w){return !D.w[w.k];}),its=nmCCIts(S0.P).filter(function(q){return !D.t[q.x.pid];});
+  var sw=C.cvw||{},selW=W.filter(function(w){return sw[w.k]!==false;}),sel=its.filter(function(q){return (C.cvt||{})[q.x.pid];});
+  var fp=selW.reduce(function(a,w){return a+w.fp;},0);if(st.mv==='mot')fp*=0.5;
+  var hasMmc=sel.some(function(q){return q.x.kind!=='smc';}),d=sel.reduce(function(a,q){return a+nmCvCcv(q.x,sel.length>1&&hasMmc);},0);
+  var ri=fp>0&&d>0?btCCRatio(fp,d):null,ambC=nmCvAmbOk()?C.amb:null;
+  return {W:W,its:its,selW:selW,sel:sel,fp:fp,d:d,ri:ri,kill:ri!=null?CCT_N[ri]:null,drm:ambC==='v'?-1:(ambC==='i'?1:0),P:S0.P,mot:st.mv==='mot'};}
+function nmCvSpTog(n,w,k){var C=NM_CV;if(!C)return;if(w==='w'){C.cvw=C.cvw||{};C.cvw[k]=C.cvw[k]===false;}else{C.cvt=C.cvt||{};C.cvt[k]=!C.cvt[k];}nmCvRe(n);}
+function nmCvSpGo(n,raw){var C=NM_CV,K=nmCvSpCalc();if(!K||K.err||!K.sel.length||!K.selW.length||K.ri==null)return;if(!raw)raw=2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6);
+  var fin=raw+(K.drm||0),res=fin<K.kill?'elim':fin===K.kill?'cas':'none',lg=[];nmBkSnap('白兵戦(車両の反撃)');
+  if(res==='elim'){K.sel.slice().forEach(function(q){var its=nmGeList(q.slot).items,i=its.indexOf(q.x);if(i>=0){nmGeDelCore(q.slot,i);nmGeSync(q.slot);lg.push(nmCcaLbl(q.x)+' 除去');}});}
+  else if(res==='cas'){var q=K.sel[Math.floor(Math.random()*K.sel.length)];nmCasRed(q.slot,q.x,lg);nmGeSync(q.slot);}
+  nmAllAt(nmHexOfNode(C.n),C.isd).slice().forEach(function(eh){if(eh.grp&&!eh.veh&&!eh.gun&&!nmGeList(eh.grp).items.length){var L=nmSideList(C.isd);L.splice(L.indexOf(eh),1);lg.push(nmGrpLbl(eh.grp)+'のマーカーを外した(全滅)');}});
+  C.cvd=C.cvd||{w:{},t:{}};K.selW.forEach(function(w){C.cvd.w[w.k]=1;});K.sel.forEach(function(q){C.cvd.t[q.x.pid]=1;});
+  C.cvl=C.cvl||[];C.cvl.push({w:K.selW.map(function(w){return w.l+w.fp;}).join('+'),t:K.sel.map(function(q){return nmCcaLbl(q.x);}).join('+'),fp:K.fp,d:K.d,ri:K.ri,kill:K.kill,raw:raw,drm:K.drm,res:res,lg:lg});C.cvt={};C.cvw={};
+  try{logResult(function(){return {tabLbl:'MAP 白兵戦(車両の反撃)',text:K.selW.map(function(w){return w.l;}).join('+')+' '+K.fp+' vs '+K.sel.map(function(q){return nmCcaLbl(q.x);}).join('+')+'(CCV'+K.d+') '+CCT_R[K.ri]+' 除去#'+K.kill+' DR'+raw+(K.drm?(K.drm>0?'+':'')+K.drm:'')+' → '+({elim:'除去',cas:'損耗',none:'効果なし'}[res])+(lg.length?' : '+lg.join('・'):''),color:res==='none'?'#8899aa':'#ff4040',detail:null};});}catch(e){}
+  nmStSave();nmCvRe(n);}
+function nmCvSpItems(it,n,C,sg){var K=nmCvSpCalc();
+  (C.cvl||[]).forEach(function(r,i){it.push({ic:'tgt',t:'<span>反撃'+(i+1)+': '+r.w+' → '+r.t+'　DR'+r.raw+'　<b style="color:'+(r.res==='none'?'#8899aa':'#ff6060')+'">'+({elim:'除去',cas:'1ユニット損耗',none:'効果なし'}[r.res])+'</b></span>',sub:'FP'+r.fp+' 対 CCV'+r.d+'　'+CCT_R[r.ri]+'　除去#'+r.kill+(r.lg.length?'　'+r.lg.join('・'):'')});});
+  if(!K){return;}if(K.err){it.push({ic:'info',t:'車両の反撃なし',sub:K.err});return;}
+  if(!K.W.length||!K.its.length){it.push({ic:'info',t:(C.cvl&&C.cvl.length)?'車両の反撃は終わり':'車両の反撃なし',sub:!K.W.length?'使える機関銃(CMG・RMG'+(C.ce?'・AAMG':'')+')が残っていない':'攻撃できる歩兵が残っていない'});return;}
+  it.push({ic:'fire',t:'<span style="color:#ffd070;font-weight:800">車両の反撃'+((C.cvl||[]).length+1)+'</span>',sub:'機関銃は1回ずつ・歩兵が攻撃されるのは1回だけ。まとめても、分けてもよい'});
+  it.push({row:1,ic:'turret',t:'使う機関銃',btns:K.W.map(function(w){var on=(C.cvw||{})[w.k]!==false;return [(on?'✓':'')+w.l+' '+w.fp,"nmCvSpTog("+n+",'w','"+w.k+"')"];})});
+  it.push({row:1,ic:'tgt',t:'目標の歩兵',btns:K.its.map(function(q){var on=!!(C.cvt||{})[q.x.pid];return [(on?'✓':'')+nmCcaLbl(q.x)+' CCV'+nmCvCcv(q.x,false),"nmCvSpTog("+n+",'t',"+q.x.pid+")"];})});
+  if(!K.sel.length){it.push({ic:'info',t:'<span style="color:#ffd060">↑ 目標の歩兵を選んでください</span>'});return;}
+  if(!K.selW.length||K.fp<=0){it.push({ic:'info',t:'<span style="color:#ffd060">↑ 使う機関銃を選んでください</span>'});return;}
+  it.push({ic:'fire',t:'<span>FP'+K.fp+(K.mot?'(Motion×½)':'')+' 対 CCV'+K.d+'　<b>'+CCT_R[K.ri]+'</b>　除去# <b>'+K.kill+'</b>'+(K.drm?'　DRM <b>'+sg(K.drm)+'</b>':'')+'</span>',sub:'除去#未満=目標全員除去・同じ=1ユニット損耗(無作為)'});
+  it.push({ic:'fire',t:'反撃のDRを振る',f:"nmCvSpGo("+n+",0)"});
+  [[2,3,4,5,6,7],[8,9,10,11,12]].forEach(function(vs,j){it.push({row:1,cmp:1,ic:j?'':'fire',t:'<span style="font-size:12px;color:#8899aa">'+(j?'':'DR')+'</span>',btns:vs.map(function(v){return [v,"nmCvSpGo("+n+","+v+")"];})});});}
+function nmCvCtrItems(it,n,C,sg){if(window.NM_CVSPLIT!==false){var _st=nmCvCtrPre(it,n,C);if(_st)return;nmCvSpItems(it,n,C,sg);return;}
+  nmCvCtrOld(it,n,C,sg);}
+function nmCvCtrPre(it,n,C){if(!C.react&&nmCvAmbOk()&&C.amb==='i'&&!C.ambStop){var R0=nmCvCalc(),left0=R0?R0.its.filter(function(q){var x=q.x;return !x.broken&&!(C.done&&C.done[x.pid])&&(x.kind==='smc'||!(C.pa[x.pid]&&!C.pa[x.pid].ok));}).length:0;
+    if(left0>0){it.push({ic:'info',t:'<span style="color:#3ca878">'+T('歩兵の不意打ち成功：先に歩兵が全員攻撃')+'</span>',sub:T('そのあとで車両が反撃します(生き残りの歩兵へ)')});it.push({ic:'fire',t:'攻撃は以上 → 車両の反撃へ',f:"NM_CV.ambStop=1;nmCvRe("+n+")"});return true;}}return false;}
+function nmCvCtrOld(it,n,C,sg){
   if(!C.react&&nmCvAmbOk()&&C.amb==='i'&&!C.ambStop){var R0=nmCvCalc(),left0=R0?R0.its.filter(function(q){var x=q.x;return !x.broken&&!(C.done&&C.done[x.pid])&&(x.kind==='smc'||!(C.pa[x.pid]&&!C.pa[x.pid].ok));}).length:0;
     if(left0>0){it.push({ic:'info',t:'<span style="color:#3ca878">'+T('歩兵の不意打ち成功：先に歩兵が全員攻撃')+'</span>',sub:T('そのあとで車両が反撃します(生き残りの歩兵へ)')});it.push({ic:'fire',t:'攻撃は以上 → 車両の反撃へ',f:"NM_CV.ambStop=1;nmCvRe("+n+")"});return;}}
   var K=nmCvCounterCalc();
