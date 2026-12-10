@@ -39384,6 +39384,29 @@ function nmRmSyncItems(n){var it=[],m=nmsMode();
    ②シナリオごとの保存: シナリオを切り替えると前のシナリオのマップを取っておき、そのシナリオに戻ったら自動で復元 */
 var NM_BK_KEY='aslsk_map_backup',NM_SC_KEY='aslsk_map_by_scen';
 function nmBkLoad(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+/* v1855(ダルマ報告「R1のユニットカウンターが消えた バージョンアップ後などでよく同じことが発生する」→修正実施): 地図のマーカーが指す自分の編成(savedGroups)の中身が空・無くなっていたら、
+   地図のバックアップ(aslsk_map_backup、受信前・引き継ぎ前などに地図と編成を保存している)の新しい順に、その編成の中身が入っている版を探して戻す。原因の特定のため、空のマーカーを見つけたら毎回ログに残す。
+   相手の編成(相手〜)は同期で入れ替わるので戻さない(ログだけ)。NM_EMPTYGRP=false で何もしない */
+function nmEmptyGrpFix(why){if(window.NM_EMPTYGRP===false)return 0;var sc=S.scen&&S.scen.sel;if(!sc||!S_LOS)return 0;var fixed=0;
+  try{var G=(S.savedGroups&&S.savedGroups[sc])||{},bad=[];['f','e'].forEach(function(sd){(nmSideList(sd)||[]).forEach(function(e){if(!e||!e.grp||e.veh||e.gun||e.grp==='_T'||nmOppTmp(e))return;var it=[];try{it=nmGeList(e.grp).items||[];}catch(x){}if(!it.length)bad.push({sd:sd,e:e});});});
+    if(!bad.length)return 0;var L=(nmBkLoad(NM_BK_KEY)||[]).filter(function(b){return b&&b.scen===sc&&b.map&&b.map.groups;});
+    var hx=function(e){try{return btHexName(e.boardId,e.col,e.row);}catch(x){return e.boardId+e.col+','+e.row;}};
+    bad.forEach(function(o){var k=o.e.grp,opp=/^相手/.test(k),msg='空の部隊マーカー('+(why||'')+'): '+hx(o.e)+' '+(o.sd==='f'?'自軍':'敵軍')+' 編成'+k+' / 編成のキー '+Object.keys(G).map(function(q){return q+(((G[q]||{}).pickerItems||[]).length)+'('+((G[q]||{}).pickerNat||'-')+')';}).join(' ');
+      if(opp){try{nmDbg(msg+' → 相手の編成なので戻さない');}catch(x){}return;}
+      var cnt=function(GG,nat){var c={};Object.keys(GG||{}).forEach(function(q){var x=GG[q];if(!x||/^相手/.test(q)||q==='_T'||x.pickerNat!==nat)return;(x.pickerItems||[]).forEach(function(u){c[u.label]=(c[u.label]||0)+1;});});return c;};
+      var hit=null,why2='';for(var i=0;i<L.length&&!hit;i++){var g=L[i].map.groups[k];if(!g||!(g.pickerItems||[]).length)continue;
+        var cn=cnt(G,g.pickerNat),cb=cnt(L[i].map.groups,g.pickerNat),cg={};(g.pickerItems||[]).forEach(function(u){cg[u.label]=(cg[u.label]||0)+1;});
+        var ok=Object.keys(cg).every(function(lb){return (cn[lb]||0)+cg[lb]<=(cb[lb]||0);}); /* 合流・分割で別の部隊に移っただけなら(ユニットの数が減っていない)戻さない */
+        if(ok)hit={b:L[i],g:g};else{why2=' → ユニットは他の部隊にいる(合流・分割)ので戻さない';break;}}
+      if(!hit){try{nmDbg(msg+(why2||' → バックアップにも中身が無い'));}catch(x){}return;}
+      G[k]=JSON.parse(JSON.stringify(hit.g));if(!S.savedGroups[sc])S.savedGroups[sc]=G;fixed++;
+      try{var a=losPrimaryFireGroup();if(a&&a.activeGroupSlot===k)FgSelectGroupSlot(a.id,k);}catch(x){}
+      try{nmDbg(msg+' → '+new Date(hit.b.at).toTimeString().slice(0,8)+' のバックアップ('+(hit.b.reason||'')+')から '+(hit.g.pickerItems||[]).map(function(u){return u.label;}).join('・')+' を戻した');}catch(x){}});
+    if(fixed){try{saveState();}catch(x){}try{Draw();}catch(x){}try{btToast(T('中身が消えていた部隊を、バックアップから戻しました')+'('+fixed+')');}catch(x){}}}catch(e){try{nmDbg('空の部隊マーカーの確認でエラー: '+(e.message||e));}catch(x){}}return fixed;}
+window.addEventListener('load',function(){setTimeout(function(){try{nmEmptyGrpFix('起動');}catch(e){}},6000);});
+setTimeout(function(){try{if(typeof nmsApply==='function'){var o1=nmsApply;nmsApply=function(){var r=o1.apply(this,arguments);try{nmEmptyGrpFix('受信後');}catch(e){}return r;};}
+  if(typeof nmGsTakeover==='function'){var o2=nmGsTakeover;nmGsTakeover=function(){var r=o2.apply(this,arguments);setTimeout(function(){try{nmEmptyGrpFix('引き継ぎ後');}catch(e){}},5000);return r;};}
+  if(typeof SSEL==='function'){var o3=SSEL;SSEL=function(){var r=o3.apply(this,arguments);setTimeout(function(){try{nmEmptyGrpFix('シナリオ選択後');}catch(e){}},3000);return r;};}}catch(e){}},0);
 function nmBkSaveLS(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}}
 function nmBkCount(m){var c=(m.friendHexes||[]).length+(m.enemyHexes||[]).length+Object.keys(m.wreckHexes||{}).length+Object.keys(m.smoke||{}).length+Object.keys(m.buildingMarks||{}).length+(m.route&&m.route.hexes?1:0)+(m.pxA?1:0);return c;}
 function nmBkSnap(reason,scen,m0){try{var sc=scen||(S.scen&&S.scen.sel);if(!sc)return;var m=m0||nmsPayloadMap();if(!nmBkCount(m))return;var j=JSON.stringify(m);
