@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1826</title>
+<title>ASL SKシリーズv1827</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1826">
+<meta property="og:title" content="ASL SKシリーズv1827">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -11012,7 +11012,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.1026"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.1027"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1827="v1827(ダルマ「判定 同期オール 同期タイミングが遅い」): Firebaseの時は移動中も1ヘクスごとに送受信・送り待ちでも受信を続ける・同期オールではA/Bだけの変化は送らない";
 var APP_VERSION_HIST_v1826="v1826(ダルマ「移動できるようにする」見える範囲のカード): 枠の中を指でなぞっても iPad が地図のスクロールに取らないように(スクロールしないカードは touch-action:none)。移動の帯などにも効く(NM_PDTOUCH=0で戻る)";
 var APP_VERSION_HIST_v1825="v1825(ダルマ「フェイズを選択して攻撃方法を選択して次の画面に移動しても次の画面でフェイズ選択が未選択になっているので修正する」): 歩兵の射撃で選んだフェイズを、機関銃・軽対戦車兵器で車両を撃つ画面に引き継ぐ(スポット判定のステップ2も)";
 var APP_VERSION_HIST_v1824="v1824(ダルマ「ファイルにてインポート エクスポートを追加」「Firebase github 両方」): 同期の方法の窓に ファイルに書き出す/ファイルから読み込む。Firebase(URL・API キー・ルーム鍵)と GitHub Gist(トークン・ID)を1つのファイルで。前の Gist 設定ファイルも読める(NM_FBFILE=0で出さない)";
@@ -39142,7 +39143,7 @@ function nmsPull(force,cb){if(!GIST_CONFIGURED()||NMS.busy){if(cb)cb(false);retu
     var P=JSON.parse(f.content);NMS.remoteScen=P.scen;NMS.from=P.dev;
     if(P.scen!==(S.scen&&S.scen.sel)){NMS.status='相手は別のシナリオ('+P.scen+')';if(cb)cb(false);nmsRedraw();return;}
     if(!force&&(P.at<=NMS.remoteAt||(!rl&&P.dev===nmsDev()))){NMS.status=NMS.status==='受信中'?'最新':NMS.status;NMS.last=Date.now();if(cb)cb(false);nmsRedraw();return;}
-    var _pend=true;try{_pend=!!NMS.lastHash&&nmsHash()!==NMS.lastHash;}catch(e){}nmsApply(P,rl);if(!_pend&&window.NM_ECHO!==false){try{NMS.lastHash=nmsHash();NMS.dirtyAt=0;}catch(e){}} /* v1672(ダルマ「マップ上の同期が原因」): 受け取って反映しただけで自分の地図の中身が変わり、それを「自分の変更」として送り返していた(相手もまた送り返す往復で GitHub の回数を使う)。自分の変更が送り待ちでなければ、反映した後の中身を送った扱いにする */NMS.remoteAt=P.at;NMS.last=Date.now();NMS.status='受信して反映';NMS.msg='';if(cb)cb(true);}).catch(function(e){NMS.busy=false;NMS.status='エラー';NMS.msg=nmGhWaitTxt()||String(e.message||e);if(cb)cb(false);nmsRedraw();});}
+    var _pend=true;try{_pend=!!NMS.lastHash&&nmsHash()!==NMS.lastHash;}catch(e){}var _lh0=NMS.lastHash;nmsApply(P,rl);if(_pend&&nmsFast())NMS.lastHash=_lh0; /* v1827: 送り待ちの自分の変更を、受信で「送った扱い」にしない */if(!_pend&&window.NM_ECHO!==false){try{NMS.lastHash=nmsHash();NMS.dirtyAt=0;}catch(e){}} /* v1672(ダルマ「マップ上の同期が原因」): 受け取って反映しただけで自分の地図の中身が変わり、それを「自分の変更」として送り返していた(相手もまた送り返す往復で GitHub の回数を使う)。自分の変更が送り待ちでなければ、反映した後の中身を送った扱いにする */NMS.remoteAt=P.at;NMS.last=Date.now();NMS.status='受信して反映';NMS.msg='';if(cb)cb(true);}).catch(function(e){NMS.busy=false;NMS.status='エラー';NMS.msg=nmGhWaitTxt()||String(e.message||e);if(cb)cb(false);nmsRedraw();});}
 function nmsApply(P,rl){var m=P.map||{},sc=P.scen;try{nmOppLblSet(sc,P.lbl);}catch(e){}nmBkSnap('受信前(共有で置き換え)');
   /* v1412(ダルマ指示「マップ上のカウンターの位置は同期しないようにする」): マップ同期の受信で自軍・敵軍のカウンター(friendHexes/enemyHexes)の位置は置き換えない(以前: 2Pなら相手の自軍→こちらの敵軍を上書き) */try{nmDbg('マップ同期を受信(カウンターの位置は変えない)');}catch(e){}
   var jAllP=false;try{jAllP=!!rl&&S.nmMode!=='online'&&nmJsLv()==='all';}catch(e){}var myAt=0;try{myAt=+localStorage.getItem('aslsk_map_myat_'+sc)||0;}catch(e){}
@@ -39190,9 +39191,12 @@ function nmsRedraw(full){if(full||S.tab==='los'){if(document.getElementById('btR
 function nmsMan(){try{return window.NM_MSMAN!==false&&nmModeNow()==='judge'&&!nmAsOn();}catch(e){return false;}} /* sample-msman(ダルマ「同期オフ時マップ上の同期も手動時のみにする」): 判定モードで自動同期がOFFなら、マップの同期も ⇅同期 を押した時だけ */
 /* sample-ghcap50(ダルマ「2台で1時間に50回にする」): 書き込みの枠100回のうち使うのは2台で50回まで(1台25回=最短144秒おき)。残りから50を引いた数で間を決め、5以下なら回復まで待つ。NM_GHCAP=100 で従来 */
 function nmsPushGap(){if(window.NM_GHWRITE===false)return 15000;if(nmFbOn())return 3000;var CAP=+(window.NM_GHCAP||50);if(CAP<100){var w0=NM_GH_W,mn=3600000/(CAP/2);if(w0.rem==null||!w0.reset||Date.now()/1000>w0.reset)return mn;var lf=Math.max(0,w0.reset-Date.now()/1000),r0=w0.rem-(100-CAP);if(r0<=5)return Math.max(mn,lf*1000+2000);return Math.min(600000,Math.max(mn,lf*1000/Math.max(1,(r0-5)/2)));}var w=NM_GH_W;if(w.rem==null||!w.reset||Date.now()/1000>w.reset)return 30000;var left=Math.max(0,w.reset-Date.now()/1000),r=w.rem;if(r<=5)return Math.max(60000,left*1000+2000);var g=left*1000/Math.max(1,(r-5)/2);return Math.min(180000,Math.max(30000,g));} /* sample-ghwrite: 書き込みの残り回数と回復までの時間から、2台で分けても足りるように送信の間を決める(最短30秒・最長3分)。NM_GHWRITE=false で従来の15秒 */
+/* v1827(ダルマ「判定 同期オール 同期タイミングが遅い」): Firebase の時は ①移動中も1ヘクスごとに送り受信も続ける ②送り待ちがあっても受信は止めない ③同期オールでは起点A・目標B・経路だけの変化は送らない(受け取る側が使わない)。NM_FBSYNC2=false で従来 */
+function nmsFast(){try{return window.NM_FBSYNC2!==false&&nmFbOn();}catch(e){return false;}}
+function nmsCmp(h){if(!h||!nmsFast())return h;try{if(!(nmsRole()&&S.nmMode!=='online'&&nmJsLv()==='all'))return h;var m=JSON.parse(h);delete m.pxA;delete m.pxB;delete m.route;return JSON.stringify(m);}catch(e){return h;}}
 function nmsTick(){if(nmsMode()!=='auto'||!GIST_CONFIGURED()||NMS.busy)return;if(nmsMan())return;if(!(S.scen&&S.scen.sel))return;
-  if(document.getElementById('nmDragG'))return;var h=nmsHash();
-  if(NMS.lastHash&&h!==NMS.lastHash){NMS.quiet=0;if(!NMS.dirtyAt)NMS.dirtyAt=Date.now();var G=window.NM_SYNCGAP!==false;if(G&&document.getElementById('nmMvBar')&&!(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.atk))return; /* sample-syncgap(ダルマ「同期の間隔を調整？」GitHub 403 上限): 移動の途中(1ヘクスごと)は送らず、移動を終えてから送る */if(Date.now()-NMS.dirtyAt>=(nmFbOn()&&window.NM_FBFAST!==false?1000:G?5000:2500)&&(!G||!NMS.pushAt||Date.now()-NMS.pushAt>=nmsPushGap())){NMS.dirtyAt=0;NMS.pushAt=Date.now();nmsPush();}return;} /* sample-syncgap: 変わってから5秒待ち、前の送信から15秒は空ける。NM_SYNCGAP=false で従来(2.5秒) */
+  if(document.getElementById('nmDragG'))return;var h=nmsHash(),FA=nmsFast();
+  if(NMS.lastHash&&(FA?nmsCmp(h)!==nmsCmp(NMS.lastHash):h!==NMS.lastHash)){NMS.quiet=0;if(!NMS.dirtyAt)NMS.dirtyAt=Date.now();var G=window.NM_SYNCGAP!==false;if(!FA&&G&&document.getElementById('nmMvBar')&&!(typeof NM_MOVE!=='undefined'&&NM_MOVE&&NM_MOVE.atk))return; /* sample-syncgap(ダルマ「同期の間隔を調整？」GitHub 403 上限): 移動の途中(1ヘクスごと)は送らず、移動を終えてから送る */if(Date.now()-NMS.dirtyAt>=(nmFbOn()&&window.NM_FBFAST!==false?1000:G?5000:2500)&&(!G||!NMS.pushAt||Date.now()-NMS.pushAt>=(FA?1000:nmsPushGap()))){NMS.dirtyAt=0;NMS.pushAt=Date.now();nmsPush();return;}if(!FA)return;}else /* sample-syncgap: 変わってから5秒待ち、前の送信から15秒は空ける。NM_SYNCGAP=false で従来(2.5秒) */
   NMS.dirtyAt=0;if(!NMS.lastHash){NMS.lastHash=h;if(!NMS.pushed1){NMS.pushed1=1;nmsPush();return;}} /* v1523(ダルマ「マップの同期がまだダメ」): 起動・同期オールにした直後は、変化が無いと送らなかった(前から置いていたカウンターが相手に届かない)。最初に1回送る */
   if(document.visibilityState==='hidden')return; /* v1657: 画面に出ていない時は受信しない */
   var pm=nmFbOn()?1500:window.NM_GH_ADAPT===false?6000:Math.min(20000,6000+Math.max(0,(NMS.quiet||0)-5)*2000); /* sample-ghrate: 相手も自分も変化がない受信が続いたら、6秒→最長20秒まで間を空ける。どちらかが変われば6秒に戻す */
