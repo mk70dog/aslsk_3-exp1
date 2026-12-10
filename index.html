@@ -39066,7 +39066,7 @@ function nmsDev(){try{var d=localStorage.getItem('aslsk_dev_id');if(!d){d=Math.r
 function nmsPayloadMap(){var sc=S.scen&&S.scen.sel,_nh=function(L){return (L||[]).filter(function(e){return !e.hip;});},_hs={};try{(S_LOS.friendHexes||[]).concat(S_LOS.enemyHexes||[]).forEach(function(e){if(e.hip&&e.grp)_hs[e.grp]=1;});}catch(e){} /* v1684: 隠蔽配置の部隊は送らない */
   var _gr=nmGsOwn((sc&&S.savedGroups&&S.savedGroups[sc])||{});if(Object.keys(_hs).length){var g2={};Object.keys(_gr).forEach(function(k){if(!_hs[k])g2[k]=_gr[k];});_gr=g2;}
   return {friendHexes:_nh(S_LOS.friendHexes),enemyHexes:_nh(S_LOS.enemyHexes),wreckHexes:S_LOS.wreckHexes||{},wreckVeh:S_LOS.wreckVeh||{},smoke:S_LOS.smoke||{},buildingMarks:S_LOS.buildingMarks||{},pxA:S_LOS.pxA||null,pxB:S_LOS.pxB||null,route:S_LOS.route||null,resid:S_LOS.resid||{},s36:S.nmS36Len||null,drop:(window.NM_ELIMDROP===false?undefined:nmDropIds(sc)),dropGone:(window.NM_DROPSYNC===false?undefined:(((S.nmSwDropGone||{})[sc])||[])),
-  groups:_gr,myNat:(function(){try{return nmMyNatNow()||'';}catch(e){return '';}})(),mySide:(function(){try{var k=nmMyNatNow();return k?nmSuSide(k):'';}catch(e){return '';}})(),lbl:nmOppLblPack(),mOpp:(function(){try{return nmMOppPack();}catch(e){return null;}})()};} /* v1525: 送る側の国と、その国が送る側の地図で自軍(f)/敵軍(e)のどちらか */
+  groups:_gr,myNat:(function(){try{return nmMyNatNow()||'';}catch(e){return '';}})(),mySide:(function(){try{var k=nmMyNatNow();return k?nmSuSide(k):'';}catch(e){return '';}})(),lbl:nmOppLblPack(),mOpp:(function(){try{return nmMOppPack();}catch(e){return null;}})(),jsv:(window.NM_JSAVE!==false&&typeof NM_JSV_SIG!=='undefined'&&NM_JSV_SIG)||undefined};} /* v1525: 送る側の国と、その国が送る側の地図で自軍(f)/敵軍(e)のどちらか */
 /* v1700(ダルマ指示「同期オール マスター時は相手のマップ上のユニットを移動可能にする」): マスターのiPadは同期オールでも相手の国のカウンターを動かせる。
    マスターが相手のカウンターを動かした(受け取った時から変わった)時だけ、送るデータに mOpp(相手の国・その国のカウンター一覧)を入れる。
    相手のiPadは mOpp が自分の国あてで、まだ反映していない内容なら、自分の国の側をそれに置き換える(隠蔽配置・判定用の仮マーカーは残す) */
@@ -39137,6 +39137,104 @@ setInterval(function(){if(!nmFbOn())return;if(!NM_FB.es||NM_FB.es.readyState===2
 setTimeout(function(){try{if(nmFbOn())nmFbStream();}catch(e){}},3000);
 function nmFbNewRoom(){var a='abcdefghijkmnpqrstuvwxyz23456789',s='';var r=new Uint32Array(24);try{crypto.getRandomValues(r);}catch(e){for(var i=0;i<24;i++)r[i]=Math.random()*1e9;}for(var j=0;j<24;j++)s+=a[r[j]%a.length];return s;}
 function nmFbStat(){if(!nmFbReady())return T('未設定');if(nmFbGet('on')!=='1')return 'Gist';return NM_FB.live?T('つながっている'):(NM_FB.err?T('エラー'):T('つないでいます'));}
+/* v1846(ダルマ「判定モードのプレイ中を保存して後日再開するセーブを作成してgithubに保存とファイル保存可能にする」「1p2P 2台のipadでプレイの場合は？」): 判定モードのセーブ。
+   中身: シナリオ・ターン/フェイズ・地図(隠蔽配置も含む全部)・編成・置いてある武器。置き場所: このiPad(最大20件) / GitHub(同期の Gist に aslsk_save_*.json) / ファイル。
+   2台プレイ(nmsRole あり): セーブすると同期で相手にも合図(jsv)を送り、相手も同じ名前・同じIDでその側をセーブ。再開は相手に確認→OKなら相手が読み込んで合図→こちらも読み込む。NM_JSAVE=false で出さない */
+var NM_JSV_KEY='aslsk_jsaves_v1',NM_JSV_SIG=null,NM_JSV_PH={rph:'回復',pfph:'準備',mph:'移動',dfph:'防御',afph:'前進射',rtph:'潰走',aph:'前進',ccph:'白兵戦'};
+function nmJsvList(){try{return JSON.parse(localStorage.getItem(NM_JSV_KEY)||'[]')||[];}catch(e){return [];}}
+function nmJsvPut(L){try{localStorage.setItem(NM_JSV_KEY,JSON.stringify(L));return true;}catch(e){return false;}}
+function nmJsvAdd(o){var L=nmJsvList().filter(function(x){return !(x.id===o.id&&(x.side||'')===(o.side||''));});L.unshift(o);L.sort(function(a,b){return String(b.at).localeCompare(String(a.at));});if(L.length>20)L.length=20;while(L.length&&!nmJsvPut(L))L.pop();return L.some(function(x){return x.id===o.id;});}
+function nmJsvCp(x){return x==null?x:JSON.parse(JSON.stringify(x));}
+function nmJsvRole(){try{return nmsRole()||'';}catch(e){return '';}}
+function nmJsvNat(){try{return nmMyNatNow()||'';}catch(e){return '';}}
+function nmJsvNatLbl(k){try{return k?(nmNatLbl(k)||k):'';}catch(e){return k||'';}}
+function nmJsvDt(at){var d=new Date(at);return (d.getMonth()+1)+'/'+d.getDate()+' '+d.getHours()+':'+('0'+d.getMinutes()).slice(-2);}
+function nmJsvMake(name,id){try{saveState();}catch(e){}var sc=S.scen&&S.scen.sel,t=S.turn||{},d=new Date(),rl=nmJsvRole(),nk=rl?nmJsvNat():'';
+  var tl='T'+(t.cur||1)+(t.half?'裏':'表')+(NM_JSV_PH[t.phase]?' '+NM_JSV_PH[t.phase]:'');
+  var M={};['friendHexes','enemyHexes','wreckHexes','wreckVeh','smoke','buildingMarks','resid','route','pxA','pxB'].forEach(function(k){M[k]=S_LOS[k]==null?null:nmJsvCp(S_LOS[k]);});
+  return {app:'ASLSK3M',kind:'judge-save',v:1,ver:APP_VERSION,id:id||('js'+Date.now()),at:d.toISOString(),name:name||(sc+' '+tl+' '+nmJsvDt(d)),scen:sc,turnLbl:tl,turn:nmJsvCp(t),map:M,
+    groups:nmJsvCp((S.savedGroups&&S.savedGroups[sc])||{}),drop:nmJsvCp(((S.nmSwDrop||{})[sc])||null),dropGone:nmJsvCp(((S.nmSwDropGone||{})[sc])||null),s36:S.nmS36Len||null,
+    role:rl,nat:nk,side:rl?(nmJsvNatLbl(nk)||(rl==='p1'?'1P':'2P')):'',cnt:{f:(S_LOS.friendHexes||[]).length,e:(S_LOS.enemyHexes||[]).length}};}
+function nmJsvSig(act,o,gh){var s={id:o.id,act:act,name:o.name,scen:o.scen,gh:gh?1:0,at:Date.now()};nmJsvSeen(s);NM_JSV_SIG=s;}
+function nmJsvSeen(s,chk){var k=s.id+':'+s.act,L=[];try{L=JSON.parse(localStorage.getItem('aslsk_jsv_seen')||'[]')||[];}catch(e){}if(chk)return L.indexOf(k)>=0;if(L.indexOf(k)<0){L.unshift(k);L.length=Math.min(L.length,60);try{localStorage.setItem('aslsk_jsv_seen',JSON.stringify(L));}catch(e){}}return true;}
+/* セーブ(where: local / gh / file) */
+function nmJsvSave(where){if(!(S.scen&&S.scen.sel)){btToast(T('シナリオが選ばれていません'));return;}var o=nmJsvMake();
+  if(!nmJsvAdd(o)&&where==='local'){btToast(T('このiPadの空きが足りずセーブできませんでした(ファイルに書き出してください)'));}
+  else if(where==='local')btToast(T('このiPadにセーブしました')+': '+o.name);
+  if(where==='gh')nmJsvGhPut(o);if(where==='file')nmJsvFileOut(o);
+  if(nmJsvRole()){nmJsvSig('save',o,where==='gh');btToast(T('相手のiPadにもセーブを頼みました')+': '+o.name);}nmJsvDraw();}
+function nmJsvFileOut(o){try{var nm=('ASLSK_save_'+o.scen+'_'+o.turnLbl+'_'+o.at.slice(0,16)+(o.side?'_'+o.side:'')).replace(/[\s:\/\\]+/g,'-')+'.json';
+  var u=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);btToast(T('ファイルに書き出しました')+' ('+nm+')');}catch(e){btToast(T('書き出せませんでした'));}}
+function nmJsvFileIn(){var i=document.createElement('input');i.type='file';i.accept='.json,application/json,text/plain';i.style.display='none';document.body.appendChild(i);
+  i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(!f)return;var rd=new FileReader();rd.onload=function(){var o=null;try{o=JSON.parse(rd.result);}catch(e){}
+    if(!o||o.kind!=='judge-save'||!o.map){btToast(T('判定モードのセーブファイルではありません'));return;}o.file=1;nmJsvAdd(o);btToast(T('読み込みました。一覧の「▶ 再開」で再開します')+': '+o.name);nmJsvDraw();};rd.readAsText(f);};i.click();}
+/* GitHub: 同期に使っている Gist(本物の GitHub。Firebase ON でも GitHub に置く) */
+function nmJsvGhCfg(){var tk='',gid='';try{tk=localStorage.getItem('aslsk_gist_token')||'';gid=localStorage.getItem('aslsk_gist_id')||'';}catch(e){}if(!tk||!gid){btToast(T('GitHubのトークンとGist IDが設定されていません(同期の設定)'));return null;}return {tk:tk,gid:gid};}
+function nmJsvGhF(){return (typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0)||fetch;}
+function nmJsvGhHdr(c){return {'Authorization':'token '+c.tk,'Accept':'application/vnd.github+json','Content-Type':'application/json'};}
+function nmJsvGhName(o){return 'aslsk_save_'+o.id+'_'+(String(o.nat||o.role||'all').replace(/[^A-Za-z0-9_-]/g,'')||'x')+'.json';}
+function nmJsvGhPut(o,quiet){var c=nmJsvGhCfg();if(!c)return;var b={files:{}};b.files[nmJsvGhName(o)]={content:JSON.stringify(o)};
+  nmJsvGhF()('https://api.github.com/gists/'+c.gid,{method:'PATCH',headers:nmJsvGhHdr(c),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('PATCH '+r.status);
+    var L=nmJsvList();L.forEach(function(x){if(x.id===o.id&&(x.side||'')===(o.side||''))x.gh=1;});nmJsvPut(L);btToast(T('GitHubにセーブしました')+': '+o.name);nmJsvDraw();})
+  .catch(function(e){btToast(T('GitHubにセーブできませんでした')+' ('+(e.message||e)+')');try{nmDbg('セーブ: GitHub失敗 '+(e.message||e));}catch(x){}});}
+function nmJsvGhLoad(cb){var c=nmJsvGhCfg();if(!c){if(cb)cb(0);return;}btToast(T('GitHubから読んでいます…'));
+  nmJsvGhF()('https://api.github.com/gists/'+c.gid+'?t='+Date.now(),{headers:nmJsvGhHdr(c),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('GET '+r.status);return r.json();}).then(function(g){
+    var fs=Object.keys(g.files||{}).filter(function(n){return /^aslsk_save_/.test(n);}).map(function(n){return g.files[n];});
+    return Promise.all(fs.map(function(f){if(!f.truncated&&f.content)return Promise.resolve(f.content);return nmJsvGhF()(f.raw_url).then(function(r){return r.text();}).catch(function(){return '';});}));})
+  .then(function(cs){var n=0;cs.forEach(function(t){var o=null;try{o=JSON.parse(t);}catch(e){}if(o&&o.kind==='judge-save'&&o.map){o.gh=1;nmJsvAdd(o);n++;}});btToast(n?T('GitHubのセーブ')+' '+n+T('件を一覧に入れました'):T('GitHubにセーブはありません'));nmJsvDraw();if(cb)cb(n);})
+  .catch(function(e){btToast(T('GitHubから読めませんでした')+' ('+(e.message||e)+')');if(cb)cb(0);});}
+/* 再開 */
+function nmJsvLoad(i){var o=nmJsvList()[i];if(!o)return;var rl=nmJsvRole(),sc=S.scen&&S.scen.sel;
+  if(rl){if(o.scen!==sc){btToast(T('2台プレイ中は、先に両方のiPadでシナリオ')+' '+o.scen+' '+T('を選んでください'));return;}
+    if(o.nat&&nmJsvNat()&&o.nat!==nmJsvNat()&&!confirm(T('相手の側のセーブです。相手の隠蔽配置も見えてしまいます。読み込みますか？')))return;
+    nmJsvSig('load',o);NM_JSV_WAIT={id:o.id,i:i};btToast(T('相手のiPadにOKを聞いています…(相手が「再開する」を押すと両方で読み込みます)'));nmJsvDraw();return;}
+  if(!confirm(T('「')+o.name+T('」から再開します。今の地図・部隊は置き換わります(元に戻すにバックアップします)。')))return;nmJsvApply(o);}
+var NM_JSV_WAIT=null;
+function nmJsvApply(o){var sc=S.scen&&S.scen.sel;if(o.scen!==sc){try{SSEL(o.scen);NAVTAB('los');}catch(e){}setTimeout(function(){nmJsvApply2(o);},500);return;}nmJsvApply2(o);}
+function nmJsvApply2(o){var sc=o.scen;if((S.scen&&S.scen.sel)!==sc){btToast(T('シナリオを切り替えられませんでした'));return;}try{nmBkSnap('セーブから再開する前');}catch(e){}
+  var M=o.map||{};S_LOS.friendHexes=nmJsvCp(M.friendHexes)||[];S_LOS.enemyHexes=nmJsvCp(M.enemyHexes)||[];['wreckHexes','wreckVeh','smoke','buildingMarks','resid'].forEach(function(k){S_LOS[k]=nmJsvCp(M[k])||{};});
+  S_LOS.route=nmJsvCp(M.route)||null;S_LOS.pxA=nmJsvCp(M.pxA)||null;S_LOS.pxB=nmJsvCp(M.pxB)||null;S_LOS.result=null;
+  if(!S.savedGroups)S.savedGroups={};S.savedGroups[sc]=nmJsvCp(o.groups)||{};
+  if(o.drop!==undefined){if(!S.nmSwDrop)S.nmSwDrop={};if(o.drop)S.nmSwDrop[sc]=nmJsvCp(o.drop);else delete S.nmSwDrop[sc];}
+  if(o.dropGone!==undefined){if(!S.nmSwDropGone)S.nmSwDropGone={};if(o.dropGone)S.nmSwDropGone[sc]=nmJsvCp(o.dropGone);else delete S.nmSwDropGone[sc];}
+  if(o.turn)S.turn=nmJsvCp(o.turn);try{if((o.s36||null)!==(S.nmS36Len||null)){S.nmS36Len=o.s36||null;nmS36Apply();}}catch(e){}
+  try{var g=losPrimaryFireGroup();if(g&&g.activeGroupSlot&&S.savedGroups[sc][g.activeGroupSlot])FgSelectGroupSlot(g.id,g.activeGroupSlot);}catch(e){}
+  try{saveState();}catch(e){}try{BtRmClose();}catch(e){}try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();renderHeaderChart();}catch(e){}try{Draw();}catch(e){}
+  try{nmDbg('セーブから再開: '+o.name+' 自軍'+S_LOS.friendHexes.length+'・敵軍'+S_LOS.enemyHexes.length);}catch(e){}var w=document.getElementById('nmJsv');if(w)w.remove();showToast(T('セーブから再開しました')+': '+o.name,'grn');}
+function nmJsvDel(i){var L=nmJsvList(),o=L[i];if(!o)return;if(!confirm(T('「')+o.name+T('」をこのiPadの一覧から消しますか？')+(o.gh?T('(GitHubのものは残ります)'):'')))return;L.splice(i,1);nmJsvPut(L);nmJsvDraw();}
+/* 相手からの合図(同期の受信 nmsApply から) */
+function nmJsvRecv(sg,P){if(window.NM_JSAVE===false||!sg||!sg.id||!sg.act)return;if(nmJsvSeen(sg,1))return;nmJsvSeen(sg);if(Date.now()-(+sg.at||0)>30*60000)return;
+  try{nmDbg('セーブの合図を受信: '+sg.act+' '+(sg.name||''));}catch(e){}
+  setTimeout(function(){try{
+    if(sg.act==='save'){var o=nmJsvMake(sg.name,sg.id);nmJsvAdd(o);if(sg.gh)nmJsvGhPut(o);btToast(T('相手と一緒にセーブしました')+': '+o.name);nmJsvDraw();}
+    else if(sg.act==='load')nmJsvAskShow(sg);
+    else if(sg.act==='loadok'){var L=nmJsvList(),my=nmJsvNat(),o2=null;L.forEach(function(x){if(!o2&&x.id===sg.id&&(!my||!x.nat||x.nat===my))o2=x;});if(!o2)L.forEach(function(x){if(!o2&&x.id===sg.id)o2=x;});NM_JSV_WAIT=null;
+      if(o2)nmJsvApply(o2);else btToast(T('このiPadにそのセーブが見つかりません'));}
+    else if(sg.act==='loadno'){NM_JSV_WAIT=null;btToast(T('相手が再開を断りました')+(sg.why?' ('+sg.why+')':''));nmJsvDraw();}
+  }catch(e){console.log('jsv',e);}},0);}
+function nmJsvAskShow(sg){var o=document.getElementById('nmJsvAsk');if(o)o.remove();o=document.createElement('div');o.id='nmJsvAsk';o.setAttribute('style','position:fixed;inset:0;z-index:99990;background:#000b;display:flex;align-items:center;justify-content:center');
+  window.NM_JSV_ASK=sg;var bs='flex:1;font:inherit;font-weight:800;padding:11px;border-radius:10px;color:#fff;cursor:pointer;';
+  o.innerHTML='<div style="width:min(460px,90vw);background:#141922;border:2px solid #5a8fd8;border-radius:16px;padding:18px;color:#e8eef4;text-align:center"><div style="font-size:18px;font-weight:900">👥 '+T('相手が再開しようとしています')+'</div><div style="margin:10px 0 4px;font-size:15px;font-weight:800">'+String(sg.name||'').replace(/</g,'&lt;')+'</div><div style="font-size:12px;color:#8fa6bd;margin-bottom:14px">'+T('OKすると、このiPadも同じセーブ(こちらの側)を読み込みます。今の盤面は自動でバックアップ')+'</div><div style="display:flex;gap:10px"><button onclick="nmJsvAskOk()" style="'+bs+'border:1px solid #3ca878;background:#3ca87833">▶ '+T('再開する')+'</button><button onclick="nmJsvAskNo()" style="'+bs+'border:1px solid #4a5262;background:#2a313d">'+T('断る')+'</button></div></div>';document.body.appendChild(o);}
+function nmJsvAskNo(why){var sg=window.NM_JSV_ASK,o=document.getElementById('nmJsvAsk');if(o)o.remove();if(!sg)return;var s={id:sg.id,act:'loadno',why:why||'',at:Date.now()};nmJsvSeen(s);NM_JSV_SIG=s;}
+function nmJsvAskOk(){var sg=window.NM_JSV_ASK;if(!sg)return;var find=function(){var my=nmJsvNat(),r=null;nmJsvList().forEach(function(x){if(!r&&x.id===sg.id&&(!my||!x.nat||x.nat===my))r=x;});return r;};
+  var go=function(o){var a=document.getElementById('nmJsvAsk');if(a)a.remove();if(!o){nmJsvAskNo(T('そのセーブがありません'));btToast(T('このiPadにそのセーブが見つかりません'));return;}if(o.scen!==(S.scen&&S.scen.sel)){nmJsvAskNo(T('シナリオが違います'));btToast(T('シナリオが違います'));return;}
+    nmJsvApply2(o);var s={id:sg.id,act:'loadok',at:Date.now()};nmJsvSeen(s);NM_JSV_SIG=s;};
+  var o=find();if(o){go(o);return;}nmJsvGhLoad(function(){go(find());});}
+/* 画面 */
+function nmJsvOpen(){var mm=document.getElementById('nmFtMn');if(mm)mm.remove();var o=document.getElementById('nmJsv');if(o)o.remove();o=document.createElement('div');o.id='nmJsv';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmJsvDraw();}
+function nmJsvDraw(){var o=document.getElementById('nmJsv');if(!o)return;var L=nmJsvList(),cur=S.scen&&S.scen.sel,rl=nmJsvRole(),mn=rl?nmJsvNatLbl(nmJsvNat()):'';
+  var B=function(lb,fn,c,w){return '<button onclick="event.stopPropagation();'+fn+'" style="font:inherit;font-weight:800;font-size:13.5px;padding:9px 12px;border-radius:10px;border:1px solid '+(c||'#4a5262')+';background:'+(c?c+'33':'#2a313d')+';color:#e8eef4;cursor:pointer;'+(w?'flex:1':'')+'">'+lb+'</button>';};
+  var h='<div onclick="event.stopPropagation()" style="width:min(640px,94vw);max-height:88vh;overflow:auto;background:#141922;border:2px solid #3a4250;border-radius:16px;padding:16px 18px;color:#e8eef4;box-shadow:0 10px 40px #000">';
+  h+='<div style="display:flex;align-items:center;gap:10px"><div style="font-size:19px;font-weight:900;flex:1">💾 '+T('判定モードのセーブ')+'</div><button onclick="document.getElementById(\'nmJsv\').remove()" style="font:inherit;font-size:18px;width:38px;height:38px;border-radius:19px;border:1px solid #4a5262;background:#2a313d;color:#fff">✕</button></div>';
+  h+='<div style="font-size:12px;color:#8fa6bd;margin:4px 0 10px">'+T('今のプレイ(地図・部隊・状態・ターン)をセーブして、後日そこから再開します')+'</div>';
+  if(rl)h+='<div style="background:#1c2a3c;border:1px solid #3a5a80;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.55">👥 <b>'+T('2台プレイ')+'</b>　'+T('このiPad')+'= <b>'+(mn||'?')+'</b>('+(rl==='p1'?'1P':'2P')+')<br>'+T('セーブすると相手のiPadも同じ名前で同時にセーブします(隠蔽はそれぞれの側だけに保存)。再開は相手のOKで両方そろって読み込みます')+'</div>';
+  if(NM_JSV_WAIT)h+='<div style="background:#3a3216;border:1px solid #c8a032;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12.5px">⏳ '+T('相手のOKを待っています…')+' <button onclick="event.stopPropagation();NM_JSV_WAIT=null;nmJsvDraw()" style="font:inherit;font-size:12px;margin-left:8px;padding:3px 10px;border-radius:8px;border:1px solid #4a5262;background:#2a313d;color:#fff">'+T('やめる')+'</button></div>';
+  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:6px 0 4px">'+T('今の状態をセーブ')+'　<span style="color:#aab4c0;font-weight:400">'+(cur||'')+'</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+B('📱 '+T('このiPadに'),"nmJsvSave('local')",'#3ca878',1)+B('☁️ '+T('GitHubに'),"nmJsvSave('gh')",'#5a8fd8',1)+B('📄 '+T('ファイルに書き出す'),"nmJsvSave('file')",'#c8a032',1)+'</div>';
+  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:14px 0 4px">'+T('セーブから再開')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+B('☁️ '+T('GitHubから読む'),'nmJsvGhLoad()','#5a8fd8',1)+B('📄 '+T('ファイルから読む'),'nmJsvFileIn()','#c8a032',1)+'</div>';
+  h+='<div style="border:1px solid #2a3240;border-radius:12px;overflow:hidden">'+(L.length?L.map(function(x,i){
+    return '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;'+(i?'border-top:1px solid #2a3240':'')+'"><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+x.scen+'　'+x.turnLbl+(x.side?' <span style="font-size:11px;padding:1px 6px;border-radius:6px;background:#3a5a80">👥 '+x.side+'</span>':'')+(x.gh?' <span style="font-size:11px;color:#7cc4ff">☁️</span>':'')+(x.file?' <span style="font-size:11px;color:#e0c070">📄</span>':'')+'</div><div style="font-size:11.5px;color:#8fa6bd">'+nmJsvDt(x.at)+'　'+T('自軍')+(x.cnt&&x.cnt.f||0)+'・'+T('敵軍')+(x.cnt&&x.cnt.e||0)+'　'+(x.ver||'')+'</div></div>'+B('▶ '+T('再開'),'nmJsvLoad('+i+')','#3ca878')+B('🗑','nmJsvDel('+i+')')+'</div>';}).join(''):'<div style="padding:14px;color:#8fa6bd;font-size:13px">'+T('まだセーブはありません')+'</div>')+'</div>';
+  h+='<div style="font-size:11px;color:#6f8296;margin-top:8px">'+T('再開すると今の地図・部隊は置き換わります(その前に自動でバックアップ)。GitHubは同期に使っているGistに保存')+'</div></div>';
+  o.innerHTML=h;o.onclick=function(){o.remove();};}
 function nmFbOpen(){var o=document.getElementById('nmFb');if(o)o.remove();o=document.createElement('div');o.id='nmFb';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmFbDraw();}
 function nmFbDraw(){var o=document.getElementById('nmFb');if(!o)return;var on=nmFbGet('on')==='1',I=function(k,ph){return '<input id="nmFbI_'+k+'" value="'+(nmFbGet(k)||'').replace(/"/g,'&quot;')+'" placeholder="'+ph+'" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border-radius:8px;border:1px solid #3a4250;background:#0b0e13;color:#e8eef4;margin:3px 0 8px">';};
   var st=nmFbStat(),col=NM_FB.live&&on?'#6fe08a':(NM_FB.err&&on?'#ff8a8a':'#9fb2c8');
@@ -39183,7 +39281,7 @@ function nmsPull(force,cb){if(!GIST_CONFIGURED()||NMS.busy){if(cb)cb(false);retu
     if(P.scen!==(S.scen&&S.scen.sel)){NMS.status='相手は別のシナリオ('+P.scen+')';if(cb)cb(false);nmsRedraw();return;}
     if(!force&&(P.at<=NMS.remoteAt||(!rl&&P.dev===nmsDev()))){NMS.status=NMS.status==='受信中'?'最新':NMS.status;NMS.last=Date.now();if(cb)cb(false);nmsRedraw();return;}
     var _pend=true;try{_pend=!!NMS.lastHash&&nmsHash()!==NMS.lastHash;}catch(e){}var _lh0=NMS.lastHash;nmsApply(P,rl);if(_pend&&nmsFast())NMS.lastHash=_lh0; /* v1827: 送り待ちの自分の変更を、受信で「送った扱い」にしない */if(!_pend&&window.NM_ECHO!==false){try{NMS.lastHash=nmsHash();NMS.dirtyAt=0;}catch(e){}} /* v1672(ダルマ「マップ上の同期が原因」): 受け取って反映しただけで自分の地図の中身が変わり、それを「自分の変更」として送り返していた(相手もまた送り返す往復で GitHub の回数を使う)。自分の変更が送り待ちでなければ、反映した後の中身を送った扱いにする */NMS.remoteAt=P.at;NMS.last=Date.now();NMS.status='受信して反映';NMS.msg='';if(cb)cb(true);}).catch(function(e){NMS.busy=false;NMS.status='エラー';NMS.msg=nmGhWaitTxt()||String(e.message||e);if(cb)cb(false);nmsRedraw();});}
-function nmsApply(P,rl){var m=P.map||{},sc=P.scen;try{nmOppLblSet(sc,P.lbl);}catch(e){}nmBkSnap('受信前(共有で置き換え)');
+function nmsApply(P,rl){var m=P.map||{},sc=P.scen;try{if(rl)nmJsvRecv(m.jsv,P);}catch(e){}try{nmOppLblSet(sc,P.lbl);}catch(e){}nmBkSnap('受信前(共有で置き換え)');
   /* v1412(ダルマ指示「マップ上のカウンターの位置は同期しないようにする」): マップ同期の受信で自軍・敵軍のカウンター(friendHexes/enemyHexes)の位置は置き換えない(以前: 2Pなら相手の自軍→こちらの敵軍を上書き) */try{nmDbg('マップ同期を受信(カウンターの位置は変えない)');}catch(e){}
   var jAllP=false;try{jAllP=!!rl&&S.nmMode!=='online'&&nmJsLv()==='all';}catch(e){}var myAt=0;try{myAt=+localStorage.getItem('aslsk_map_myat_'+sc)||0;}catch(e){}
   if(jAllP&&myAt&&(P.at||0)<myAt){try{nmDbg('マップ同期(同期オール): 相手のデータ('+new Date(P.at||0).toTimeString().slice(0,8)+')よりこちらの送信('+new Date(myAt).toTimeString().slice(0,8)+')が新しいので、煙幕・残骸・マーク・残留火力・A/Bは変えない');}catch(e){}} /* v1529(ダルマ報告「スモーク 残骸が消えた P2マップにはある」): 開き直すと相手の古いデータで煙幕・残骸を上書きしていた */
@@ -44322,7 +44420,7 @@ function nmFtMenuHTML(){var id='nmFtMn',cl=function(fn){return 'event.stopPropag
   var bt=function(x,st){return '<button class="b sm" style="margin:0;height:38px;padding:0 4px;font-size:12px;letter-spacing:-.3px;line-height:1.15;display:flex;align-items:center;justify-content:flex-start;gap:4px;text-align:left;white-space:nowrap;'+(st||'')+'" onclick="'+cl(x[1])+'">'+(x[2]?nmMnIc(x[2]):'')+'<span>'+x[0]+'</span></button>';};
   var sm='margin:0;height:34px;text-align:left;padding:0 12px;font-size:14px';
   var hd='<div style="display:flex;align-items:center;justify-content:space-between;padding:0 2px 2px"><span style="font-size:12px;color:#8899aa;font-weight:700">'+T('メインメニュー')+'</span><button class="b sm" style="margin:0;height:30px;padding:0 10px;font-size:13px" onclick="'+cl('')+'">✕ '+T('閉じる')+'</button></div>';
-  var main=nmModeNow()==='judge'?[[T('マルチ判定'),"nmHqOpen()",'hq'],[T('部隊'),"nmSuOpen()",'su'],[T('シナリオカード'),"nmScenView()",'card'],[T('シナリオ選択'),"nmTvOpen('scen')",'list'],[T('判定履歴'),"ToggleLog()",'log'],[T('マップクリア'),"nmMapClearTop()",'clear'],[T('マップ管理'),"nmMapMoreTop()",'more'],[T('バックアップ'),"nmBuOpen()",'bkup']]:[[T('初期配置'),"nmIpOpen()",'ip'],[T('部隊'),"nmSuOpen()",'su'],[T('シナリオカード'),"nmScenView()",'card'],[T('シナリオ選択'),"nmTvOpen('scen')",'list'],[T('判定履歴'),"ToggleLog()",'log'],[T('自軍・敵軍'),"nmSdPop()",'side'],[T('マップ管理'),"nmMapMoreTop()",'more'],[T('マップクリア'),"nmMapClearTop()",'clear'],[T('バックアップ'),"nmBuOpen()",'bkup']];
+  var main=nmModeNow()==='judge'?[[T('マルチ判定'),"nmHqOpen()",'hq'],[T('部隊'),"nmSuOpen()",'su'],[T('シナリオカード'),"nmScenView()",'card'],[T('シナリオ選択'),"nmTvOpen('scen')",'list'],[T('判定履歴'),"ToggleLog()",'log'],[T('マップクリア'),"nmMapClearTop()",'clear'],[T('マップ管理'),"nmMapMoreTop()",'more'],[T('バックアップ'),"nmBuOpen()",'bkup']].concat(window.NM_JSAVE===false?[]:[[T('セーブ'),"nmJsvOpen()",'bkup']]):[[T('初期配置'),"nmIpOpen()",'ip'],[T('部隊'),"nmSuOpen()",'su'],[T('シナリオカード'),"nmScenView()",'card'],[T('シナリオ選択'),"nmTvOpen('scen')",'list'],[T('判定履歴'),"ToggleLog()",'log'],[T('自軍・敵軍'),"nmSdPop()",'side'],[T('マップ管理'),"nmMapMoreTop()",'more'],[T('マップクリア'),"nmMapClearTop()",'clear'],[T('バックアップ'),"nmBuOpen()",'bkup']];
   main.push([T('↶ 直前の操作を中止'),"nmLastUndo();nmFtActFill()"],[T('↷ やり直す'),"nmLastRedo();nmFtActFill()"]); /* v769: ツールバーから外した戻る・進む・全画面解除をメインメニューへ */
   var sum='list-style:none;cursor:pointer;padding:8px 10px;border:1px solid #39414f;border-radius:7px;background:#14181f;font-size:14px;color:#e8eef4;';
   var tabs=NM_TABS.filter(function(t){return t[0]!=='scen';}).map(function(t){return bt([T(t[1]),"nmRmTabGo('"+t[0]+"')"],'height:34px');}).join('');
