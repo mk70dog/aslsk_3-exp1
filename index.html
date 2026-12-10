@@ -50,9 +50,9 @@ document.addEventListener("DOMContentLoaded",ob);window.addEventListener("load",
 })();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ASLSK">
-<title>ASL SKシリーズv1850</title>
+<title>ASL SKシリーズv1851</title>
 <meta name="description" content="Advanced Squad Leader Starter Kit #1 (Fighting Wolves) の非公式ファン制作判定支援ツール。射撃・士気チェック・白兵戦・修理などの判定をブラウザ上でサポートします。">
-<meta property="og:title" content="ASL SKシリーズv1850">
+<meta property="og:title" content="ASL SKシリーズv1851">
 <meta property="og:description" content="ASL Starter Kit #1 の非公式ファン制作判定支援ツール（射撃・MC・CC・修理などをサポート）">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="icon-192.png?v=883">
@@ -11012,7 +11012,8 @@ var APP_VERSION_HIST_v591="v591(ダルマ指示「カウンターの色に変更
 var APP_VERSION_HIST_v590="v590(ダルマ指示「煙幕をボグの上に移動」): 車両の右クリックメニューで「煙幕展張」を「ボグ判定」の直前に並べ替え。";
 var APP_VERSION_HIST_v589="v589(ダルマ指示「マークをヘクスのサイズにする」): 全体マップの自軍/敵軍マークをヘクスと同サイズ・同向きの六角形(SVG)に変更。";
 var APP_VERSION_HIST_v588="v588(ダルマ指示「紫を別の色に変更」「敵軍の色 B(橙)」): 敵軍の色をマゼンタから橙(#ff8a2a)に変更(ボタンの左の線・敵軍マーカー・敵からのLOS線・ドラッグ中の枠)。LOSのB地点と遮蔽の印のマゼンタは変更なし";
-var APP_VERSION="ASLSK3M-v12.1050"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION="ASLSK3M-v12.1051"; /* v1348(ボグ解消パネルの表示条件) */ /* v1347(対戦モードのDC 対AFV攻撃) */ /* v1346(S25 ソ連アプリ強化 holdDef) */ /* v1345(対戦モードのボグ解消・アプリの突撃/潰走の矢印) */ /* v1344(メインメニューをタブに整理・下バーの並び替え) */ /* v1343(下バーの形をT1/T2/T3に入れ替え) */ /* v1342(次へボタン: ▶左+次フェイズ/フェイズ名(国籍)) */ /* v1341(次へボタンを次のフェイズ名+操作する側の2行に) */ /* v1340(盤の短辺の半ヘクス(A・GG列)に入れる) */ /* v1339(回復フェイズのパネルを自動で表示) */ /* v1338(対戦モードのツールバーに「移動の確認」) */ /* v1337(車両の移動パネル: 砲塔・CE/BU・形(横/縦/細)、操作バーのドラッグ移動・格納) */ /* v1336(ATRを実カウンターで表示) */ /* v1335(S25 2-3-7[1]を実カウンターで表示・全画面の方位マークを下のバーの上へ) */ /* v1334(射撃グループにLOSのないスタックを足そうとしたら理由を表示) */ /* v1333(ダルマ指摘「金まるがずれている」): 回復結果の吹き出しの▼が金の輪を指すように位置を修正 */
+var APP_VERSION_HIST_v1851="v1851(ダルマ「だいぶ改善された」「指でドラッグするとマップも一緒に動いてしまうことがある」): パネルを開いたまま指でカウンターをドラッグすると、パネルの外を指でなぞって地図を動かす処理も働いていた。カウンターのドラッグ中は止める(NM_RMPANDRAG=false で従来)";
 var APP_VERSION_HIST_v1850="v1850(ダルマのログ v1848 でも 分割した部隊をマウスでドラッグすると地図が動く): パネルを開いたままカウンターをつかむと、パネルの外をマウスでドラッグして地図を動かす処理も同時に働き、地図がマウスと一緒に流れていた。カウンターのドラッグ中は地図を動かさない。NM_RMPANDRAG=false で従来";
 var APP_VERSION_HIST_v1849="v1849(ダルマ「iPadでマウスを使用している」「ドラッグを途中で離してしまうこともある」): iPad+マウスで左ボタンを押したままなのに届く mouseup を無視してドラッグを続ける。地図の上の標準ドラッグ(画像)を止める。ドラッグの終わり方をシステムログに記録。NM_DRAGMU=false で従来";
 var APP_VERSION_HIST_v1848="v1848(ダルマのログ: 分割した部隊をドラッグすると地図が勝手に動く): 部隊パネルが開いている時、画面全体の透明な入れ物まで重なりと見て端の帯が中央近くまで来ていた。入れ物は除き、パネル本体だけを重なりとして測る。NM_DRAGBRM=false で従来";
@@ -47401,7 +47402,7 @@ function btRMenu(n,lp){ // lp=長押しで開いた(指を離した直後のク�
     el.addEventListener('click',function(e){if(e.target===el&&el.__nmDragT&&Date.now()-el.__nmDragT<400){e.stopPropagation();e.preventDefault();}},true);
     el.addEventListener('wheel',function(e){if(e.target!==el||e.ctrlKey)return;var w=sw();if(w){w.scrollLeft+=e.deltaX;w.scrollTop+=e.deltaY;e.preventDefault();}},{passive:false});
     var ts=null,tdrag=false;el.addEventListener('touchstart',function(e){if(e.target!==el||e.touches.length!==1){ts=null;return;}ts={x:e.touches[0].clientX,y:e.touches[0].clientY};tdrag=false;},{passive:true,capture:true});
-    el.addEventListener('touchmove',function(e){if(!ts||e.target!==el)return;var t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(!tdrag&&Math.abs(dx)+Math.abs(dy)<8)return;tdrag=true;var w=sw();if(w){w.scrollLeft-=dx;w.scrollTop-=dy;}ts.x=t.clientX;ts.y=t.clientY;e.preventDefault();st=null;},{passive:false,capture:true});
+    el.addEventListener('touchmove',function(e){if(!ts||e.target!==el)return;if(window.NM_RMPANDRAG!==false&&typeof NM_DRAG!=='undefined'&&NM_DRAG){ts=null;return;} /* v1851(ダルマ「指でドラッグするとマップも一緒に動く」): v1850 のマウスと同じく、指の地図移動(v578)もカウンターのドラッグ中は止める */var t=e.touches[0],dx=t.clientX-ts.x,dy=t.clientY-ts.y;if(!tdrag&&Math.abs(dx)+Math.abs(dy)<8)return;tdrag=true;var w=sw();if(w){w.scrollLeft-=dx;w.scrollTop-=dy;}ts.x=t.clientX;ts.y=t.clientY;e.preventDefault();st=null;},{passive:false,capture:true});
     el.addEventListener('touchend',function(e){if(ts&&tdrag)el.__nmDragT=Date.now();ts=null;},{capture:true});})();
   document.body.appendChild(el);
   var box=el.firstChild,p=BT_RM_XY||{x:innerWidth/2,y:innerHeight/2};
