@@ -37609,6 +37609,9 @@ function nmDragPick(cx,cy){
   if(typeof btActive==='function'&&btActive()){var bp=btDragPick(cx,cy);return bp?{bt:bp}:null;} /* v462: 対戦モードのドラッグ移動 */
   if(typeof btActive!=='function'||S_LOS.panMode||S_LOS.routeMode&&false)return null;
   var hx=losHexAtClient(cx,cy);if(!hx)return null;
+  try{if(window.NM_DRAGNB!==false&&!nmAllAt(hx,'f').length&&!nmAllAt(hx,'e').length){var n0=btNodeOf(hx.boardId,hx.col,hx.row),N0=n0!=null?BTG.nodes[n0]:null,c0=N0?nmClientOfNode(n0):null,best=null;
+    if(N0&&c0)(N0.nb||[]).forEach(function(m){if(m==null||!BTG.nodes[m])return;var H=nmHexOfNode(m);if(!H||(!nmAllAt(H,'f').length&&!nmAllAt(H,'e').length))return;var cm=nmClientOfNode(m),st=Math.hypot(cm.x-c0.x,cm.y-c0.y),hf=st*0.42,d=Math.hypot(cx-cm.x,cy-cm.y);if(Math.abs(cx-cm.x)<=hf&&Math.abs(cy-cm.y)<=hf&&(!best||d<best.d))best={H:H,d:d};});
+    if(best)hx=best.H;}}catch(x){} /* v1835(ダルマ「ユニットをドラッグして移動する際にマップが動いてしまう」つかんで動かし始めた瞬間): カウンターの角はとなりのヘクスにはみ出して描かれる。はみ出した所をつかむと空のヘクス扱いで地図のスクロールになっていた → 空のヘクスなら、となりのヘクスのカウンターの絵の範囲に入っていればそれをつかむ。NM_DRAGNB=false で従来 */
   var f=nmUnitAt(hx,'f'),e=nmUnitAt(hx,'e');
   var fa=nmAllAt(hx,'f'),ea=nmAllAt(hx,'e');var pf=window.NM_DRAG_PREF;if(pf&&window.NM_STKTOP!==false){if(fa.indexOf(pf)>=0)return {sd:'f',ref:pf};if(ea.indexOf(pf)>=0)return {sd:'e',ref:pf};} /* v1680: メニューで選んでいる部隊を動かす */
   if(fa.length)return {sd:'f',ref:fa[fa.length-1]};if(ea.length)return {sd:'e',ref:ea[ea.length-1]};return null; /* v419: いちばん上(最後)のマーカー */
@@ -37678,16 +37681,19 @@ function nmDragMove(x,y){
 }
 /* v389(バグ修正 ダルマ報告「ドラッグドロップでマップの上部下部にマーカーを移動できない」): 地図の見えている範囲の端(上下左右56px)まで指・マウスを持っていくと、その方向へ地図を自動でスクロールする(端に近いほど速い)。ドロップ候補の表示も追従 */
 var NM_DRAG_AS=null;
+function nmMapVisRect(t,b,l,r){var mw=document.getElementById('losMapWrap'),onM=function(x,y){try{var ls=document.elementsFromPoint(x,y);for(var i=0;i<ls.length;i++){var el=ls[i];if(el.id==='nmDragG'||el.id==='nmDragMvB')continue;return !!(el.closest&&el.closest('#losMapWrap'));}}catch(e){}return true;};
+  var my=(t+b)/2,mx=(l+r)/2,o={t:t,b:b,l:l,r:r};for(var k=0;k<20&&o.r-8>mx&&!onM(o.r-2,my);k++)o.r-=8;for(k=0;k<20&&o.l+8<mx&&!onM(o.l+2,my);k++)o.l+=8;for(k=0;k<20&&o.b-8>my&&!onM(mx,o.b-2);k++)o.b-=8;for(k=0;k<20&&o.t+8<my&&!onM(mx,o.t+2);k++)o.t+=8;return o;}
 function nmDragAutoScrollKick(){if(NM_DRAG_AS)return;NM_DRAG_AS=requestAnimationFrame(nmDragAutoScrollStep);}
 function nmDragAutoScrollStep(){
   NM_DRAG_AS=null;var D=NM_DRAG;if(!D||!D.moving||D.lx==null)return;
   var el=document.getElementById('losScrollWrap');if(!el)return;
   var r=el.getBoundingClientRect(),top=Math.max(r.top,0),bot=Math.min(r.bottom,innerHeight),lef=Math.max(r.left,0),rig=Math.min(r.right,innerWidth),Z=56,dx=0,dy=0;
+  if(window.NM_DRAGAS2!==false){Z=40;if(!D.vr){D.vr=nmMapVisRect(top,bot,lef,rig);}top=D.vr.t;bot=D.vr.b;lef=D.vr.l;rig=D.vr.r;} /* v1835(ダルマ「端の近くに運んだ時マップが動く」): 端の帯を地図の上に重なっているツールバー・帯の内側から測り(以前は重なりの下の地図の端から)、帯を56→40px・とどまる時間を0.3→0.6秒に。NM_DRAGAS2=false で従来 */
   function sp(d){return Math.round(4+18*Math.max(0,Math.min(1,(Z-d)/Z)));}
   if(D.ly<top+Z)dy=-sp(D.ly-top);else if(D.ly>bot-Z)dy=sp(bot-D.ly);
   if(D.lx<lef+Z)dx=-sp(D.lx-lef);else if(D.lx>rig-Z)dx=sp(rig-D.lx);
   /* v1416(ダルマ報告「スタックをドラッグするとマップが勝手にスクロールする」): 端の近くでつかむと、動かす前から端の帯(56px)に入っていて即スクロールしていた → 一度帯の外に出てから帯に入った時だけ・帯に0.3秒とどまってからスクロール */
-  if(!dx&&!dy){D.asOut=1;D.asIn=0;return;}if(!D.asOut)return;if(!D.asIn)D.asIn=Date.now();if(Date.now()-D.asIn<300){nmDragAutoScrollKick();return;}
+  if(!dx&&!dy){D.asOut=1;D.asIn=0;return;}if(!D.asOut)return;if(!D.asIn)D.asIn=Date.now();if(Date.now()-D.asIn<(window.NM_DRAGAS2!==false?600:300)){nmDragAutoScrollKick();return;}
   var l0=el.scrollLeft,t0=el.scrollTop;el.scrollLeft+=dx;el.scrollTop+=dy;
   if(el.scrollLeft===l0&&el.scrollTop===t0)return; /* もう端まで来ている */
   try{S_LOS.scrollLeft=el.scrollLeft;S_LOS.scrollTop=el.scrollTop;}catch(e){}
