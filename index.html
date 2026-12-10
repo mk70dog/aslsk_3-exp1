@@ -17644,6 +17644,7 @@ function fgSyncLdrFromPickers(f){ /* v1418(ダルマ「pinの指揮官のダイ�
       var d=UNITS[smcItem.nat];
       var u=d&&d.smc&&d.smc.filter(function(x){return x.lbl===smcItem.label;})[0];
       if(!u)return {present:false,ldr:0};
+      if(window.NM_FIRELDRP!==false&&u.cmd+(smcItem.wounded?1:0)>0)return {present:false,ldr:0}; /* v1844 */
       return {present:true,ldr:u.cmd+(smcItem.wounded?1:0)}; // v11.393: 負傷指揮官は指揮修正+1
     });
     f.multiHexLdr.hexes=autoHexes;
@@ -17658,6 +17659,7 @@ function fgSyncLdrFromPickers(f){ /* v1418(ダルマ「pinの指揮官のダイ�
       var d=UNITS[smcItem.nat];
       var u=d&&d.smc&&d.smc.filter(function(x){return x.lbl===smcItem.label;})[0];
       if(!u||typeof u.cmd!=='number')return;
+      if(window.NM_FIRELDRP!==false&&u.cmd+(smcItem.wounded?1:0)>0)return; /* v1844(ダルマ「通常の準備射撃でも指揮官+1が足されているので自動に修正」): 指揮は任意。負傷などで修正がプラスになる指揮官は自動では指揮に使わない(指揮なし扱い=畏縮あり)。NM_FIRELDRP=false で従来 */
       if(foundCmd==null||u.cmd<foundCmd)foundCmd=u.cmd;
     });
   });
