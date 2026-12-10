@@ -38545,9 +38545,11 @@ function nmRmVFireItems(n){
   if(B.te&&B.te.veh&&!(V.res&&!V.edit))try{nmTgtMvRow(it,n,B.te,'nmVfRe');}catch(e){} /* v515 */
   if(B.te&&!(V.res&&!V.edit)){try{if(B.te.veh)nmTgtCeRow(it,n,'vf',B.te);else nmInfMvRow(it,n,'vf');var au=nmOvAuto('vf');nmOvRow(it,n,'vf',au.tem,au.hind);}catch(e){console.log(e);}} /* v518 */
   if(B.note&&!vdone){it.push({ic:'info',t:'<span style="font-size:12px;color:#c8a032">'+B.note+'</span>'+(/未設定/.test(B.note)?'<br><button class="b" style="margin:6px 0 0;height:34px;padding:0 16px;font-size:14px;font-weight:900;color:#ffc83c;border:1px solid #e8c060;background:#151a22;border-radius:8px" onclick="event.stopPropagation();nmVfFaceMap('+n+')">地図で方向を設定</button>':'')});} /* v1007(ダルマ「砲撃パネルに地図で方向を設定」→実施): 向きが未設定の側の向きパネルを開く(スポット判定と同じ仕様)。完了で砲撃に戻る */
-  if(!vdone){var acq=B.eh.acq&&B.eh.acq.n===V.tgt?B.eh.acq.lvl:0;it.push({row:1,ic:'fire',t:'<span style="font-size:13px">集中射撃</span>',btns:[[(V.int?'✓':'')+'集中射撃+2',V.ph==='AF'?null:"NM_VF.int=!NM_VF.int;nmVfRe("+n+")"]].concat(B.att?[[(V.att?'✓':'')+'ATT(地域)',"NM_VF.att=!NM_VF.att;nmVfRe("+n+")"]]:[])}); /* v439 */
+  if(!vdone){var acq=B.eh.acq&&B.eh.acq.n===V.tgt?B.eh.acq.lvl:0;var _ifx=(function(){if(window.NM_VFIF_SHOW===false)return {ok:V.ph!=='AF',sub:''};var no=V.ph==='AF'||V.ph==='BFF',ino='';try{ino=nmIntNo(B);}catch(e){}var far=V.ph==='FF'&&V.tgt!=null&&btDist(V.from,V.tgt)>1;if(V.int&&(no||ino||far))V.int=false;
+    return {ok:!(no||ino||far),sub:no?'前進射撃・移動射撃では使えない(3.2.4)':ino?ino:far?'防御射撃では隣接・同じヘクスの目標だけ(3.4)':V.ph==='DFF'?'臨機射撃済み(First Fire)の主砲がもう1回撃つ。近い敵がいても撃てる(3.3.3)':V.ph==='FF'?'臨機射撃済みの主砲は隣接・同じヘクスに集中射撃で撃てる(3.4)':'もう1回撃つ時。命中+2・B#−2、このターン1回(3.2.4)'};})(); /* sample-vfif(ダルマ「車両の臨機射撃の強化射撃の選択がない」): 集中射撃を詳細設定から出し、フェイズごとに使えるか・理由を表示 */
+    it.push({row:1,ic:'fire',t:'<span style="font-size:13px">集中射撃</span>',sub:_ifx.sub,btns:[[(V.int?'✓':'')+'集中射撃+2',_ifx.ok?"NM_VF.int=!NM_VF.int;nmVfRe("+n+")":null]].concat(B.att?[[(V.att?'✓':'')+'ATT(地域)',"NM_VF.att=!NM_VF.att;nmVfRe("+n+")"]]:[])}); /* v439 */
     {var aq=(B.eh.acq&&B.eh.acq.n===V.tgt)?B.eh.acq.lvl:0;it.push({row:1,ic:'tgt',t:'<span style="font-size:13px">目標獲得</span>',btns:[[0,'なし'],[-1,'−1'],[-2,'−2']].map(function(x){return [(aq===x[0]?'✓':'')+x[1],"nmVfAcqSet("+n+","+x[0]+")"];})});} /* v534(ダルマ指示「目標の獲得を手入力」) */
-    if(V.int)it.push({ic:'info',t:'<span style="font-size:12px;color:#c8a032">集中射撃: TH+2・B#−2・このターン1回(防御射撃は隣接のみ)</span>'});
+    if(V.int)it.push({ic:'info',t:'<span style="font-size:12px;color:#c8a032">集中射撃: TH+2・B#−2・このターン1回(防御射撃は隣接のみ)</span>'});else if(_ifx.sub)it.push({ic:'',t:'<span style="font-size:11.5px;color:'+(_ifx.ok?'#8fa6bd':'#ff9070')+'">'+_ifx.sub+'</span>'});
     if(V.ph==='BFF'&&B.v){var mv1=B.eh.st&&B.eh.st.mv,bm=V.bmp!=null?V.bmp:(typeof mv1==='number'?mv1:4),nt1=nmAfvTurret(B.v)?0:1; /* v876(ダルマ指示「わかりやすく表示する」): 移動射撃の設定を畳まずに見せる。使ったMPに修正値、動いている/停止しているを別の行で */
       it.push({ic:'move',t:'<span style="color:#ffd070;font-weight:800">移動射撃の設定</span>',sub:'目標がLOSに入ってから使ったMP(遅延MPも含む)と、撃つ時に止まっているか'});
       it.push({row:1,ic:'',t:'<span style="font-size:12.5px">MPの使い方</span>',btns:[[2,'2MP以下',6],[3,'2.5〜3MP',5],[4,'3MPより多い',4]].map(function(x){var on=(x[0]===2?bm<=2:bm===x[0]);return [(on?'✓':'')+x[1]+' +'+(x[2]+nt1),"NM_VF.bmp="+x[0]+";nmVfRe("+n+")"];})});
@@ -49089,10 +49091,10 @@ var NM_MF_ADV=0;
 var NM_VF_ADV=0;
 function nmVfAdvTog(n){NM_VF_ADV=NM_VF_ADV?0:1;try{nmVfRe(n);}catch(e){try{btRmReopen(n);}catch(e2){}}}
 function nmVfAdvFold(it,n){if(window.NM_VFADV_FOLD===0||!it||!it.length)return it;var tx=function(x){return String(x&&x.t||'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]*>/g,'').trim();};
-  var isAdv=function(x){var t=tx(x);return /^(ハッチ|目標のハッチ|高所|集中射撃|目標獲得)$/.test(t)||/^目標のハッチ/.test(t)||/^同じ高さ|稜線を越えて/.test(t)||/^弾薬欠乏No/.test(t);};
+  var isAdv=function(x){var t=tx(x);if(t==='集中射撃'&&window.NM_VFIF_SHOW!==false)return false;return /^(ハッチ|目標のハッチ|高所|集中射撃|目標獲得)$/.test(t)||/^目標のハッチ/.test(t)||/^同じ高さ|稜線を越えて/.test(t)||/^弾薬欠乏No/.test(t);};
   var idx=[];it.forEach(function(x,i){if(x&&!x.sep&&isAdv(x))idx.push(i);});if(idx.length<2)return it;
   var on=[];idx.forEach(function(i){var x=it[i],t=tx(x);if(x.btns)x.btns.forEach(function(b){var l=String(b[0]);if(/^✓/.test(l)&&!/^✓(BU|なし|自動)/.test(l))on.push((t==='目標のハッチ'?'目標':'')+l.replace(/^✓/,''));});});
-  var hd={ic:'sel',t:'<span>詳細設定 '+(NM_VF_ADV?'▾':'▸')+(on.length?'　<span style="color:#ffb040;font-size:13px">'+on.join('・')+'</span>':'')+'</span>',sub:NM_VF_ADV?'閉じる':'ハッチ・目標のハッチ・高所・集中射撃・目標獲得',f:"nmVfAdvTog("+n+")"};
+  var hd={ic:'sel',t:'<span>詳細設定 '+(NM_VF_ADV?'▾':'▸')+(on.length?'　<span style="color:#ffb040;font-size:13px">'+on.join('・')+'</span>':'')+'</span>',sub:NM_VF_ADV?'閉じる':(window.NM_VFIF_SHOW!==false?'ハッチ・目標のハッチ・高所・目標獲得':'ハッチ・目標のハッチ・高所・集中射撃・目標獲得'),f:"nmVfAdvTog("+n+")"};
   if(NM_VF_ADV){it.splice(idx[0],0,hd);return it;}
   var out=[];it.forEach(function(x,i){if(i===idx[0])out.push(hd);if(idx.indexOf(i)<0)out.push(x);});return out;}
 (function(){if(typeof window==='undefined'||window.__vfAdvInit)return;window.__vfAdvInit=1;var go=function(){var o=window.nmRmVFireItems;if(typeof o!=='function'||o.__adv)return;var w=function(n){return nmVfAdvFold(o.apply(this,arguments),n);};w.__adv=1;window.nmRmVFireItems=w;};
