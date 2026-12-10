@@ -35363,7 +35363,7 @@ function btOrdEval(o){
   if(o.ammo==='HEAT'&&w.kind!=='PSK'&&!btAmmoOK(w,'HEAT'))return {ok:false,err:'HEATなし(欠乏・供給前)'};
   if(o.ammo==='APDS'&&w.u.apdsOut)return {ok:false,err:'APDSなし(欠乏)'};if(o.ammo==='AP'&&w.u&&w.u.apOut)return {ok:false,err:'APなし(欠乏)'};
   if(o.mode==='ATT'&&rng<13)add(-2,o.ammo==='WP'?'WP':'煙幕弾'); /* v1263: QRDC Case7 */
-  var acq=(w.u.acq&&w.u.acq.n===T&&(!tu||w.u.acq.uid===tu.id))?w.u.acq.lvl:0;
+  var acq=(window.NM_ACQUID!==false&&tu&&tu.solo!=null)?(nmAcqHit(w.u.acq,T,tu)?w.u.acq.lvl:0):((w.u.acq&&w.u.acq.n===T&&(!tu||w.u.acq.uid===tu.id))?w.u.acq.lvl:0);
   add(acq,'目標獲得');
   var latL=(w.kind==='PSK')?btLatwLdr(w,o.ph):null;if(latL)add(btCmdOf(s.side,latL),latL.nm+'の指揮');
   if(o.xdrm&&o.xdrm.v)add(o.xdrm.v,o.xdrm.l||'SSR');if(o.xdrms)o.xdrms.forEach(function(x){if(x&&x.v)add(x.v,x.l);}); /* v526: 歩兵目標の移動(FFMO/FFNAM/危険移動) */ /* v382: 通常MAPの見込み計算に入れるシナリオSSRのDRM(S28暗闇+1など) */
@@ -37087,7 +37087,7 @@ function nmShotCalc(eh,sn,n,f,who,tw){
   if(!(typeof NM_VF!=='undefined'&&NM_VF&&NM_VF.res))['apcrOut','apdsOut','heatOut','smkOut','wpOut','apOut'].forEach(function(k){if(eh[k])w.u[k]=1;}); /* v1648: 欠乏した弾は選べない */
   nmAcqCheck(eh,sn);if(eh.acq)w.u.acq={n:eh.acq.n,uid:eh.acq.uid,lvl:eh.acq.lvl}; /* v439: 目標獲得 / v448: 動いたら自動で外す */
   var fv=f&&f.veh?nmAfv(f.veh):null,tu=null;
-  if(fv){var tv=btFaceToward(btAng(n,sn));tu={id:'nmF',nm:fv.lbl,vca:f.facing!=null?nmToBtFace(f.facing,f.boardId):tv,tca:f.tca!=null?nmToBtFace(f.tca,f.boardId):(f.facing!=null?nmToBtFace(f.facing,f.boardId):tv),mot:false,mvd:false};nmMvToU(tu,f); /* v406 */
+  if(fv){var tv=btFaceToward(btAng(n,sn));tu={id:(nmTgtKey(f,nmSideList('f').indexOf(f)>=0?nmSideList('f'):nmSideList('e'))).id,solo:(nmTgtKey(f,nmSideList('f').indexOf(f)>=0?nmSideList('f'):nmSideList('e'))).solo,nm:fv.lbl,vca:f.facing!=null?nmToBtFace(f.facing,f.boardId):tv,tca:f.tca!=null?nmToBtFace(f.tca,f.boardId):(f.facing!=null?nmToBtFace(f.facing,f.boardId):tv),mot:false,mvd:false};nmMvToU(tu,f); /* v406 */
     r.tgt=fv;if(f.facing==null)r.note=(r.note?r.note+'。':'')+(tw||'自軍')+'の向きが未設定のため、攻撃する側の方を向いているとして計算';}
   else if(f&&f.gun&&nmGun(f.gun))r.tgtGun=nmGun(f.gun);
   var ammos=fv?(btAPCRAvail(w)?['AP','HE','APCR']:['AP','HE']):['HE'];if(w.u&&w.u.apOut)ammos=ammos.filter(function(x){return x!=='AP';});
@@ -38278,7 +38278,7 @@ function nmVmCalc(){var V=NM_VM,eh=nmVmEh();if(!eh||!eh.veh)return null;var v=nm
     var mm=nmVmMaMg(v);if(!mm){if(te.ce)V.crewT=1;else{r.err='この車両の機関銃では車両を撃てません(車両を撃てるのは主兵装の機関銃だけ。CEなら乗員を撃てる)';return r;}}
     else if(!V.crewT){r.mgs.forEach(function(x){if(x.on&&x.k!==mm){x.on=false;x.ok=false;x.why='車両は主兵装の機関銃だけ';}});}
     if(r.tk0==null){r.err='射程外(機関銃のTKは18ヘクスまで)';return r;}
-    var tv=btFaceToward(btAng(V.tgt,V.from));r.tu={id:'nmF',nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv)};
+    var tv=btFaceToward(btAng(V.tgt,V.from));r.tu={id:(nmTgtKey(te,nmSideList('f').indexOf(te)>=0?nmSideList('f'):nmSideList('e'))).id,solo:(nmTgtKey(te,nmSideList('f').indexOf(te)>=0?nmSideList('f'):nmSideList('e'))).solo,nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv)};
     if(mm&&!V.crewT){try{nmVmMaTh(r,V,eh,v,te,fv,mm,rng);}catch(e){console.log('vmTH',e);}}
     return r;}
   var AN=BTG.nodes[V.from],TN=BTG.nodes[V.tgt],los=null;try{los=losCheckLOSGlobal(AN.x,AN.y,TN.x,TN.y,S_LOS.orchardSeason,S_LOS.grainSeason);}catch(e){}if(los&&los.blocked){r.err='LOSが通りません';return r;}
@@ -38369,6 +38369,9 @@ function nmVmRep(n,sd,k,dr){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh||!eh.mgSt|
   if(dr===1){delete eh.mgSt[k];t=K+'修理 dr1 → 修理成功';}else if(dr===6){eh.mgSt[k]='X';t=K+'修理 dr6 → 使用不可';}else t=K+'修理 dr'+dr+' → 失敗(故障のまま)';
   NM_MAREP={eh:eh,mg:1,t:t,c:dr===1?'#3ca878':dr===6?'#ff7070':'#c8a032'};try{logResult(function(){return {tabLbl:'MAP 修理',text:t,color:dr===1?'#00aa55':'#cc3333',detail:null};});}catch(e){}
   try{saveState();}catch(e){}Draw();btRmReopen(n);}
+/* fix-acquid(ダルマ「同じヘクスに車両が2台で補足が別の車両についているが違う車両にも補足ありになる」): 目標獲得の目標を、ヘクスだけでなく車両で見分ける。以前は目標の印が全車両で同じ('nmF')だった。車両の種類+同じヘクスの同じ種類の何台目か で見分ける。古い記録('nmF')はそのヘクスの車両が1台の時だけ有効。NM_ACQUID=false で従来 */
+function nmTgtKey(te,L){if(!te||!te.veh)return {id:'nmF',solo:true};var tn=btNodeOf(te.boardId,te.col,te.row),vs=(L||[]).filter(function(x){return x&&x.veh&&btNodeOf(x.boardId,x.col,x.row)===tn;}),k=0;for(var i=0;i<vs.length;i++){if(vs[i]===te)break;if(vs[i].veh===te.veh)k++;}return {id:te.veh+'#'+k,solo:vs.length<=1};}
+function nmAcqHit(a,n,tu){if(!a||a.n!==n)return false;if(window.NM_ACQUID===false||!tu||!a.uid)return true;if(a.uid==='nmF')return !!tu.solo;return a.uid===tu.id;}
 function nmVfBuild(){ /* nmShotCalcと同じ攻撃する側・目標の組み立て */
   var V=NM_VF,eh=nmVfEh();if(!eh)return null;var sn=V.from,n=V.tgt;
   var v=eh.veh?nmAfv(eh.veh):null,g=(!v&&eh.gun)?nmGun(eh.gun):null;if(!v&&!g)return null;
@@ -38385,7 +38388,7 @@ function nmVfBuild(){ /* nmShotCalcと同じ攻撃する側・目標の組み立
   if(n==null)return r;
   var te=nmTgtAt(nmSideList(V.sd==='f'?'e':'f'),n);r.te=te; /* v419 */
   var fv=te&&te.veh?nmAfv(te.veh):null;
-  if(fv){var tv=btFaceToward(btAng(n,sn));r.tu={id:'nmF',nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv),mot:false,mvd:false};nmMvToU(r.tu,te); /* v406 */
+  if(fv){var tv=btFaceToward(btAng(n,sn)),_tk=nmTgtKey(te,nmSideList(V.sd==='f'?'e':'f'));r.tu={id:_tk.id,solo:_tk.solo,nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv),mot:false,mvd:false};nmMvToU(r.tu,te); /* v406 */
     r.mode='VTT';r.ammos=btAPCRAvail(w)?['AP','HE','APCR']:['AP','HE'];if(eh.apOut)r.ammos=r.ammos.filter(function(x){return x!=='AP';});if(btSpecNum(w,'APDS')!=null&&!eh.apdsOut)r.ammos.push('APDS');if(btSpecNum(w,'HEAT')!=null&&!eh.heatOut&&btHeatDateOk(nat))r.ammos.push('HEAT'); /* v1262: APDS・HEAT */if(te.facing==null)r.note=(r.note?r.note+'。':'')+'目標の向きが未設定のため、攻撃する側の方を向いているとして計算';}
   r.ammos=r.ammos.filter(function(am){return !(am==='AP'&&gd.ammo&&!gd.ammo.some(function(a){return a.type==='AP';}));});
   if(v&&v.ma&&(v.ma.specialAmmo||[]).some(function(a){return a.type==='Smoke'&&nmAmmoFromOk(a.availFrom);})&&!eh.smkOut)r.ammos.push('Smoke'); /* v439 / v1155: 供給開始(availFrom)より前のシナリオでは出さない(6.2 s5⁵=1945〜) */
@@ -38460,7 +38463,7 @@ function nmVfTH(n){var V=NM_VF,B=nmVfBuild();if(!V||!B||!V.a||!V.b)return;if(V.i
       if(wab)R.notes.push('迫撃砲の<b>空中炸裂</b>(林内の目標): 林のTEMは−1になり、NMCの出目に <b>+1</b>(6.2・1.1.1)'+(wch?'。CHでも負のTEMは足さない':''));
       else if(wt>0)R.notes.push(wch?'<b>WPのCH(原DR2)</b>: '+wtn+'のTEM+'+wt+'が逆転 → NMCの出目に <b>+'+wt+'</b>(不利・6.2)':'WPの命中: '+wtn+'のTEM+'+wt+'を引く → NMCの出目に <b>−'+wt+'</b>(有利・6.2)');
       else R.notes.push('WPの命中: 目標の地形のTEMは0なのでNMCの出目に補正なし');}R.smk=1;} /* v440 / WPのTEM(sample-wptem) */
-  var acqPrev=B.eh.acq?JSON.parse(JSON.stringify(B.eh.acq)):null;var acq0=B.eh.acq&&B.eh.acq.n===V.tgt?B.eh.acq.lvl:0;B.eh.acq={n:V.tgt,uid:B.tu?B.tu.id:null,lvl:Math.max(-2,acq0-1),from:V.from,f:B.eh.facing==null?null:B.eh.facing,t:B.eh.tca==null?null:B.eh.tca,mv:(B.eh.st&&B.eh.st.mv)||0};if(nmStOf(B.eh).mal)delete B.eh.acq; /* v439: 目標獲得(同じ目標で−1→−2) */
+  var acqPrev=B.eh.acq?JSON.parse(JSON.stringify(B.eh.acq)):null;var acq0=nmAcqHit(B.eh.acq,V.tgt,B.tu)?B.eh.acq.lvl:0;B.eh.acq={n:V.tgt,uid:B.tu?B.tu.id:null,lvl:Math.max(-2,acq0-1),from:V.from,f:B.eh.facing==null?null:B.eh.facing,t:B.eh.tca==null?null:B.eh.tca,mv:(B.eh.st&&B.eh.st.mv)||0};if(nmStOf(B.eh).mal)delete B.eh.acq; /* v439: 目標獲得(同じ目標で−1→−2) */
   /* v540(ダルマ指示「目標獲得をルールに合わせる」 ASLSK 6.10/6.11): 煙幕・WPは獲得しない(それまでの獲得も外れる)。移動射撃・Motionの車両は獲得しない(同じ目標なら今の獲得のまま)。
      ATTはヘクスの獲得(そのヘクスの誰にでも)。目標の情報(向かう先を追うため)を記録 */
   try{var eh9=B.eh,mot9=eh9.st&&eh9.st.mv==='mot';
@@ -38546,10 +38549,10 @@ function nmRmVFireItems(n){
   if(B.te&&B.te.veh&&!(V.res&&!V.edit))try{nmTgtMvRow(it,n,B.te,'nmVfRe');}catch(e){} /* v515 */
   if(B.te&&!(V.res&&!V.edit)){try{if(B.te.veh)nmTgtCeRow(it,n,'vf',B.te);else nmInfMvRow(it,n,'vf');var au=nmOvAuto('vf');nmOvRow(it,n,'vf',au.tem,au.hind);}catch(e){console.log(e);}} /* v518 */
   if(B.note&&!vdone){it.push({ic:'info',t:'<span style="font-size:12px;color:#c8a032">'+B.note+'</span>'+(/未設定/.test(B.note)?'<br><button class="b" style="margin:6px 0 0;height:34px;padding:0 16px;font-size:14px;font-weight:900;color:#ffc83c;border:1px solid #e8c060;background:#151a22;border-radius:8px" onclick="event.stopPropagation();nmVfFaceMap('+n+')">地図で方向を設定</button>':'')});} /* v1007(ダルマ「砲撃パネルに地図で方向を設定」→実施): 向きが未設定の側の向きパネルを開く(スポット判定と同じ仕様)。完了で砲撃に戻る */
-  if(!vdone){var acq=B.eh.acq&&B.eh.acq.n===V.tgt?B.eh.acq.lvl:0;var _ifx=(function(){if(window.NM_VFIF_SHOW===false)return {ok:V.ph!=='AF',sub:''};var no=V.ph==='AF'||V.ph==='BFF',ino='';try{ino=nmIntNo(B);}catch(e){}var far=V.ph==='FF'&&V.tgt!=null&&btDist(V.from,V.tgt)>1;if(V.int&&(no||ino||far))V.int=false;
+  if(!vdone){var acq=nmAcqHit(B.eh.acq,V.tgt,B.tu)?B.eh.acq.lvl:0;var _ifx=(function(){if(window.NM_VFIF_SHOW===false)return {ok:V.ph!=='AF',sub:''};var no=V.ph==='AF'||V.ph==='BFF',ino='';try{ino=nmIntNo(B);}catch(e){}var far=V.ph==='FF'&&V.tgt!=null&&btDist(V.from,V.tgt)>1;if(V.int&&(no||ino||far))V.int=false;
     return {ok:!(no||ino||far),sub:no?'前進射撃・移動射撃では使えない(3.2.4)':ino?ino:far?'防御射撃では隣接・同じヘクスの目標だけ(3.4)':V.ph==='DFF'?'臨機射撃済み(First Fire)の主砲がもう1回撃つ。近い敵がいても撃てる(3.3.3)':V.ph==='FF'?'臨機射撃済みの主砲は隣接・同じヘクスに集中射撃で撃てる(3.4)':'もう1回撃つ時。命中+2・B#−2、このターン1回(3.2.4)'};})(); /* sample-vfif(ダルマ「車両の臨機射撃の強化射撃の選択がない」): 集中射撃を詳細設定から出し、フェイズごとに使えるか・理由を表示 */
     it.push({row:1,ic:'fire',t:'<span style="font-size:13px">集中射撃</span>',sub:_ifx.sub,btns:[[(V.int?'✓':'')+'集中射撃+2',_ifx.ok?"NM_VF.int=!NM_VF.int;nmVfRe("+n+")":null]].concat(B.att?[[(V.att?'✓':'')+'ATT(地域)',"NM_VF.att=!NM_VF.att;nmVfRe("+n+")"]]:[])}); /* v439 */
-    {var aq=(B.eh.acq&&B.eh.acq.n===V.tgt)?B.eh.acq.lvl:0;it.push({row:1,ic:'tgt',t:'<span style="font-size:13px">目標獲得</span>',btns:[[0,'なし'],[-1,'−1'],[-2,'−2']].map(function(x){return [(aq===x[0]?'✓':'')+x[1],"nmVfAcqSet("+n+","+x[0]+")"];})});} /* v534(ダルマ指示「目標の獲得を手入力」) */
+    {var aq=nmAcqHit(B.eh.acq,V.tgt,B.tu)?B.eh.acq.lvl:0;it.push({row:1,ic:'tgt',t:'<span style="font-size:13px">目標獲得</span>',btns:[[0,'なし'],[-1,'−1'],[-2,'−2']].map(function(x){return [(aq===x[0]?'✓':'')+x[1],"nmVfAcqSet("+n+","+x[0]+")"];})});} /* v534(ダルマ指示「目標の獲得を手入力」) */
     if(V.int)it.push({ic:'info',t:'<span style="font-size:12px;color:#c8a032">集中射撃: TH+2・B#−2・このターン1回(防御射撃は隣接のみ)</span>'});else if(_ifx.sub)it.push({ic:'',t:'<span style="font-size:11.5px;color:'+(_ifx.ok?'#8fa6bd':'#ff9070')+'">'+_ifx.sub+'</span>'});
     if(V.ph==='BFF'&&B.v){var mv1=B.eh.st&&B.eh.st.mv,bm=V.bmp!=null?V.bmp:(typeof mv1==='number'?mv1:4),nt1=nmAfvTurret(B.v)?0:1; /* v876(ダルマ指示「わかりやすく表示する」): 移動射撃の設定を畳まずに見せる。使ったMPに修正値、動いている/停止しているを別の行で */
       it.push({ic:'move',t:'<span style="color:#ffd070;font-weight:800">移動射撃の設定</span>',sub:'目標がLOSに入ってから使ったMP(遅延MPも含む)と、撃つ時に止まっているか'});
@@ -45547,7 +45550,7 @@ function nmIjNvDraw(){var J=NM_IJ,V=NM_VF;if(!J||!V)return;var hA=document.getEl
   if((V.ph==='AF'||V.ph==='BFF')&&V.int)V.int=false;try{if(V.int&&nmIntNo(nmVfBuild()))V.int=false;}catch(e){}
   var ov=V.ov||{},au={tem:null,hind:null};try{au=V._au||nmOvAuto('vf');}catch(e){}
   var orow=function(w,lt,auto,vals){var cur=ov[w];return '<div class="ijRow" style="margin-bottom:4px;align-items:center"><span class="ijFl" style="min-width:74px;color:#9fb2c8">'+lt+(cur!=null?' <b style="color:#ffd060">手動</b>':'')+'</span>'+SG(bt(cur==null,"nmOvSet('vf','"+w+"',null,"+n+")",'自動'+(auto!=null?'('+sg(auto)+')':'')).replace('class="ijB','class="ijB auto')+vals.map(function(v){return bt(cur===v,"nmOvSet('vf','"+w+"',"+v+","+n+")",sg(v));}).join(''),vals.length+1,'eq')+'</div>';};
-  var aq=(B.eh.acq&&B.eh.acq.n===V.tgt)?B.eh.acq.lvl:0;
+  var aq=nmAcqHit(B.eh.acq,V.tgt,B.tu)?B.eh.acq.lvl:0;
   var h='<div class="nvBox"><div class="ijS">⑤ '+T('修正')+' <span style="color:#8fa6bd;font-size:11px">'+T('自動のままでOK')+'</span></div><div class="ijCp">'+orow('tem','地形のTEM',au.tem,[-1,0,1,2,3])+orow('hind','妨害',au.hind,[0,1,2,3,4,5])
    +(function(){var x=nmElevRowHTML('vf',V,ov,orow,!!(B&&B.gd&&B.gd.gsType==='MTR'));return x?x.replace(/<div style="font-size:11.5px;color:#8fa6bd;text-align:right;margin-top:2px">/,'<div class="ijNote" style="margin:-2px 0 6px 78px">'):'';})()
    +'<div class="ijRow" style="align-items:center"><span class="ijFl" style="min-width:74px;color:#9fb2c8">その他</span>'+SG(bt(!!V.int,(V.ph==='AF'||V.ph==='BFF')?"btToast('集中射撃は前進射撃・移動射撃では使えません')":nmIntNo(B)?"btToast('"+nmIntNo(B)+"')":"NM_VF.int=!NM_VF.int;nmVfClrRes();nmVfRe("+n+")",'集中射撃 +2',(V.ph==='AF'||V.ph==='BFF'||nmIntNo(B))?'この射撃では不可':(V.ph==='FF'?'隣接のみ':''))+(B.att?bt(!!V.att,"NM_VF.att=!NM_VF.att;nmVfClrRes();nmVfRe("+n+")",'ATT(地域)'):''),B.att?2:1)+lab('目標獲得')+SG([[0,'なし'],[-1,'−1'],[-2,'−2']].map(function(x){return bt(aq===x[0],"nmVfAcqSet("+n+","+x[0]+")",x[1]);}).join(''),3,'eq')+'</div>'+nmIjNvMore(B,V,n,bt,SG,lab)+'</div>';
@@ -46485,7 +46488,7 @@ function nmLwCalc(){var W=NM_LW,w=nmLwW(W.wid);if(!w||W.tgt==null)return null;va
   if(tgtType==='infantry'&&!(w.scw&&TN.bldgT)){r.err=w.scw?'歩兵は建物内の時だけ撃てます(SCW)':'この兵器で歩兵は撃てません(射撃タブで)';return r;}
   if(tgtType==='gun'&&!w.scw){r.err='この兵器で砲は撃てません';return r;} /* v442: 砲はSCWで(命中→IFT) */
   r.th=w.mg?nmMgVttTH(rng,nmLwIsCap(w,W.slot)):latwTH(w,rng);if(!r.th){r.err='TH#がありません';return r;}
-  var tu=null;if(fv){var tv=btFaceToward(btAng(T,A));tu={id:'nmF',nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv),mot:false,mvd:false};nmMvToU(tu,te);r.tu=tu;}
+  var tu=null;if(fv){var tv=btFaceToward(btAng(T,A));tu={id:(nmTgtKey(te,nmSideList('f').indexOf(te)>=0?nmSideList('f'):nmSideList('e'))).id,solo:(nmTgtKey(te,nmSideList('f').indexOf(te)>=0?nmSideList('f'):nmSideList('e'))).solo,nm:fv.lbl,vca:te.facing!=null?nmToBtFace(te.facing,te.boardId):tv,tca:te.tca!=null?nmToBtFace(te.tca,te.boardId):(te.facing!=null?nmToBtFace(te.facing,te.boardId):tv),mot:false,mvd:false};nmMvToU(tu,te);r.tu=tu;}
   add(TN.tem||0,'TEM'); /* v695: Motionの車両目標もTEM(対戦車タブと同じ) */add(nmHaOf(W,A,T,false),'高所'); /* v1250: 手動(⑤高所)にも対応 */add((los&&los.hindranceDrm)||0,'妨害');
   var its=nmGeList(W.slot).items,pinF=its.length&&its.every(function(x){return x.kind==='smc'||x.pinned||x.broken;})&&its.some(function(x){return x.pinned;});
   if(w.backblast&&AN.bldgT){r.bb=1;if(W.bbAtk||pinF){r.bbAtk=1;r.bbPin=!!pinF;}else add(2,'後方噴射');} /* v1736(ダルマ「pf psk 建物から撃てる？」→実施): 4.4.3 +2 TH DRM か、後方噴射の攻撃(ヘクスの全員に1FP列・赤のdrだけ・TEMなし)を選ぶ。PINの射手は+2を選べない */
