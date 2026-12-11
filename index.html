@@ -41256,7 +41256,9 @@ function nmMvStart(n,sd){var H=nmHexOfNode(n),eh=nmUnitAt(H,sd);if(!eh)return;Bt
   if(NM_MOVE)NM_MOVE.live=S_LOS.routeMode;Draw();
   btToast('移動: 進むヘクスをタップ。終わる時は右下の「ここで止まる」');}
 function nmMvSync(){var M=NM_MOVE;if(!M||!M.live)return;if(!S_LOS.routeMode){NM_MOVE=null;return;}var rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||!rh.length)return;var L=rh[rh.length-1];
-  if(nmSideList(M.sd).indexOf(M.eh)<0){NM_MOVE=null;return;}var ob0=M.eh.boardId;M.eh.boardId=L.boardId;M.eh.col=L.col;M.eh.row=L.row;if(M.eh.veh)M.eh.ce=!!S_LOS.mfVehicleCE;
+  if(nmSideList(M.sd).indexOf(M.eh)<0){NM_MOVE=null;return;}var ob0=M.eh.boardId;
+  /* v1858(ダルマ「移動中のどの瞬間でもスタック制限を超えるヘクスには入れない」ASLSK4 3.3): 歩兵の部隊が上限を超えるヘクスに入ったら、その1歩を取り消す(車両は通り抜け可・止まる時に確認=nmVehEndIssues) */
+  try{if(window.NM_STKLIM!==false&&M.eh.grp&&!M.eh.veh&&!M.eh.gun&&rh.length>1&&!(M.eh.boardId===L.boardId&&M.eh.col===L.col&&M.eh.row===L.row)){var rS=nmStkCheck(L,M.sd,M.eh,M.eh.grp);if(rS.over){LosRouteUndo();btToast(T('スタック制限を超えるので入れません')+'(分隊相当 '+rS.sq+'/3・SMC '+rS.smc+'/4)');try{nmDbg('移動: スタック制限で入らない '+nmGrpLbl(M.eh.grp)+' → '+L.boardId+losHexNameFromColRow(L.col,L.row)+' 分隊相当'+rS.sq+' SMC'+rS.smc);}catch(e){}rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||!rh.length)return;L=rh[rh.length-1];}}}catch(eS){console.log('stk',eS);}M.eh.boardId=L.boardId;M.eh.col=L.col;M.eh.row=L.row;if(M.eh.veh)M.eh.ce=!!S_LOS.mfVehicleCE;
   /* v611(バグ修正 ダルマ報告「移動で停止したら車両の方向が変わってしまった」): マーカーの向きは盤面ごとの番号。移動で動いた向き(経路の向き)をマーカーへ反映し、盤をまたいだら砲塔の向きも盤の回転差で変換する */
   try{if(M.eh.veh){if(ob0!==L.boardId&&M.eh.tca!=null)M.eh.tca=(((M.eh.tca+Math.round((losBoardRotById(ob0)-losBoardRotById(L.boardId))/60))%6)+6)%6;if(L.vca!=null)M.eh.facing=L.vca;}}catch(e){}}
 function nmMvUsed(){var rh=S_LOS.route&&S_LOS.route.hexes;if(!rh||!rh.length)return 0;var L=rh[rh.length-1];return (L.moveCum!=null?L.moveCum:(S_LOS.route.totalCost||0))+((NM_MOVE&&NM_MOVE.extra)||0);} /* v831: 停止・発進のMPも使用に入れる */
