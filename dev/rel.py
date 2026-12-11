@@ -16,3 +16,10 @@ open(p('index.html'),'w',encoding='utf-8').write(s)
 for f,a,b in [('sw.js','v12.%03d'%(old-800),'v12.%03d'%(new-800)),('manifest.webmanifest','v%d'%old,'v%d'%new)]:
   t=open(p(f),encoding='utf-8').read();assert a in t,(f,a);open(p(f),'w',encoding='utf-8').write(t.replace(a,b))
 print('v%d -> v%d'%(old,new))
+# v1864: 画像・盤データは assets_<hash>.js。index.html の参照・sw.js の ASSET・ファイルがそろっているか確かめる
+am=re.search(r'<script src="(assets_[0-9a-f]{10}\.js)"></script>',open(p('index.html'),encoding='utf-8').read())
+if am:
+  assert os.path.exists(p(am.group(1))),'assets ファイルがない: '+am.group(1)
+  assert "var ASSET='./%s';"%am.group(1) in open(p('sw.js'),encoding='utf-8').read(),'sw.js の ASSET が index.html と違う'
+sz=os.path.getsize(p('index.html'))/1e6
+if sz>15:print('注意: index.html が %.1fMB。大きい画像を足したら NODE_PATH=$(npm root -g) node dev/split_assets.js で assets に移す'%sz)

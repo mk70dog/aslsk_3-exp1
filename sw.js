@@ -2,16 +2,21 @@
 // 更新のたびに APP_VERSION を index.html の APP_VERSION と同じ値に更新すること(古い版が出続けるのを防ぐ)。
 var APP_VERSION='ASLSK3M-v12.1063';
 var CACHE='aslsk-'+APP_VERSION;
+// v1864: 画像・盤データは assets_<hash>.js(大きい)。版と別のキャッシュ(aslsk-assets)に置き、ファイル名(中身のハッシュ)が変わった時だけ取り直す
+var ASSET='./assets_1823ea7517.js';
+var ACACHE='aslsk-assets';
 var CORE=['./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png','./icon-512m.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
     // index.htmlは巨大(70MB級)のため1回だけ取得する。HTTPキャッシュを避けて常に最新を保存。
     return Promise.all(CORE.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){});}));
+  }).then(function(){if(!ASSET)return;return caches.open(ACACHE).then(function(c){return c.match(ASSET).then(function(hit){if(hit)return;return c.add(new Request(ASSET,{cache:'reload'})).catch(function(){});});});
   }).then(function(){return self.skipWaiting();}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
-    return Promise.all(ks.filter(function(k){return k.indexOf('aslsk-')===0&&k!==CACHE;}).map(function(k){return caches.delete(k);}));
+    return Promise.all(ks.filter(function(k){return k.indexOf('aslsk-')===0&&k!==CACHE&&k!==ACACHE;}).map(function(k){return caches.delete(k);}));
+  }).then(function(){if(!ASSET)return;return caches.open(ACACHE).then(function(c){return c.keys().then(function(rs){return Promise.all(rs.filter(function(r){return r.url.indexOf(ASSET.replace('./',''))<0;}).map(function(r){return c.delete(r);}));});});
   }).then(function(){return self.clients.claim();}));
 });
 self.addEventListener('fetch',function(e){

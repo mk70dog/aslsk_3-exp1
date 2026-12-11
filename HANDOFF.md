@@ -1,4 +1,5 @@
 # ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-06 / v1821)
+- **画像・盤データの置き場所(v1864〜)**: index.html の <script> の中の大きい文字列(4000文字以上=画像のdata URI・盤データ)は assets_<hash>.js の ASL_A[n] に移してある(index.html 約9MB・assets 約77MB)。index.html では `ASL_A[123]` のように参照。新しく大きい画像を足したら `NODE_PATH=$(npm root -g) node dev/split_assets.js`(新しい assets_<hash>.js を作り、sw.js の ASSET も直す。古いファイルは消える→git add -A)。シナリオカード画像 ASL_SK3_EX_CARD_IMG の中身も ASL_A[] 経由(取り出す時は assets の配列から)。sw.js は assets を別キャッシュ aslsk-assets に置き、名前が変わった時だけ取り直す。push 前の確認: index.html の ASL_SK3_EX_CARD_IMG ×9 と、assets_*.js が1つだけあること。
 - ログ・スクショ: アプリの「🤖 Claudeに送る」「📷 スクショを送る」は origin の logs ブランチに書く。`git fetch origin logs && git show origin/logs:log_p1.txt` / shots/ を読む
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
