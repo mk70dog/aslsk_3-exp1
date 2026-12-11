@@ -1,6 +1,6 @@
 // ASL SK Judge Service Worker (オフライン起動用)
 // 更新のたびに APP_VERSION を index.html の APP_VERSION と同じ値に更新すること(古い版が出続けるのを防ぐ)。
-var APP_VERSION='ASLSK3M-v12.1071';
+var APP_VERSION='ASLSK3M-v12.1072';
 var CACHE='aslsk-'+APP_VERSION;
 // v1864: 画像・盤データは assets_<hash>.js(大きい)。版と別のキャッシュ(aslsk-assets)に置き、ファイル名(中身のハッシュ)が変わった時だけ取り直す
 var ASSET='./assets_1823ea7517.js';
