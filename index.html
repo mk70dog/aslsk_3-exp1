@@ -3,18 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<script src="assets_1823ea7517.js"></script>
-<script id="nmAsChk">/* v1873(ダルマ「かなり前のアプリ画面が表示した」): 画像・盤データ(assets_*.js)が読めないと古い画面のまま止まる。読めなかったら1回だけネットから取り直し、それでもだめなら案内の画面を出す。NM_ASCHK=false で出さない */
-(function(){if(typeof ASL_A!=='undefined')return;var sc=document.getElementById('nmAsChk').previousElementSibling,src=(sc&&sc.getAttribute('src'))||'';window.__nmAsRetry=src;try{console.log('assets 読めず: 取り直し '+src);}catch(e){}
-  if(src)document.write('<script src="'+src+'?r='+Date.now()+'"><\/script>');})();</script>
-<script>(function(){if(typeof ASL_A!=='undefined'){if(window.__nmAsRetry)window.__nmAsOk2=1;return;}window.__nmAsFail=1;window.ASL_A=new Proxy([],{get:function(t,k){return k==='length'?0:'';}});
-  window.nmAsFix=function(){var go=function(){location.replace(location.pathname+'?fix='+Date.now());};try{var P=[];if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)P.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));if(window.caches)P.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));Promise.all(P).then(go,go);setTimeout(go,4000);}catch(e){go();}};
-  var show=function(){if(window.NM_ASCHK===false||document.getElementById('nmAsFail'))return;var o=document.createElement('div');o.id='nmAsFail';o.setAttribute('style','position:fixed;inset:0;z-index:2147483000;background:#0b0e13f2;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;color:#e8eef4');
-    var B=function(lb,fn,c){return '<button onclick="'+fn+'" style="display:block;width:100%;font:inherit;font-size:17px;font-weight:800;padding:15px;margin-top:12px;border-radius:12px;border:1px solid '+c+';background:'+c+'33;color:#fff">'+lb+'</button>';};
-    o.innerHTML='<div style="width:min(520px,90vw);background:#141922;border:2px solid #c8a032;border-radius:18px;padding:22px 24px;box-shadow:0 10px 40px #000"><div style="font-size:22px;font-weight:900">⚠️ データを読み込めませんでした</div><div style="font-size:14.5px;line-height:1.7;color:#c8d4e0;margin-top:10px">地図・駒・画像のデータ(約77MB)を読み込めなかったので、古い画面のまま止まっています。<br>電波のよい所で、下のボタンを押してください。</div>'
-      +B('🔄 もう一度読み込む','location.reload()','#5a8fd8')+B('🧹 アプリの写しを消して読み込み直す','nmAsFix()','#c8a032')
-      +'<div style="font-size:12px;color:#8fa6bd;margin-top:12px;line-height:1.6">「アプリの写しを消して」で消えるのは、iPadに入っているアプリ本体の写しだけです。セーブ・設定・対戦記録は消えません。読み込みに1〜2分かかることがあります。</div></div>';document.body.appendChild(o);};
-  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setTimeout(show,3000);})();</script>
 <script>/* 2026-10: スマホ/iPad縦(表示幅850px以下)判定。リサイズ・回転に追従 */(function(){function f(){try{var h=document.documentElement;var sm=Math.min(screen.width,screen.height)<=500,ph=sm||(window.innerWidth<=850&&!(window.matchMedia&&matchMedia("(orientation:landscape)").matches&&Math.max(screen.width,screen.height)>=900)); /* v256: 回転直後にinnerWidthが古い値(縦幅)のまま残りiPad横でも3段(スマホ配置)になる不具合対策: 実ビューポートの向き(orientation:landscape)を優先 */if(ph)h.classList.add("is-phone");else h.classList.remove("is-phone");if(ph&&!sm)h.classList.add("is-tabp");else h.classList.remove("is-tabp");if(!ph&&((window.matchMedia&&matchMedia("(pointer:coarse)").matches)||navigator.maxTouchPoints>1))h.classList.add("is-tabl");else h.classList.remove("is-tabl");var nv=document.getElementById("nav");var sat=0;try{var pb=document.getElementById("satProbe");if(!pb){pb=document.createElement("div");pb.id="satProbe";pb.style.cssText="position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;padding-top:env(safe-area-inset-top,0px)";document.body.appendChild(pb);}sat=parseFloat(getComputedStyle(pb).paddingTop)||0;}catch(e){}if(nv)h.style.setProperty("--navh",(nv.offsetHeight+sat)+"px");/* v240: ステータスバー(safe-area)分を加味 */try{losTabpSplit();fireTabpSticky();stkMqTag()}catch(e){}}catch(e){}}f();window.addEventListener("resize",function(){f();setTimeout(f,250);setTimeout(f,900)});window.addEventListener("load",function(){f();setTimeout(f,500)});document.addEventListener("DOMContentLoaded",f);window.addEventListener("orientationchange",function(){setTimeout(f,200);setTimeout(f,600);setTimeout(f,1500)});try{if(window.visualViewport)window.visualViewport.addEventListener("resize",function(){setTimeout(f,100)})}catch(e){}document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")setTimeout(f,150)});
 /* 2026-10: ダルマ指示 iPad縦のMAPタブ: 90°L/90°R/↔/↕/－/%/＋ をマップ下に表示(画面下端に常時固定、マップを過ぎたらマップ直下に停止)。他ボタンは従来位置 */
 window.losTabpSplit=function(){var h=document.documentElement,tb=document.querySelector(".los-tb"),z=document.getElementById("losZoomTb");
@@ -1022,6 +1010,42 @@ html[data-full="1"] #hdrHotFull{box-shadow:0 0 8px 3px rgba(60,255,120,.7)}
 #hdrOutSeg{left:79.75%!important;top:24.3%!important;width:12.25%!important;height:70%!important}
 </style>
 <style id="hdrHideCss">/* v494 sample(ダルマ指示「上部画像なしでターン表部から表示」) */html.hdr-noplate #stickytop{display:none!important}/* v495(バグ修正 ダルマ報告「上に余白」): bodyがすでに安全領域ぶん下げているので二重にしない */</style>
+</head>
+<body>
+<style id="ldSt">/* v534(ダルマ報告「読み込み画面がガタガタ揺れる」): 読み込み中は後ろの画面を出さず・スクロールさせず、読み込み表示の位置を固定する */html,body{overflow:hidden!important;overscroll-behavior:none}body>*:not(#ldOv):not(script):not(style){visibility:hidden!important}#ldOv .ldBox{position:absolute;left:50%;top:42%;transform:translate3d(-50%,-50%,0);display:flex;flex-direction:column;align-items:center;width:320px;max-width:86vw}</style><div id="ldOv" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999;background:#0a0c14;color:#9fd8ff;font-family:AppFont,AppJP,monospace;transform:translateZ(0);contain:strict"><div class="ldBox"><div style="font-size:26px;letter-spacing:6px;font-weight:bold">LOADING</div><div style="width:280px;max-width:80vw;height:8px;border:1px solid #2a6a9a;border-radius:4px;margin-top:16px;overflow:hidden"><div id="ldBar" style="height:100%;width:2%;background:#33aaff;transition:width .3s"></div></div><div id="ldTx" style="margin-top:12px;font-size:13px;color:#8899aa;text-align:center;line-height:1.6">読み込み中… (更新直後は数十秒かかります)</div></div></div><script>/* v484(ダルマ報告「更新してリロードすると(タブの中身が空の)表示になる」): 70MBの読み込み中は起動処理(DOMContentLoaded)がまだ動かないため、読み込みの進み具合を出す。起動処理が終わったら消す */function LDP(p){try{document.getElementById('ldBar').style.width=p+'%';}catch(e){}}document.addEventListener('DOMContentLoaded',function(){if(window.__nmLdStop)return;LDP(100);try{var st=document.getElementById('ldSt');if(st)st.remove();}catch(e){}setTimeout(function(){var o=document.getElementById('ldOv');if(o)o.remove();},80);});</script>
+<script id="nmLdPct">/* v1874(ダルマ「アプリ更新時 前のブラック画面の更新中とパーセンテージを表示」): 画像・盤データ(assets 約77MB)を本体の後ろ(この読み込み画面の後)で読む。
+   まだ iPad に無い時・アプリ更新の直後は、いったん読み込みを止めて、進み具合(%)を出しながら取ってきて保存→読み込み直す。NM_LDPCT=0(localStorage aslsk_ldpct=0)で止める */
+var NM_ASSET_NAME='assets_1823ea7517.js';
+(function(){var ss=function(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){}return null;},ls=function(k){try{return localStorage.getItem(k);}catch(e){return null;}};
+  var upd=ss('aslsk_upd')==='1',ctl=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
+  var tt=document.querySelector('#ldOv .ldBox>div');if(tt&&upd)tt.textContent='UPDATING';var tx=document.getElementById('ldTx');if(tx)tx.textContent=upd?'アップデート中…':'読み込み中…';
+  if(ls('aslsk_ldpct')==='0'||!window.caches||!window.fetch||!navigator.serviceWorker||!navigator.onLine||ss('aslsk_ldtry')==='1')return;
+  if(ctl&&ls('aslsk_assets_ok')===NM_ASSET_NAME)return;
+  window.__nmLdStop=1;try{window.stop();}catch(e){}ss('aslsk_ldtry','1');
+  var url=new URL(NM_ASSET_NAME,location.href).href,bar=document.getElementById('ldBar');
+  var show=function(p,a,b){if(bar)bar.style.width=Math.max(2,p)+'%';if(tx)tx.innerHTML=(upd?'アップデート中':'読み込み中')+' <b style="color:#fff;font-size:17px">'+Math.floor(p)+'%</b>'+(b?'<br><span style="font-size:11px">'+(a/1e6).toFixed(0)+' / '+(b/1e6).toFixed(0)+' MB</span>':'');};
+  var fail=function(e){try{console.log('ldpct',e);}catch(x){}location.reload();};
+  show(0);
+  caches.open('aslsk-assets').then(function(c){return c.match(url).then(function(hit){if(hit){show(100);return;}
+    return fetch(url,{cache:'reload'}).then(function(r){if(!r.ok)throw new Error('http '+r.status);var tot=+(r.headers.get('content-length')||0)||77e6,got=0,rd=r.body&&r.body.getReader?r.body.getReader():null;
+      if(!rd)return r.blob().then(function(b){show(100);return c.put(url,new Response(b,{headers:{'Content-Type':'application/javascript'}}));});
+      var parts=[];var pump=function(){return rd.read().then(function(x){if(x.done)return;parts.push(x.value);got+=x.value.length;show(Math.min(99,got*100/tot),got,tot);return pump();});};
+      return pump().then(function(){show(100,got,got);return c.put(url,new Response(new Blob(parts,{type:'application/javascript'}),{headers:{'Content-Type':'application/javascript'}}));});});});})
+  .then(function(){if(tx)tx.innerHTML+='<br><span style="font-size:11px">準備しています…</span>';return navigator.serviceWorker.register('./sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(){if(navigator.serviceWorker.controller)return;return new Promise(function(res){navigator.serviceWorker.addEventListener('controllerchange',res);setTimeout(res,6000);});});})
+  .then(function(){try{localStorage.setItem('aslsk_assets_ok',NM_ASSET_NAME);}catch(e){}location.reload();},fail);})();</script>
+<script src="assets_1823ea7517.js"></script>
+<script id="nmAsChk">/* v1873(ダルマ「かなり前のアプリ画面が表示した」): 画像・盤データ(assets_*.js)が読めないと古い画面のまま止まる。読めなかったら1回だけネットから取り直し、それでもだめなら案内の画面を出す。NM_ASCHK=false で出さない */
+(function(){if(typeof ASL_A!=='undefined')return;var sc=document.getElementById('nmAsChk').previousElementSibling,src=(sc&&sc.getAttribute('src'))||'';window.__nmAsRetry=src;try{console.log('assets 読めず: 取り直し '+src);}catch(e){}
+  if(src)document.write('<script src="'+src+'?r='+Date.now()+'"><\/script>');})();</script>
+<script>(function(){if(typeof ASL_A!=='undefined'){if(window.__nmAsRetry)window.__nmAsOk2=1;return;}window.__nmAsFail=1;window.ASL_A=new Proxy([],{get:function(t,k){return k==='length'?0:'';}});
+  window.nmAsFix=function(){var go=function(){location.replace(location.pathname+'?fix='+Date.now());};try{var P=[];if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations)P.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));if(window.caches)P.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));Promise.all(P).then(go,go);setTimeout(go,4000);}catch(e){go();}};
+  var show=function(){if(window.NM_ASCHK===false||document.getElementById('nmAsFail'))return;var o=document.createElement('div');o.id='nmAsFail';o.setAttribute('style','position:fixed;inset:0;z-index:2147483000;background:#0b0e13f2;display:flex;align-items:center;justify-content:center;font-family:-apple-system,sans-serif;color:#e8eef4');
+    var B=function(lb,fn,c){return '<button onclick="'+fn+'" style="display:block;width:100%;font:inherit;font-size:17px;font-weight:800;padding:15px;margin-top:12px;border-radius:12px;border:1px solid '+c+';background:'+c+'33;color:#fff">'+lb+'</button>';};
+    o.innerHTML='<div style="width:min(520px,90vw);background:#141922;border:2px solid #c8a032;border-radius:18px;padding:22px 24px;box-shadow:0 10px 40px #000"><div style="font-size:22px;font-weight:900">⚠️ データを読み込めませんでした</div><div style="font-size:14.5px;line-height:1.7;color:#c8d4e0;margin-top:10px">地図・駒・画像のデータ(約77MB)を読み込めなかったので、古い画面のまま止まっています。<br>電波のよい所で、下のボタンを押してください。</div>'
+      +B('🔄 もう一度読み込む','location.reload()','#5a8fd8')+B('🧹 アプリの写しを消して読み込み直す','nmAsFix()','#c8a032')
+      +'<div style="font-size:12px;color:#8fa6bd;margin-top:12px;line-height:1.6">「アプリの写しを消して」で消えるのは、iPadに入っているアプリ本体の写しだけです。セーブ・設定・対戦記録は消えません。読み込みに1〜2分かかることがあります。</div></div>';document.body.appendChild(o);};
+  if(document.body)show();else document.addEventListener('DOMContentLoaded',show);setTimeout(show,3000);})();</script>
+<script>(function(){if(window.__nmAsFail)return;try{localStorage.setItem('aslsk_assets_ok',NM_ASSET_NAME);sessionStorage.removeItem('aslsk_ldtry');sessionStorage.removeItem('aslsk_upd');}catch(e){}})();</script>
 <script id="appFonts">/* v715(ダルマ指示「全てM PLUS 1 Codeに変更」): 文字はM PLUS 1 Code(英数字は等幅・日本語ゴシック、OFL)を内蔵。M PLUS 1 Codeに無い記号・全角英数・一部の漢字はNoto Sans CJK JP(日本の字形) */
 (function(){if(typeof FontFace==="undefined")return;window.__appFontSt=[];
   var dec=function(b){var bin=atob(b),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);return u.buffer;};
@@ -1029,9 +1053,6 @@ html[data-full="1"] #hdrHotFull{box-shadow:0 0 8px 3px rgba(60,255,120,.7)}
   [100,200,300,400,500,600,700,800,900].forEach(function(w){var add=function(fam,buf,lb){try{var f=new FontFace(fam,buf,{weight:String(w),style:"normal",display:"block"});document.fonts.add(f);f.load().then(function(){if(w===400||w===700)window.__appFontSt.push(lb+w+":ok");},function(e){window.__appFontSt.push(lb+w+":NG "+e);});}catch(e){window.__appFontSt.push(lb+w+":ERR "+e);}};
     add("AppFont",MP,"M+");add("AppJP",w<500?JR:(w<700?JM:JB),"Noto");});
   setTimeout(function(){var ng=(window.__appFontSt||[]).filter(function(t){return !/:ok$/.test(t);});if(ng.length&&typeof btToast==="function")btToast("フォントを読み込めませんでした: "+ng.join(" / "));},5000);})();</script>
-</head>
-<body>
-<style id="ldSt">/* v534(ダルマ報告「読み込み画面がガタガタ揺れる」): 読み込み中は後ろの画面を出さず・スクロールさせず、読み込み表示の位置を固定する */html,body{overflow:hidden!important;overscroll-behavior:none}body>*:not(#ldOv):not(script):not(style){visibility:hidden!important}#ldOv .ldBox{position:absolute;left:50%;top:42%;transform:translate3d(-50%,-50%,0);display:flex;flex-direction:column;align-items:center;width:320px;max-width:86vw}</style><div id="ldOv" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999;background:#0a0c14;color:#9fd8ff;font-family:AppFont,AppJP,monospace;transform:translateZ(0);contain:strict"><div class="ldBox"><div style="font-size:26px;letter-spacing:6px;font-weight:bold">LOADING</div><div style="width:280px;max-width:80vw;height:8px;border:1px solid #2a6a9a;border-radius:4px;margin-top:16px;overflow:hidden"><div id="ldBar" style="height:100%;width:2%;background:#33aaff;transition:width .3s"></div></div><div id="ldTx" style="margin-top:12px;font-size:13px;color:#8899aa">読み込み中… (更新直後は数十秒かかります)</div></div></div><script>/* v484(ダルマ報告「更新してリロードすると(タブの中身が空の)表示になる」): 70MBの読み込み中は起動処理(DOMContentLoaded)がまだ動かないため、読み込みの進み具合を出す。起動処理が終わったら消す */function LDP(p){try{document.getElementById('ldBar').style.width=p+'%';}catch(e){}}document.addEventListener('DOMContentLoaded',function(){LDP(100);try{var st=document.getElementById('ldSt');if(st)st.remove();}catch(e){}setTimeout(function(){var o=document.getElementById('ldOv');if(o)o.remove();},80);});</script>
 
 <div id="stickytop">
 <div id="hdr">
@@ -13606,7 +13627,8 @@ function appForceUpdate(){
   if(m)m.textContent='更新中…(数十秒かかります)';
   var p=[];
   try{if('serviceWorker' in navigator)p.push(navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.unregister();}));}));}catch(e){}
-  try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}));}catch(e){}
+  try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!=='aslsk-assets';}).map(function(k){return caches.delete(k);}));}));}catch(e){} /* v1874: 画像・盤データ(aslsk-assets)は消さない(変わっていれば sw.js が取り直す) */
+  try{sessionStorage.setItem('aslsk_upd','1');sessionStorage.removeItem('aslsk_ldtry');}catch(e){}
   Promise.all(p).catch(function(){}).then(function(){setTimeout(function(){location.replace(location.pathname+'?u='+Date.now());},700);}); // v266: UPDATING表示を見せるため0.7秒待つ
 }
 /* sample(ダルマ指示「アプリ更新 確認して最新版だった場合には 最新版です でアップデートはしない」):
