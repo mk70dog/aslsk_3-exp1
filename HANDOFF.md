@@ -14,7 +14,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-11 いまの作業=v1858 から再開(v1858: スタック制限 分隊相当3+SMC4 を判定モードの配置・ドラッグ・移動で止める)。返事待ち: ダルマの iPad のシステムログで「処理時間:」の行(スクロール中のギクシャク)・セーブの「このiPadだけ読み込む」ボタンは提案のみ】**
+- **【2026-12-11 いまの作業=v1859 から再開(v1859: 置いてある武器を小さく右下+「回収待ち」札)。作業中: MC・PTCの結果入力で同じ種類のユニットを見分けるため各ユニットの運搬SWを表示(サンプル5案)。返事待ち: 「処理時間:」のログ】**
   - 2026-12-10 v1826 で実施済み: fix-viewdrag(ダルマ「移動できるようにする」見える範囲のカード nmRmPop): つまみ(.pdGrip)以外を指でなぞると iPad が地図のスクロールに取って pointercancel→動かない。nmPdScan でスクロールしないカードは touch-action:none(する時は pan-y)。nmMvBar・nmVmv・nmStallPop にも効く。NM_PDTOUCH=0で戻る。CDP のタッチで確認(dev なし、/tmp/s/vdragt.js)。
   - 2026-12-10 v1825 で実施済み: fix-mgph(ダルマ「フェイズを選択して攻撃方法を選択して次の画面に移動しても次の画面でフェイズ選択が未選択」): 歩兵の射撃(nmMfOpen)→「LMG 機関銃で車両を撃つ」(nmMfMgGo)で nmLwOpen の包み(v1626 NM_PHU=true)がフェイズを未選択に戻していた→S.fireSub を LW の ph に変換して設定し NM_PHU=false・nmLwRe。スポット判定のステップ2の道(nmIjStageGo)も同じ。
   - 2026-12-09 v1824 で実施済み: sample-fbfile(ダルマ「ファイルにてインポート エクスポートを追加」同期の方法の窓 nmFbDraw): 「ファイルに書き出す」(nmFbExport: URL・API キー・ルーム鍵を ASLSK_sync_YYYYMMDD.json、iPad は共有シート=AirDrop・ファイル、ダメならダウンロード)・「ファイルから読み込む」(nmFbImport: 欄に入れるだけ、「保存してつなぐ」で確定)。NM_FBFILE=0で出さない。ダルマ「Firebase github 両方？」→ファイルに Gist のトークン・ID も入れる(読み込みは gistSetToken/gistSetId ですぐ有効。前の aslsk_gist_settings.json も読める)。
