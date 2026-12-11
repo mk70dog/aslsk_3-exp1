@@ -42577,7 +42577,9 @@ function nmPanelPh(){var k=nmPanelKey(),P=k?nmPanelSt(k):null;if(!P||!P.ph)retur
    急速移動(Double Time)=+2MF・すぐCXになる(CX・負傷のユニットは不可)。急速移動のMFは移動計算の「急速歩移動」を移動中だけONにして数える */
 var NM_IM_OPT=[['n','移動'],['as','警戒移動'],['dt','急速移動']];
 function nmImName(m){return m==='as'?'警戒移動':m==='dt'?'急速移動':'移動';}
-function nmMvStartIm(n,sd,m){nmMvStart(n,sd);if(NM_MOVE)nmMvImApply(m);}
+function nmMvStartIm(n,sd,m){if(nmMvPrepBlock(n,sd))return;nmMvStart(n,sd);if(NM_MOVE)nmMvImApply(m);}
+/* v1887(ダルマ「準備射撃済みでも移動できる」): 3.3 移動フェイズで動けるのは準備射撃をしていない部隊だけ。地図に「準備射撃」の印があるとメニューからの移動を止める(前進フェイズの前進・ドラッグでの置き直しは止めない)。NM_MVPREP=false で従来 */
+function nmMvPrepBlock(n,sd){if(window.NM_MVPREP===false)return false;try{if(S.turn&&S.turn.phase==='aph')return false;var eh=nmUnitAt(nmHexOfNode(n),sd);if(eh&&eh.st&&eh.st.fired==='準備'){btToast(T('この部隊は準備射撃で撃ったので、移動フェイズでは動けません(3.3)。前進フェイズの前進はできます'));return true;}}catch(e){}return false;}
 function nmMvImApply(m){var M=NM_MOVE;if(!M)return false;
   if(m==='dt'){var st=nmStOf(M.eh);if(st.cx||(M.orig&&M.orig.st&&M.orig.st.cx)){btToast('CXのユニットは急速移動できません');m='n';}}
   S.move=S.move||{};S.move.mfCalc=S.move.mfCalc||{};if(M.dt0===undefined)M.dt0=!!S.move.mfCalc.doubleTime;
@@ -46614,7 +46616,7 @@ function nmRmHqMvItems(n){var P=NM_HQMV;if(!P)return nmRMenuItems(n);var H=nmHex
   it.push({ic:'sel',t:'<span><span style="color:'+L.col+'">'+L.nm+'</span>: '+(eh&&eh.grp?nmGrpLbl(eh.grp):'このヘクス')+'の移動</span>',sub:N.nm+' '+(btTerrJP(N.terr)||'')});
   if(!eh){it.push({ic:'info',t:'このヘクスにユニットがいません'});return it;}
   var st=nmStOf(eh),cx=!!st.cx;
-  var evm=eh.veh&&nmAfv(eh.veh);if(evm&&evm.mp&&!NM_MOVE)it.push({sep:1}),it.push({ic:'move',t:'このカウンターを移動',sub:evm.mp+'MP。1ヘクスずつタップでマーカーが進む',f:"NM_HQMV=null;BtRmClose();nmMvStart("+P.n+",'"+P.sd+"')"});
+  var evm=eh.veh&&nmAfv(eh.veh);if(evm&&evm.mp&&!NM_MOVE)it.push({sep:1}),it.push({ic:'move',t:'このカウンターを移動',sub:evm.mp+'MP。1ヘクスずつタップでマーカーが進む',f:"NM_HQMV=null;if(nmMvPrepBlock("+P.n+",'"+P.sd+"'))return;BtRmClose();nmMvStart("+P.n+",'"+P.sd+"')"});
   if(!eh.veh){it.push({sep:1});it.push({ic:'move',t:'マーカーを動かす',sub:'種類を選ぶと、進むヘクスをタップしてMFを数えながら動かせます'});
   it.push({row:1,ic:'move',t:'動かし方',btns:[['普通移動',"BtRmClose();NM_HQMV=null;nmMvStartIm("+P.n+",'"+P.sd+"','n')"],['急速移動'+(cx?'×':''),cx?null:"BtRmClose();NM_HQMV=null;nmMvStartIm("+P.n+",'"+P.sd+"','dt')"],['警戒移動',"BtRmClose();NM_HQMV=null;nmMvStartIm("+P.n+",'"+P.sd+"','as')"]]});
   if(cx)it.push({ic:'info',t:'<span style="font-size:12px;color:#ffb040">CXのユニットは急速移動できません(3.3.1)</span>'});}
