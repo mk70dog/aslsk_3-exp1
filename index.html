@@ -37739,6 +37739,7 @@ function nmDragEnd(x,y){
   var mw=document.getElementById('losMapWrap'),mr=mw&&mw.getBoundingClientRect(),inMap=!!mr&&x>=mr.left&&x<=mr.right&&y>=mr.top&&y<=mr.bottom;
   var hx=inMap?losHexAtClient(x,y):null; /* 地図の外で離したら置かない(従来は端のヘクスに置かれていた) */
   if(hx){try{var fr=losHexNameFromColRow(D.ref.col,D.ref.row),to=losHexNameFromColRow(hx.col,hx.row);if(D.ref.boardId+fr!==hx.boardId+to)nmDbg('ドラッグで置き直し: '+(D.ref.grp?nmGrpLbl(D.ref.grp):(D.ref.veh||D.ref.gun||'マーカー'))+' '+D.ref.boardId+fr+' → '+hx.boardId+to);}catch(e){}} /* v1410(ダルマ報告「相手Dのスタックの位置が勝手に変わった」): ドラッグでの置き直しをシステムログに残す */
+  if(hx&&window.NM_STKLIM!==false&&D.ref&&D.ref.grp&&!D.ref.veh&&!D.ref.gun&&nmAllAt(hx,D.sd||'f').indexOf(D.ref)<0){var rS=nmStkCheck(hx,D.sd||'f',D.ref,D.ref.grp);if(rS.over){showToast(nmStkMsg(rS),'red');try{nmDbg('スタック制限で置き直さない: '+nmGrpLbl(D.ref.grp)+' 分隊相当'+rS.sq+' SMC'+rS.smc);}catch(e){}BT_LP.eat=true;Draw();return true;}} /* v1858 */
   if(hx){D.ref.boardId=hx.boardId;D.ref.col=hx.col;D.ref.row=hx.row;
     if(D.sd==='e')S_LOS.enemyActive={boardId:hx.boardId,col:hx.col,row:hx.row};try{saveState();}catch(e){}}
   else btToast('地図の外には置けません'); /* v564(ダルマ報告「スタックできない」): 味方のいるヘクスにもドラッグで重ねられる(スタック) */
@@ -46967,7 +46968,14 @@ var NM_GRP_SW_STACK=true; /* v402: 地図の編成カウンターの重なりに
 function nmGrpSrcs(slot,noSw){var a=nmGrpItems(slot).map(function(x){return nmVaslSrc('u:'+x.nat+'|'+x.label);}).filter(Boolean);
   if(NM_GRP_SW_STACK&&!noSw){var d=nmGrpData(slot);((d&&d.sw)||[]).forEach(function(uid){var src=nmVaslSrc('u:SW|'+nmGeSwBase(uid).id);if(src)a.push(src);});}return a;}
 function nmGrpText(slot){var it=nmGrpItems(slot),m={},o=[];it.forEach(function(x){var k=x.label.replace(/\[.*$/,'');if(!m[k]){m[k]=0;o.push(k);}m[k]++;});var d=nmGrpData(slot);((d&&d.sw)||[]).forEach(function(uid){var b=nmGeSwBase(uid),t=SWT.filter(function(w){return w.id===b.id;})[0],k=t?swLblT(t.lbl).replace(/\s*\(.*$/,''):b.id;if(!m[k]){m[k]=0;o.push(k);}m[k]++;});return o.map(function(k){return k+(m[k]>1?'×'+m[k]:'');}).join(' ');}
-function nmRmSetGrp(n,slot,sd){sd=sd||'f';var H=NM_RM_HEX;if(!H)return;var eh=nmUnitAt(H,sd);if(!eh){if(sd==='f'){eh={boardId:H.boardId,col:H.col,row:H.row};nmSideList('f').push(eh);}else{losToggleEnemyHexAt(H.boardId,H.col,H.row);eh=nmEnemyAt(H);}if(!eh)return;}eh.veh=null;eh.gun=null;eh.tca=null;eh.facing=null;eh.grp=slot;NM_FACE=null;try{saveState();}catch(e){}Draw();btRmReopen(n);}
+/* v1858(ダルマ報告「ヘクスにオーバーしてスタックできてしまう」): 1ヘクスに各陣営 分隊相当3個(分隊=1・半分隊/操作班=1/2)+SMC4個まで。地図で部隊を置く・ドラッグで置き直す時に超えるなら置かない。NM_STKLIM=false で従来 */
+function nmStkUse(slot){var L=nmGeList(slot);return fgStackUsage({pickerItems:(L.items||[]).map(function(x){return Object.assign({nat:L.nat},x);})});}
+function nmStkCheck(H,sd,skip,addSlot){var half=0,smc=0;try{(nmAllAt(H,sd)||[]).forEach(function(e){if(!e||e===skip||!e.grp||e.veh||e.gun)return;var u=nmStkUse(e.grp);half+=u.half;smc+=u.smc;});
+  if(addSlot){var u2=nmStkUse(addSlot);half+=u2.half;smc+=u2.smc;}}catch(e){}
+  return {sq:half/2,smc:smc,over:half>6||smc>4};}
+function nmStkMsg(r){return T('スタック制限を超えるので置けません')+'(1ヘクス 分隊相当 '+r.sq+'/3・SMC '+r.smc+'/4)';}
+function nmRmSetGrp(n,slot,sd){sd=sd||'f';var H=NM_RM_HEX;if(!H)return;var eh=nmUnitAt(H,sd);
+  if(window.NM_STKLIM!==false&&!(eh&&eh.grp===slot)){var rS=nmStkCheck(H,sd,eh,slot);if(rS.over){showToast(nmStkMsg(rS),'red');try{nmDbg('スタック制限で置かない: '+nmGrpLbl(slot)+' 分隊相当'+rS.sq+' SMC'+rS.smc);}catch(e){}return;}}if(!eh){if(sd==='f'){eh={boardId:H.boardId,col:H.col,row:H.row};nmSideList('f').push(eh);}else{losToggleEnemyHexAt(H.boardId,H.col,H.row);eh=nmEnemyAt(H);}if(!eh)return;}eh.veh=null;eh.gun=null;eh.tca=null;eh.facing=null;eh.grp=slot;NM_FACE=null;try{saveState();}catch(e){}Draw();btRmReopen(n);}
 /* v358(ダルマ指示「編成A もう少しかっこよく」「何種類か」): NM_GRP_BADGE
    'shield'=部隊章の帯(濃紺+金縁+盾) / 'tab'=カウンターの上にタブ(大きなA) / 'coin'=右上に丸いメダル / 'plate'=VASL風の白い札 */
 var NM_GRP_BADGE='num'; /* ダルマ指示「射撃タブの編成マークと同じ○A」 */
