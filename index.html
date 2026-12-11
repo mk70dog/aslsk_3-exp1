@@ -39223,8 +39223,10 @@ function nmJsvFileIn(){var i=document.createElement('input');i.type='file';i.acc
   i.onchange=function(){var f=i.files&&i.files[0];i.remove();if(!f)return;var rd=new FileReader();rd.onload=function(){var o=null;try{o=JSON.parse(rd.result);}catch(e){}
     if(!o||o.kind!=='judge-save'||!o.map){btToast(T('判定モードのセーブファイルではありません'));return;}o.file=1;nmJsvAdd(o);btToast(T('読み込みました。一覧の「▶ 再開」で再開します')+': '+o.name);nmJsvDraw();};rd.readAsText(f);};i.click();}
 /* GitHub: 同期に使っている Gist(本物の GitHub。Firebase ON でも GitHub に置く) */
-function nmJsvGhCfg(){var tk='',gid='';try{tk=localStorage.getItem('aslsk_gist_token')||'';gid=localStorage.getItem('aslsk_gist_id')||'';}catch(e){}if(!tk||!gid){btToast(T('GitHubのトークンとGist IDが設定されていません(同期の設定)'));return null;}return {tk:tk,gid:gid};}
-function nmJsvGhF(){return (typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0)||fetch;}
+/* v1864(ダルマ「全てFirebaseに切り替え」): Firebase同期がONなら セーブ・対戦記録・調査も Firebase に。ログの「Claudeに送る」はリポジトリ(GitHub)のまま。NM_FBALL=false で従来 */
+function nmFbAll(){try{return window.NM_FBALL!==false&&typeof nmFbOn==='function'&&nmFbOn();}catch(e){return false;}}
+function nmJsvGhCfg(){if(nmFbAll())return {tk:'',gid:'firebase'};var tk='',gid='';try{tk=localStorage.getItem('aslsk_gist_token')||'';gid=localStorage.getItem('aslsk_gist_id')||'';}catch(e){}if(!tk||!gid){btToast(T('GitHubのトークンとGist IDが設定されていません(同期の設定)'));return null;}return {tk:tk,gid:gid};}
+function nmJsvGhF(){if(nmFbAll())return fetch;return (typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0)||fetch;}
 function nmJsvGhHdr(c){return {'Authorization':'token '+c.tk,'Accept':'application/vnd.github+json','Content-Type':'application/json'};}
 function nmJsvGhName(o){return 'aslsk_save_'+o.id+'_'+(String(o.nat||o.role||'all').replace(/[^A-Za-z0-9_-]/g,'')||'x')+'.json';}
 function nmJsvGhPut(o,quiet){var c=nmJsvGhCfg();if(!c)return;var b={files:{}};b.files[nmJsvGhName(o)]={content:JSON.stringify(o)};
@@ -40321,7 +40323,12 @@ function nmDbgText(){var p=NM_DBG.prev||[];return nmDbgHead()+(p.length?'\n=====
 
 /* v1670(ダルマ「github側のログ確認はできる？」→「実施」): このiPadのトークンで GitHub の使い方を調べてシステムログへ。
    ①使用回数(rate_limit は回数に数えない) ②同期の Gist の書き込み履歴(1時間・3時間の回数、10分ごとの数) ③いまの Gist の各ファイルを書いた端末とその時刻、最近の書き込み数件の端末 */
-function nmGhDiag(){if(!GIST_CONFIGURED()){btToast('GitHub Gistの設定がありません');return;}var id=gistGetId(),H=nmsHdr(),L=[],me=nmsDev(),P=function(t){L.push(t);try{nmDbg('GitHub調査: '+t);}catch(e){}};btToast('GitHubを調べています…');
+function nmFbDiag(){var P=function(t){try{nmDbg('同期の調査(Firebase): '+t);}catch(e){}},C=NM_FB.cache||{},hm=function(t){var d=new Date(+t);return isNaN(d)?'-':d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
+  P('つながり '+((NM_FB.live&&NM_FB.es&&NM_FB.es.readyState===1)?'あり(すぐ届く)':'なし')+' / 読み '+NM_FB.rd+'回・書き '+NM_FB.wr+'回'+(NM_FB.err?' / 最後のエラー: '+NM_FB.err:''));
+  var ks=Object.keys(C).filter(function(k){return C[k]&&C[k].c!=null;}).sort(function(a,b){return (+C[b].t||0)-(+C[a].t||0);});
+  P('ファイル '+ks.length+'個: '+ks.slice(0,20).map(function(k){var dv='';try{var j=JSON.parse(C[k].c);dv=j&&j.dev?' '+j.dev:'';}catch(e){}return nmFbDec(k)+'('+hm(C[k].t)+dv+')';}).join(', ')+' / このiPadの端末ID '+(typeof nmsDev==='function'?nmsDev():'-'));
+  btToast('同期の調査(Firebase)をシステムログに書きました');try{if(document.getElementById('nmDbg'))nmDbgOpen();}catch(e){}}
+function nmGhDiag(){if(nmFbAll())return nmFbDiag();if(!GIST_CONFIGURED()){btToast('GitHub Gistの設定がありません');return;}var id=gistGetId(),H=nmsHdr(),L=[],me=nmsDev(),P=function(t){L.push(t);try{nmDbg('GitHub調査: '+t);}catch(e){}};btToast('GitHubを調べています…');
   var J=function(u){return fetch(u,{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status+' '+u.replace('https://api.github.com',''));return r.json();});};
   var hm=function(d){return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');};
   J('https://api.github.com/rate_limit').then(function(j){var c=j.resources&&j.resources.core;if(c){var rs=new Date(c.reset*1000);P('使用回数: この1時間 '+c.used+'回 / 上限 '+c.limit+' / 残り '+c.remaining+'(次の区切り '+hm(rs)+')');}}).catch(function(e){P('使用回数を読めませんでした: '+e.message);})
@@ -40353,7 +40360,7 @@ function nmShotSend(fs){var rl=nmRepoRole(),d=new Date(),p2=function(v){return S
     var f=fs[k],no=++k,nm='shots/'+st+'_'+rl+'_'+no+'.jpg';btToast('スクリーンショットを送っています… '+no+'/'+fs.length);
     nmShotJpg(f).then(function(b){return nmRepoDo(function(){return nmRepoPut(nm,b,'shot '+rl+' '+st+' '+no,false);},'スクリーンショットの送信');}).then(function(){ok.push(nm.replace('shots/',''));next();}).catch(function(){});};next();}
 function nmDbgOpen(){var o=document.getElementById('nmDbg');if(o)o.remove();var v=document.createElement('div');v.id='nmDbg';v.setAttribute('style','position:fixed;inset:0;z-index:99990;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');
-  v.innerHTML='<div style="width:min(760px,calc(100vw - 16px));height:min(560px,calc(100vh - 24px));background:#12161d;border:1px solid #39414f;border-radius:12px;display:flex;flex-direction:column;padding:10px;gap:8px" onclick="event.stopPropagation()"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="flex:1 1 100%;color:#e8eef4;font-size:16px">システムログ <small style="color:#8899aa">('+NM_DBG.buf.length+'件・この画面を閉じても記録は続きます)</small></b><button class="b sm" style="margin:0;height:34px" onclick="nmDbgCopy()">コピー</button><button class="b sm" style="margin:0;height:34px" onclick="nmDbgSave()">ファイル保存</button>'+(window.NM_LOGGIST!==false?'<button class="b sm" style="margin:0;height:34px;color:#7ec8e3;border-color:#3a6f86" onclick="nmDbgGist()">⇅ Gistに送る</button>':'')+(window.NM_REPOLOG!==false?'<button class="b sm" style="margin:0;height:34px;color:#ffd060;border-color:#8a6a20" onclick="nmDbgRepo()">🤖 Claudeに送る</button><button class="b sm" style="margin:0;height:34px;color:#ffd060;border-color:#8a6a20" onclick="nmShotPick()">📷 スクショを送る</button>':'')+'<button class="b sm" style="margin:0;height:34px" onclick="nmGhDiag()">GitHub調査</button><button class="b sm" style="margin:0;height:34px" onclick="NM_DBG.on=!NM_DBG.on;nmDbgOpen()">'+(NM_DBG.on?'記録中(停止)':'停止中(再開)')+'</button></div>'
+  v.innerHTML='<div style="width:min(760px,calc(100vw - 16px));height:min(560px,calc(100vh - 24px));background:#12161d;border:1px solid #39414f;border-radius:12px;display:flex;flex-direction:column;padding:10px;gap:8px" onclick="event.stopPropagation()"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="flex:1 1 100%;color:#e8eef4;font-size:16px">システムログ <small style="color:#8899aa">('+NM_DBG.buf.length+'件・この画面を閉じても記録は続きます)</small></b><button class="b sm" style="margin:0;height:34px" onclick="nmDbgCopy()">コピー</button><button class="b sm" style="margin:0;height:34px" onclick="nmDbgSave()">ファイル保存</button>'+(window.NM_LOGGIST!==false?'<button class="b sm" style="margin:0;height:34px;color:#7ec8e3;border-color:#3a6f86" onclick="nmDbgGist()">⇅ Gistに送る</button>':'')+(window.NM_REPOLOG!==false?'<button class="b sm" style="margin:0;height:34px;color:#ffd060;border-color:#8a6a20" onclick="nmDbgRepo()">🤖 Claudeに送る</button><button class="b sm" style="margin:0;height:34px;color:#ffd060;border-color:#8a6a20" onclick="nmShotPick()">📷 スクショを送る</button>':'')+'<button class="b sm" style="margin:0;height:34px" onclick="nmGhDiag()">'+(nmFbAll()?'同期の調査':'GitHub調査')+'</button><button class="b sm" style="margin:0;height:34px" onclick="NM_DBG.on=!NM_DBG.on;nmDbgOpen()">'+(NM_DBG.on?'記録中(停止)':'停止中(再開)')+'</button></div>'
    +'<textarea id="nmDbgTa" readonly style="flex:1;width:100%;box-sizing:border-box;background:#0b0e13;color:#cfd6df;border:1px solid #2c323c;border-radius:8px;font-size:11px;line-height:1.35;font-family:ui-monospace,Menlo,monospace;padding:8px;resize:none"></textarea><button class="b sm" style="margin:0;height:38px" onclick="document.getElementById(\'nmDbg\').remove()">閉じる</button></div>';
   v.onclick=function(e){if(e.target===v)v.remove();};document.body.appendChild(v);var ta=document.getElementById('nmDbgTa');ta.value=nmDbgText();ta.scrollTop=ta.scrollHeight;}
 /* v799(ダルマ指示「動作ログをファイルでダウンロードできるようにする」): 動作ログを .txt で保存(iPadは共有シートから「ファイルに保存」も) */
@@ -57707,10 +57714,14 @@ function GIST_SYNC(silent){
   var token=gistGetToken(),id=gistGetId();
   var fileKey=null,nLoc=(S.scen.records||[]).length,nRem=0,nNew=0;
   /* v1861(ダルマ報告「同期してもなかなか反映されない」): ①記録は必ず aslsk_battle_records.json だけを読み書き(無い時に別のファイル=部隊・マップの同期を空で上書きしていた) ②Firebase同期がONでも記録は GitHub の Gist と同期 ③長いファイルは raw_url から読む ④件数を表示・ログ */
-  var F0=fetch;try{if(window.NM_GISTREC!==false&&typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0&&token&&id&&id!=='firebase')F0=NM_FB_FETCH0;}catch(e){}
-  F0('https://api.github.com/gists/'+id,{cache:'no-store',
+  var F0=fetch;try{if(window.NM_GISTREC!==false&&!nmFbAll()&&typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0&&token&&id&&id!=='firebase')F0=NM_FB_FETCH0;}catch(e){}
+  /* v1864: Firebase に切り替えた最初の1回だけ、GitHub の Gist にある記録も読んで合わせる(移行) */
+  var ghRec=Promise.resolve([]),gtk='',gid0='';try{gtk=localStorage.getItem('aslsk_gist_token')||'';gid0=localStorage.getItem('aslsk_gist_id')||'';}catch(e){}
+  if(nmFbAll()&&gtk&&gid0&&!localStorage.getItem('aslsk_rec_mig_fb')&&typeof NM_FB_FETCH0==='function'){ghRec=NM_FB_FETCH0('https://api.github.com/gists/'+gid0,{cache:'no-store',headers:{'Authorization':'token '+gtk,'Accept':'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null;}).then(function(g){var f=g&&g.files&&g.files[GIST_FILENAME];if(!f)return [];if(f.truncated&&f.raw_url)return NM_FB_FETCH0(f.raw_url).then(function(r){return r.text();}).then(function(t){try{return JSON.parse(t)||[];}catch(e){return [];}});try{return JSON.parse(f.content||'[]')||[];}catch(e){return [];}}).then(function(a){try{localStorage.setItem('aslsk_rec_mig_fb','1');nmDbg('対戦記録: GitHub から Firebase へ移す '+(a.length||0)+'件');}catch(e){}return Array.isArray(a)?a:[];}).catch(function(){return [];});}
+  var ghArr=[];ghRec.then(function(a){ghArr=a;});
+  ghRec.then(function(){return F0('https://api.github.com/gists/'+id,{cache:'no-store',
     headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json'}
-  }).then(function(res){
+  });}).then(function(res){
     if(!res.ok)throw new Error('GET '+res.status);
     return res.json();
   }).then(function(gist){
@@ -57723,18 +57734,19 @@ function GIST_SYNC(silent){
     try{ remote=JSON.parse(content); if(!Array.isArray(remote))remote=[]; }catch(e){ remote=[]; }
     var map={};
     remote.forEach(function(r){ if(r&&r.id)map[r.id]=r; });
+    (ghArr||[]).forEach(function(r){ if(r&&r.id&&(!map[r.id]||(r.updatedAt||0)>(map[r.id].updatedAt||0)))map[r.id]=r; });nRem=Object.keys(map).length;
     (S.scen.records||[]).forEach(function(r){
       if(!r||!r.id)return;
       var ex=map[r.id];
       if(!ex||(r.updatedAt||0)>=(ex.updatedAt||0))map[r.id]=r;
     });
     var merged=Object.keys(map).map(function(k){return map[k];});
-    nRem=remote.length;nNew=Math.max(0,merged.length-nLoc);
+    nNew=Math.max(0,merged.length-nLoc);
     S.scen.records=merged;
     saveState();
     var filesOut={};
     filesOut[fileKey]={content:JSON.stringify(merged)};
-    try{nmDbg('対戦記録の同期: '+fileKey+' Gistに'+nRem+'件・この端末'+nLoc+'件→'+merged.length+'件'+(F0!==fetch?'(GitHub)':''));}catch(e){}
+    try{nmDbg('対戦記録の同期: '+fileKey+' 同期先に'+nRem+'件・この端末'+nLoc+'件→'+merged.length+'件'+(F0!==fetch?'(GitHub)':(nmFbAll()?'(Firebase)':'')));}catch(e){}
     return F0('https://api.github.com/gists/'+id,{
       method:'PATCH',
       headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
