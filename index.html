@@ -14709,7 +14709,7 @@ function FJUDGE_IMPL(){
     if(hasMg&&fst.afphMgMoved!==false)_fMissing.push({id:'fireMgMovedSec',label:'MMG/HMGのMPh(移動フェイズ)移動有無を確認してください'}); // MMG/HMG移動確認が未完了/「移動した」の場合は判定不可（ルール3.5）
     // 2026-08追加(ダルマ指示「射撃資格：このPFPhに射撃を行なっていないユニット/SWのみAFPh
     // に射撃可をボタン選択で確認する」): PFPh射撃資格の確認が未完了/「行った」の場合は判定不可。
-    if(fst.afphPfphFired!==false)_fMissing.push({id:'firePfphFiredSec',label:'このPFPh(準備射撃フェイズ)に射撃を行なったかどうかを確認してください'});
+    if(fst.afphPfphFired!==false)_fMissing.push({id:'firePfphFiredSec',label:fst.afphPfphFired===true?'この部隊はPFPh(準備射撃)で撃ったので、AFPh(前進射撃)では撃てません(3.5)':'このPFPh(準備射撃フェイズ)に射撃を行なったかどうかを確認してください'});
   }
   if(fst.grps.some(function(g){return isFTGroup(g,mFT)&&g.elite==null;}))_fMissing.push({id:'ftEliteSelect',label:'FTを使用するユニットがエリートかどうかを選択してください'}); // ルール4.2：X#が10/8のどちらか未確定のまま判定不可
   // 2026-08追加(ダルマ指示「FT DRM注記・最終射撃(Final Fire)は未選択時はポップアップ確認
@@ -38205,7 +38205,7 @@ function nmMfMissing(){var m=S.missingModal;if(!m||!m.items||!m.items.length)ret
   var o=document.getElementById('nmMfMiss');if(o)o.remove();o=document.createElement('div');o.id='nmMfMiss';o.style.cssText='position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px';o.onclick=function(){o.remove();};
   o.innerHTML='<div style="width:min(92vw,420px);background:#0b1018;border:1px solid #ff6655;border-radius:10px;padding:14px;color:#e8eef4;font:14px/1.6 AppFont,AppJP,monospace" onclick="event.stopPropagation()"><div style="font-weight:900;color:#ff8070;margin-bottom:8px">'+T('判定できません')+'</div>'+L.map(function(t){return '<div style="margin:4px 0">・'+t+'</div>';}).join('')+'<button class="b sm" style="margin:12px 0 0;width:100%;height:40px" onclick="document.getElementById(\'nmMfMiss\').remove()">'+T('閉じる')+'</button></div>';
   document.body.appendChild(o);return true;} /* v787(バグ修正 ダルマ報告「判定できない」): 未選択などで判定が止まった時の警告が判定パネルの裏に隠れていた。理由を最前面に出す */
-function nmMfIjFix(f){try{if(document.getElementById('nmIj')){if(f.afphPfphFired==null)f.afphPfphFired=false;if(f.afphMgMoved==null)f.afphMgMoved=false;
+function nmMfIjFix(f){try{if(document.getElementById('nmIj')||(window.NM_AFPHFIX!==false&&NM_MF)){ /* v1884(ダルマのログ: 地図の射撃パネルで前進射→判定できません「PFPhに射撃を行なったか確認」): スポット判定(nmIj)が開いていない地図の射撃でも、地図の印から自動で決める。NM_AFPHFIX=false で従来 */if(f.afphPfphFired==null)f.afphPfphFired=false;if(f.afphMgMoved==null)f.afphMgMoved=false;
   /* v801(ダルマ「修正実施」): 地図の印から自動で決める。前進射撃=準備射撃で撃った印があれば撃てない・MMG/HMGを持つ編成が移動していればMG移動、防御射撃=臨機射撃で撃った印があれば最終射撃(First Fire状態) */
   var M=NM_MF,eh=nmMfFirerEh(),st=(eh&&eh.st)||{},hasMg=M&&M.slot?(nmGeList(M.slot).sw||[]).some(function(u){return /^(mmg|hmg)/.test(nmGeSwBase(u).id);}):false;
   var full=false;try{full=nmModeNow()==='online';}catch(e){}if(!full){f.afphPfphFired=false;f.afphMgMoved=false;f.exFire=false;return;} /* v804(プレイ前確認): ライト版は射撃済・移動の状態をリアルの盤面で管理するので、地図の印では止めない(撃てる・未移動として判定) */
