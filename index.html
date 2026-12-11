@@ -38890,6 +38890,7 @@ function nmMcSection(it,n,te,r,key,reopen,opt){ /* 射撃の結果(IFT)rの士�
     var st=nmStOf(te),sd=(nmSideList('f').indexOf(te)>=0)?'f':'e';
     it.push({row:1,ic:'sel',t:'目標の状態',btns:[[(st.brk?'✓':'')+'混乱',"nmMcPlainTog("+n+",'"+sd+"','brk','"+reopen+"')"],[(st.pin?'✓':'')+'PIN',"nmMcPlainTog("+n+",'"+sd+"','pin','"+reopen+"')"]]});return;}
   var d=nmGeList(te.grp),items=d.items||[],ld=nmMcLdrDrm(items,M.res);
+  if(window.NM_WIPE!==false&&!items.filter(function(x){return x.kind==='mmc'||x.kind==='smc';}).length){it.push({ic:'x',t:'<span style="color:#ff6060;font-weight:900;font-size:16px">💀 '+nmGrpLbl(te.grp)+'は全滅しています</span>',sub:'全員除去済み。士気チェックはありません'});return;}
   it.push({ic:'sel',t:'士気チェック: '+(P.k==='PTC'?'PTC(ピン判定)':(window.NM_NMC===false?'MC'+(P.drm?'(DRM'+sg(P.drm)+')':''):(P.drm>0?P.drm+'MC':P.drm?'MC(DRM'+sg(P.drm)+')':'NMC'))/* sample-nmc(ダルマ「1MC 2MC 3MCで表示する」) */)+'　'+nmGrpLbl(te.grp),sub:(P.cas?'損耗1(先に1ユニットを損耗させる)。':'')+(P.kia?'最低'+P.kia+'ユニット除去・残り全員混乱(✕で除去、混乱で印)。':'')+'指揮官が先。合格した指揮官の修正'+(ld?sg(ld):'')+'を分隊に加える'});
   if(P.cas&&!M.casDone&&items.length){it.push({row:1,ic:'x',t:'損耗1',sub:'損耗させるユニットを選びます。ランダム=アプリが1つ選ぶ / ユニット名=自分で指定',btns:(M.casMan?[['← 自動に戻す',"NM_MC.casMan=0;"+reopen+"("+n+")"]].concat(items.map(function(x,i){return [x.label,"nmMcCas("+n+",'"+te.grp+"',"+i+",'"+reopen+"')"];})):[['🎲 自動(無作為)',"nmMcCas("+n+",'"+te.grp+"',-1,'"+reopen+"')"],['✋ 自分で選ぶ',"NM_MC.casMan=1;"+reopen+"("+n+")"]])});} /* v426 / v1083: 自動と自分で選ぶを分ける */
   if(M.casDone)it.push({ic:'x',t:'<span style="color:#ff6060">損耗: '+M.casDone+'</span>'});
@@ -39424,8 +39425,27 @@ function nmBkLoad(k){try{return JSON.parse(localStorage.getItem(k)||'null');}cat
 /* v1855(ダルマ報告「R1のユニットカウンターが消えた バージョンアップ後などでよく同じことが発生する」→修正実施): 地図のマーカーが指す自分の編成(savedGroups)の中身が空・無くなっていたら、
    地図のバックアップ(aslsk_map_backup、受信前・引き継ぎ前などに地図と編成を保存している)の新しい順に、その編成の中身が入っている版を探して戻す。原因の特定のため、空のマーカーを見つけたら毎回ログに残す。
    相手の編成(相手〜)は同期で入れ替わるので戻さない(ログだけ)。NM_EMPTYGRP=false で何もしない */
+/* v1865(ダルマ「相手が全滅していてもよくわからない」): 部隊の歩兵(MMC・SMC)が全員いなくなったら「💀 全滅」の窓を出し、マーカーを外す/残すを選ぶ。
+   マーカーに wiped を付け、空の部隊マーカーの復元(nmEmptyGrpFix)の対象から外す(除去したユニットを戻さない)。士気チェックの欄にも「全滅しています」。NM_WIPE=false で従来 */
+var NM_WIPE_N={},NM_WIPE_T=0;
+function nmWipeCnt(slot){try{return (nmGeList(slot).items||[]).filter(function(x){return x.kind==='mmc'||x.kind==='smc';}).length;}catch(e){return -1;}}
+function nmWipeScan(){if(window.NM_WIPE===false)return;var sc=S.scen&&S.scen.sel;if(!sc)return;var hit=[];
+  ['f','e'].forEach(function(sd){(nmSideList(sd)||[]).forEach(function(e){if(!e||!e.grp||e.veh||e.gun||e.grp==='_T')return;try{if(nmOppTmp(e))return;}catch(x){}var k=sc+'|'+e.grp,c=nmWipeCnt(e.grp);if(c<0)return;var p=NM_WIPE_N[k];NM_WIPE_N[k]=c;if(c===0&&p>0&&!e.wiped){e.wiped=Date.now();hit.push({sd:sd,e:e});}});});
+  if(hit.length){try{saveState();}catch(x){}nmWipeAsk(hit);}}
+function nmWipeLater(){if(window.NM_WIPE===false)return;clearTimeout(NM_WIPE_T);NM_WIPE_T=setTimeout(function(){try{nmWipeScan();}catch(e){console.log('wipe',e);}},400);}
+function nmWipeAsk(hit){var o=document.getElementById('nmWipe');if(o)o.remove();o=document.createElement('div');o.id='nmWipe';o.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#000a;display:flex;align-items:center;justify-content:center';
+  var nm=hit.map(function(h){var L=(NM_SIDE_LBL&&NM_SIDE_LBL[h.sd])||{};var hx='';try{hx=btHexName(h.e.boardId,h.e.col,h.e.row);}catch(x){}return '<div style="font-size:20px;font-weight:900;color:#fff;margin:4px 0">'+nmGrpLbl(h.e.grp)+' <span style="font-size:13px;color:#9fb2c8">'+(L.nm||'')+' @'+hx+'</span></div>';}).join('');
+  window.__nmWipeHit=hit;try{nmDbg('全滅: '+hit.map(function(h){return nmGrpLbl(h.e.grp);}).join('・'));}catch(x){}
+  o.innerHTML='<div style="width:min(460px,92vw);background:linear-gradient(#3a0d0d,#1b1012);border:2px solid #ff5050;border-radius:16px;padding:18px 18px 14px;text-align:center;box-shadow:0 10px 40px #000c">'
+   +'<div style="font-size:40px;line-height:1">💀</div><div style="font-size:30px;font-weight:900;color:#ff6060;letter-spacing:.2em;margin:4px 0 6px">全滅</div>'+nm
+   +'<div style="font-size:13px;color:#d8c8c8;margin:6px 0 12px">部隊の全員が除去されました。持っていた武器は「回収待ち」でヘクスに残ります。</div>'
+   +'<div style="display:flex;gap:8px;justify-content:center"><button class="b" style="flex:1;height:46px;background:#c83030;color:#fff;font-weight:900;border-color:#ff7070" onclick="nmWipeRm()">マーカーを地図から外す</button><button class="b" style="flex:1;height:46px" onclick="document.getElementById(\'nmWipe\').remove()">このまま残す</button></div></div>';
+  document.body.appendChild(o);}
+function nmWipeRm(){var hit=window.__nmWipeHit||[];try{nmBkSnap('全滅のマーカーを外す');}catch(e){}hit.forEach(function(h){var L=nmSideList(h.sd),i=L.indexOf(h.e);if(i>=0)L.splice(i,1);});try{saveState();}catch(e){}var o=document.getElementById('nmWipe');if(o)o.remove();try{Draw();}catch(e){}btToast('全滅した部隊のマーカーを外しました(「マップを元に戻す」で戻せます)');}
+(function(){['nmGeSync','nmStSave','FgRemovePickItem','nmGeDelCore'].forEach(function(f){var o=window[f];if(typeof o!=='function')return;window[f]=function(){var r=o.apply(this,arguments);try{nmWipeLater();}catch(e){}return r;};});
+  setTimeout(function(){try{var sc=S.scen&&S.scen.sel;['f','e'].forEach(function(sd){(nmSideList(sd)||[]).forEach(function(e){if(e&&e.grp&&!e.veh&&!e.gun)NM_WIPE_N[sc+'|'+e.grp]=nmWipeCnt(e.grp);});});}catch(e){}},3000);})();
 function nmEmptyGrpFix(why){if(window.NM_EMPTYGRP===false)return 0;var sc=S.scen&&S.scen.sel;if(!sc||!S_LOS)return 0;var fixed=0;
-  try{var G=(S.savedGroups&&S.savedGroups[sc])||{},bad=[];['f','e'].forEach(function(sd){(nmSideList(sd)||[]).forEach(function(e){if(!e||!e.grp||e.veh||e.gun||e.grp==='_T'||nmOppTmp(e))return;var it=[];try{it=nmGeList(e.grp).items||[];}catch(x){}if(!it.length)bad.push({sd:sd,e:e});});});
+  try{var G=(S.savedGroups&&S.savedGroups[sc])||{},bad=[];['f','e'].forEach(function(sd){(nmSideList(sd)||[]).forEach(function(e){if(!e||!e.grp||e.veh||e.gun||e.grp==='_T'||nmOppTmp(e)||e.wiped)return;var it=[];try{it=nmGeList(e.grp).items||[];}catch(x){}if(!it.length)bad.push({sd:sd,e:e});});});
     if(!bad.length)return 0;var L=(nmBkLoad(NM_BK_KEY)||[]).filter(function(b){return b&&b.scen===sc&&b.map&&b.map.groups;});
     var hx=function(e){try{return btHexName(e.boardId,e.col,e.row);}catch(x){return e.boardId+e.col+','+e.row;}};
     bad.forEach(function(o){var k=o.e.grp,opp=/^相手/.test(k),msg='空の部隊マーカー('+(why||'')+'): '+hx(o.e)+' '+(o.sd==='f'?'自軍':'敵軍')+' 編成'+k+' / 編成のキー '+Object.keys(G).map(function(q){return q+(((G[q]||{}).pickerItems||[]).length)+'('+((G[q]||{}).pickerNat||'-')+')';}).join(' ');
@@ -40354,12 +40374,15 @@ function nmRepoPut(path,b64,msg,needSha){var F=(typeof NM_FB_FETCH0==='function'
   return g.then(function(j){var b={message:msg,content:b64,branch:NM_REPO_BR};if(j&&j.sha)b.sha=j.sha;return F(u,{method:'PUT',headers:H,body:JSON.stringify(b)});}).then(function(r){if(r.ok)return true;var e=new Error('書き込み '+r.status);e.st=r.status;throw e;});}
 function nmRepoAskTok(st){var t=null;try{t=prompt('このトークンではリポジトリに書き込めません('+st+')。\nGitHub の Fine-grained token(対象: aslsk_3-exp1・権限: Contents を Read and write)を貼り付けてください','');}catch(e){}if(t&&t.trim()){try{localStorage.setItem('aslsk_repo_token',t.trim());}catch(e){}return true;}return false;}
 function nmRepoDo(fn,label){return fn().catch(function(e){if(e.st===401||e.st===403||e.st===404){if(nmRepoAskTok(e.st))return fn();}throw e;}).catch(function(e){btToast(label+'に失敗しました: '+e.message);try{nmDbg(label+'に失敗: '+e.message);}catch(x){}throw e;});}
-function nmDbgRepo(){var rl=nmRepoRole(),nm='log_'+rl+'.txt';btToast('Claude に送っています…');
-  nmRepoDo(function(){return nmRepoPut(nm,nmB64U(nmDbgText()),'log '+rl+' '+new Date().toISOString(),true);},'ログの送信').then(function(){try{nmDbg('システムログを Claude に送った: '+nm+'('+NM_DBG.buf.length+'件)');}catch(e){}btToast('Claude に送りました('+nm+')。「ログ送った」と伝えてください');}).catch(function(){});}
-function nmShotPick(){var i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);i.onchange=function(){var fs=[].slice.call(i.files||[]);i.remove();if(fs.length)nmShotSend(fs);};i.click();}
+/* v1865(ダルマ「コメントをつけて送ることはできる？」): 送る前にコメントを聞く(空でもよい)。ログは先頭に、スクショは shots/<時刻>_<端末>.txt に書く */
+function nmRepoAskCmt(what){var c='';try{c=prompt(what+'に付けるコメント(なくてもOK)','')||'';}catch(e){}return c===null?null:String(c).trim();}
+function nmDbgRepo(){var rl=nmRepoRole(),nm='log_'+rl+'.txt',cm=nmRepoAskCmt('ログ');var tx=(cm?'===== コメント: '+cm+' =====\n':'')+nmDbgText();btToast('Claude に送っています…');if(cm){try{nmDbg('ログのコメント: '+cm);}catch(e){}}
+  nmRepoDo(function(){return nmRepoPut(nm,nmB64U(tx),'log '+rl+' '+new Date().toISOString(),true);},'ログの送信').then(function(){try{nmDbg('システムログを Claude に送った: '+nm+'('+NM_DBG.buf.length+'件)');}catch(e){}btToast('Claude に送りました('+nm+')。「ログ送った」と伝えてください');}).catch(function(){});}
+function nmShotPick(){window.__nmShotCmt=nmRepoAskCmt('スクリーンショット');var i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);i.onchange=function(){var fs=[].slice.call(i.files||[]);i.remove();if(fs.length)nmShotSend(fs);};i.click();}
 function nmShotJpg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var M=1800,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82).split(',')[1]);};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('画像を読めません'));};im.src=u;});}
 function nmShotSend(fs){var rl=nmRepoRole(),d=new Date(),p2=function(v){return String(v).padStart(2,'0');},st=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'_'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds()),ok=[],k=0;
-  var next=function(){if(k>=fs.length){try{nmDbg('スクリーンショットを Claude に送った: '+ok.join('・'));}catch(e){}btToast('スクリーンショット '+ok.length+'枚を Claude に送りました。「スクショ送った」と伝えてください');return;}
+  var cm=window.__nmShotCmt||'';window.__nmShotCmt='';
+  var next=function(){if(k>=fs.length){if(cm&&ok.length){nmRepoPut('shots/'+st+'_'+rl+'.txt',nmB64U(cm+'\n('+ok.join(', ')+')\n'),'shot comment '+rl+' '+st,false).catch(function(){});}try{nmDbg('スクリーンショットを Claude に送った: '+ok.join('・')+(cm?' / コメント: '+cm:''));}catch(e){}btToast('スクリーンショット '+ok.length+'枚を Claude に送りました。「スクショ送った」と伝えてください');return;}
     var f=fs[k],no=++k,nm='shots/'+st+'_'+rl+'_'+no+'.jpg';btToast('スクリーンショットを送っています… '+no+'/'+fs.length);
     nmShotJpg(f).then(function(b){return nmRepoDo(function(){return nmRepoPut(nm,b,'shot '+rl+' '+st+' '+no,false);},'スクリーンショットの送信');}).then(function(){ok.push(nm.replace('shots/',''));next();}).catch(function(){});};next();}
 function nmDbgOpen(){var o=document.getElementById('nmDbg');if(o)o.remove();var v=document.createElement('div');v.id='nmDbg';v.setAttribute('style','position:fixed;inset:0;z-index:99990;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');
