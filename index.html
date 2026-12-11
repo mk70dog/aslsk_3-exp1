@@ -57797,10 +57797,25 @@ function GIST_SYNC(silent){
     Draw();
   });
 }
-function renderScenGistBlock(){
-  var show=!!S.scen.showGist;
+/* v1867(ダルマ「設定がgithubのまま」): Firebase同期がONなら「同期設定(Firebase)」に。GitHub のトークン・Gist ID は「GitHub の設定(予備・Claudeに送る用)」に畳む。NM_FBALL=false で従来 */
+function renderScenGistBlock(){if(typeof nmFbAll==='function'&&nmFbAll())return renderScenFbBlock();return renderScenGistBlock0();}
+function renderScenFbBlock(){var show=!!S.scen.showGist,gh=!!S.scen.showGh,rm=String(nmFbGet('room')||'');
+  var h='<div style="margin-top:8px"><button class="tb-reset" style="width:100%;height:28px;font-size:12px" onclick="SREC_TOGGLE_GIST()">'+(show?'▲':'▼')+' '+T('同期設定(Firebase)')+'</button>';
+  if(show){h+='<div style="background:#000000;border:1px solid #2f6b4a;border-radius:3px;padding:8px 9px;margin-top:5px">';
+    h+='<div style="font-size:13px;color:#7fe0a8;font-weight:800;margin-bottom:4px">✓ '+T('Firebase で同期しています')+'</div>';
+    h+='<div style="font-size:12px;color:#9fb2c8;margin-bottom:6px">'+T('対戦記録・セーブ・マップを同じルームの相手と共有します。相手のiPadも Firebase ON にしてください。')+(rm?'<br>'+T('ルーム鍵')+': '+rm.slice(0,4)+'••••'+rm.slice(-2):'')+'</div>';
+    h+='<button class="judg3d grn" style="width:100%;height:28px;font-size:12px;margin-top:2px" onclick="GIST_SYNC(false)">'+T('今すぐ同期')+'</button>';
+    h+='<button class="tb-reset" style="width:100%;height:30px;font-size:11px;margin-top:6px" onclick="nmTvClose&&nmTvClose();nmFbOpen()">'+T('Firebase の設定を開く')+'</button>';
+    var st=S.scen.gistSyncStatus==='syncing'?T('同期中…'):(S.scen.gistLastSync?T('最終同期')+': '+new Date(S.scen.gistLastSync).toLocaleString():'');
+    if(st)h+='<div style="font-size:12px;color:#556677;margin-top:5px">'+st+'</div>';
+    h+='<button class="tb-reset" style="width:100%;height:26px;font-size:11px;margin-top:8px;color:#8899aa" onclick="S.scen.showGh=!S.scen.showGh;Draw()">'+(gh?'▲':'▼')+' '+T('GitHub の設定(予備・Claudeに送る用)')+'</button>';
+    if(gh){var b=renderScenGistBlock0(1);h+=b;}
+    h+='</div>';}
+  return h+'</div>';}
+function renderScenGistBlock0(inner){
+  var show=inner?true:!!S.scen.showGist;
   var h='<div style="margin-top:8px">';
-  h+='<button class="tb-reset" style="width:100%;height:28px;font-size:12px" onclick="SREC_TOGGLE_GIST()">'+(show?'▲':'▼')+' '+T('GitHub Gist 同期設定')+'</button>';
+  if(!inner)h+='<button class="tb-reset" style="width:100%;height:28px;font-size:12px" onclick="SREC_TOGGLE_GIST()">'+(show?'▲':'▼')+' '+T('GitHub Gist 同期設定')+'</button>';
   if(show){
     h+='<div style="background:#000000;border:1px solid #404040;border-radius:3px;padding:8px 9px;margin-top:5px">';
     h+='<div style="font-size:12px;color:#556677;margin-bottom:6px">'+T('対戦相手と同じGist IDを設定すると、記録を自動で共有できます')+'</div>';
