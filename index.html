@@ -40379,9 +40379,30 @@ function nmRepoAskTok(st){var t=null;try{t=prompt('このトークンではリ�
 function nmRepoDo(fn,label){return fn().catch(function(e){if(e.st===401||e.st===403||e.st===404){if(nmRepoAskTok(e.st))return fn();}throw e;}).catch(function(e){btToast(label+'に失敗しました: '+e.message);try{nmDbg(label+'に失敗: '+e.message);}catch(x){}throw e;});}
 /* v1865(ダルマ「コメントをつけて送ることはできる？」): 送る前にコメントを聞く(空でもよい)。ログは先頭に、スクショは shots/<時刻>_<端末>.txt に書く */
 function nmRepoAskCmt(what){var c='';try{c=prompt(what+'に付けるコメント(なくてもOK)','')||'';}catch(e){}return c===null?null:String(c).trim();}
-function nmDbgRepo(){var rl=nmRepoRole(),nm='log_'+rl+'.txt',cm=nmRepoAskCmt('ログ');var tx=(cm?'===== コメント: '+cm+' =====\n':'')+nmDbgText();btToast('Claude に送っています…');if(cm){try{nmDbg('ログのコメント: '+cm);}catch(e){}}
+/* sample-cmtbox(ダルマ「ログ スクショのコメント入力を大きくする サンプル3」): prompt の代わりにアプリの窓。NM_CMTST='a'(中央の大きい窓)/'b'(下から出る広い窓+よく使う言葉)/'c'(スクショは先に選んで画像を見ながら書く)、false で従来の prompt */
+function nmCmtSt(){var v=window.NM_CMTST;return v===undefined?'a':v;}
+function nmCmtBox(what,cb,opt){opt=opt||{};var st=nmCmtSt();if(!st){cb(nmRepoAskCmt(what));return;}var o=document.getElementById('nmCmt');if(o)o.remove();o=document.createElement('div');o.id='nmCmt';
+  var bottom=st==='b',W=bottom?'min(980px,100vw)':'min(720px,94vw)';
+  o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:#000b;display:flex;justify-content:center;align-items:'+(bottom?'flex-end':'center');
+  var chips=bottom?['表示がおかしい','動きがおかしい','止まった・重い','ここを直したい','質問'].map(function(t){return '<button class="b sm" style="margin:0;height:34px" onclick="var ta=document.getElementById(\'nmCmtTa\');ta.value=(ta.value?ta.value+\' \':\'\')+\''+t+'\';ta.focus()">'+t+'</button>';}).join(''):'';
+  var th=(opt.files||[]).slice(0,6).map(function(f){var u='';try{u=URL.createObjectURL(f);}catch(e){}return '<img src="'+u+'" style="height:110px;max-width:180px;object-fit:contain;border:1px solid #445;border-radius:6px;background:#000">';}).join('');
+  o.innerHTML='<div style="width:'+W+';background:#151b24;border:2px solid #8a6a20;border-radius:'+(bottom?'16px 16px 0 0':'16px')+';padding:14px 16px 16px;box-shadow:0 10px 40px #000c" onclick="event.stopPropagation()">'
+   +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="flex:1;font-size:20px;color:#ffd060">'+(what==='ログ'?'🤖 ':'📷 ')+what+'を Claude に送る</b><button class="b sm" style="margin:0;height:36px" onclick="document.getElementById(\'nmCmt\').remove()">やめる</button></div>'
+   +(th?'<div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:8px">'+th+'</div><div style="font-size:12px;color:#9fb2c8;margin:-4px 0 6px">'+opt.files.length+'枚</div>':'')
+   +'<div style="font-size:14px;color:#cfd8e3;margin-bottom:6px">コメント(どこで・何が起きたか。なくてもOK)</div>'
+   +'<textarea id="nmCmtTa" rows="'+(bottom?4:6)+'" style="width:100%;box-sizing:border-box;font-size:20px;line-height:1.5;padding:10px 12px;background:#0b0e13;color:#fff;border:1.5px solid #556;border-radius:10px;resize:vertical" placeholder="例: S29 で部隊Aを全滅させた後、ROFでまた撃てた"></textarea>'
+   +(chips?'<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+chips+'</div>':'')
+   +'<div style="display:flex;gap:8px;margin-top:12px"><button class="b" id="nmCmtGo" style="flex:2;height:52px;font-size:18px;background:#c8a032;color:#1a1204;font-weight:900;border-color:#ffd060">送る</button><button class="b" id="nmCmtNo" style="flex:1;height:52px;font-size:15px">コメントなしで送る</button></div></div>';
+  o.onclick=function(){};document.body.appendChild(o);
+  var go=function(v){o.remove();cb(v);};document.getElementById('nmCmtGo').onclick=function(){go(String(document.getElementById('nmCmtTa').value||'').trim());};document.getElementById('nmCmtNo').onclick=function(){go('');};
+  setTimeout(function(){try{document.getElementById('nmCmtTa').focus();}catch(e){}},80);}
+function nmDbgRepo(){nmCmtBox('ログ',function(cm){if(cm===null)return;nmDbgRepoGo(cm);});}
+function nmDbgRepoGo(cm){var rl=nmRepoRole(),nm='log_'+rl+'.txt';var tx=(cm?'===== コメント: '+cm+' =====\n':'')+nmDbgText();btToast('Claude に送っています…');if(cm){try{nmDbg('ログのコメント: '+cm);}catch(e){}}
   nmRepoDo(function(){return nmRepoPut(nm,nmB64U(tx),'log '+rl+' '+new Date().toISOString(),true);},'ログの送信').then(function(){try{nmDbg('システムログを Claude に送った: '+nm+'('+NM_DBG.buf.length+'件)');}catch(e){}btToast('Claude に送りました('+nm+')。「ログ送った」と伝えてください');}).catch(function(){});}
-function nmShotPick(){window.__nmShotCmt=nmRepoAskCmt('スクリーンショット');var i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);i.onchange=function(){var fs=[].slice.call(i.files||[]);i.remove();if(fs.length)nmShotSend(fs);};i.click();}
+function nmShotFiles(cb){var i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.style.display='none';document.body.appendChild(i);i.onchange=function(){var fs=[].slice.call(i.files||[]);i.remove();if(fs.length)cb(fs);};i.click();}
+function nmShotPick(){var st=nmCmtSt();if(!st){window.__nmShotCmt=nmRepoAskCmt('スクリーンショット');nmShotFiles(nmShotSend);return;}
+  if(st==='c'){nmShotFiles(function(fs){nmCmtBox('スクリーンショット',function(cm){if(cm===null)return;window.__nmShotCmt=cm;nmShotSend(fs);},{files:fs});});return;}
+  nmCmtBox('スクリーンショット',function(cm){if(cm===null)return;window.__nmShotCmt=cm;nmShotFiles(nmShotSend);});}
 function nmShotJpg(f){return new Promise(function(res,rej){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var M=1800,w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,M/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82).split(',')[1]);};im.onerror=function(){URL.revokeObjectURL(u);rej(new Error('画像を読めません'));};im.src=u;});}
 function nmShotSend(fs){var rl=nmRepoRole(),d=new Date(),p2=function(v){return String(v).padStart(2,'0');},st=d.getFullYear()+p2(d.getMonth()+1)+p2(d.getDate())+'_'+p2(d.getHours())+p2(d.getMinutes())+p2(d.getSeconds()),ok=[],k=0;
   var cm=window.__nmShotCmt||'';window.__nmShotCmt='';
