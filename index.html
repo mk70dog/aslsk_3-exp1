@@ -47224,6 +47224,9 @@ function nmGrpItems(slot){ /* 表示する順: 指揮官→分隊(火力の高�
   return it.map(function(x){return {nat:x.nat||d.pickerNat,label:x.label,kind:x.kind};});
 }
 var NM_GRP_SW_STACK=true; /* v402: 地図の編成カウンターの重なりに支援火器も含める(true)/含めない(false) */
+/* sample-stkn(ダルマ「地図のユニットのカウンターが3枚で表示しているが実際は指揮官＋分隊3で4枚」): 地図の部隊の重なりの枚数を、部隊のユニットの数(指揮官・分隊・半分隊)と同じにする(SWは数えない)。多い時はずらしを小さく。NM_STKN=0 で従来(SWも含めて最大3枚) */
+function nmGrpStkSrcs(slot){if(window.NM_STKN===0)return nmGrpSrcs(slot).slice(0,3);var a=nmGrpSrcs(slot,1)||[];return a.slice(0,8);}
+function nmGrpStkOff(k){return k<=3?5:k<=5?4:3;}
 function nmGrpSrcs(slot,noSw){var a=nmGrpItems(slot).map(function(x){return nmVaslSrc('u:'+x.nat+'|'+x.label);}).filter(Boolean);
   if(NM_GRP_SW_STACK&&!noSw){var d=nmGrpData(slot);((d&&d.sw)||[]).forEach(function(uid){var src=nmVaslSrc('u:SW|'+nmGeSwBase(uid).id);if(src)a.push(src);});}return a;}
 function nmGrpText(slot){var it=nmGrpItems(slot),m={},o=[];it.forEach(function(x){var k=x.label.replace(/\[.*$/,'');if(!m[k]){m[k]=0;o.push(k);}m[k]++;});var d=nmGrpData(slot);((d&&d.sw)||[]).forEach(function(uid){var b=nmGeSwBase(uid),t=SWT.filter(function(w){return w.id===b.id;})[0],k=t?swLblT(t.lbl).replace(/\s*\(.*$/,''):b.id;if(!m[k]){m[k]=0;o.push(k);}m[k]++;});return o.map(function(k){return k+(m[k]>1?'×'+m[k]:'');}).join(' ');}
@@ -47275,9 +47278,9 @@ function nmGrpFP(slot){var d=nmGeList(slot),its=d.items||[],fp=0,ok={};its.forEa
 function nmGrpFpBadge(d,S0,slot){var fp=nmGrpFP(slot);if(!fp)return '';var t=String(fp),w=14+t.length*7,x=d.x-S0/2-6,y=d.y-S0/2-9;
   return '<rect x="'+(x+1)+'" y="'+(y+2)+'" width="'+w+'" height="16" rx="8" fill="#000" opacity=".45"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="16" rx="8" fill="#8b1e1e" stroke="#f2ead0" stroke-width="1.3"/><text x="'+(x+w/2)+'" y="'+(y+12)+'" text-anchor="middle" font-size="11" font-weight="900" fill="#fff" font-family="AppFont,AppJP,monospace">'+t+'</text>';}
 function nmGrpSVG(eh,d,sd){
-  var srcs=nmGrpSrcs(eh.grp),S0=46,h='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">',k=Math.min(3,srcs.length);
+  var srcs=nmGrpStkSrcs(eh.grp),S0=46,h='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">',k=srcs.length;
   if(!k)return nmPlainMarkSVG(sd||'f',d,eh);
-  for(var i=k-1;i>=0;i--){var o=i*5;h+='<rect x="'+(d.x-S0/2+o+1.5)+'" y="'+(d.y-S0/2-o+2)+'" width="'+S0+'" height="'+S0+'" rx="3" fill="#000" opacity=".35"/><image href="'+srcs[i]+'" x="'+(d.x-S0/2+o)+'" y="'+(d.y-S0/2-o)+'" width="'+S0+'" height="'+S0+'"/>';}
+  for(var i=k-1;i>=0;i--){var o=i*nmGrpStkOff(k);h+='<rect x="'+(d.x-S0/2+o+1.5)+'" y="'+(d.y-S0/2-o+2)+'" width="'+S0+'" height="'+S0+'" rx="3" fill="#000" opacity=".35"/><image href="'+srcs[i]+'" x="'+(d.x-S0/2+o)+'" y="'+(d.y-S0/2-o)+'" width="'+S0+'" height="'+S0+'"/>';}
   h+=nmGrpBadge(d,S0,eh.grp,0); /* v1434(ダルマ指示「編成マークの横の +1 +3 は消去」): 表示しきれない枚数の「+N」を出さない */h+=nmGrpFpBadge(d,S0,eh.grp); /* v436 */
   return h+'</g>';
 }
@@ -50031,8 +50034,8 @@ function nmSelHiSVG(dl){var k=(window.NM_SELHI===undefined)?2:window.NM_SELHI; /
   var g=losColRowToGlobalCanon(eh.boardId,eh.col,eh.row);if(!g)return '';var c=losCanonicalToDisplay(g.x,g.y,dl),d={x:c.x,y:c.y};
   if(sd==='f'){if(nmUnitAt(eh,'e'))d={x:d.x-8,y:d.y-8};}else{if(nmUnitAt(eh,'f'))d={x:d.x+8,y:d.y+8};}
   var so=nmStackOff(eh,sd);d={x:d.x+so.dx,y:d.y+so.dy};
-  var isG=!!(eh.grp&&!eh.veh&&!eh.gun),kk=1;try{if(isG)kk=Math.max(1,Math.min(3,nmGrpSrcs(eh.grp).length));}catch(e){}
-  var S0=isG?46:50,ex=(kk-1)*5,x0=d.x-S0/2-4,y0=d.y-S0/2-ex-4,w=S0+ex+8,hh=S0+ex+8,Y='#ffd040',h='';
+  var isG=!!(eh.grp&&!eh.veh&&!eh.gun),kk=1;try{if(isG)kk=Math.max(1,nmGrpStkSrcs(eh.grp).length);}catch(e){}
+  var S0=isG?46:50,ex=(kk-1)*(isG?nmGrpStkOff(kk):5),x0=d.x-S0/2-4,y0=d.y-S0/2-ex-4,w=S0+ex+8,hh=S0+ex+8,Y='#ffd040',h='';
   var R='<g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')">',E='</g>';
   var rc=function(sw,col,op,extra){return '<rect x="'+x0+'" y="'+y0+'" width="'+w+'" height="'+hh+'" rx="7" fill="none" stroke="'+col+'" stroke-width="'+sw+'"'+(op!=null?' opacity="'+op+'"':'')+'>'+(extra||'')+'</rect>';};
   var redraw=function(){try{return isG?nmGrpSVG(eh,d,sd):nmEnemyVehSVG(eh,d,eh.veh?nmVaslSrc(eh.veh):(eh.gun?nmVaslSrc(eh.gun):null),sd==='f'?'#33aaff':undefined);}catch(e){return '';}};
