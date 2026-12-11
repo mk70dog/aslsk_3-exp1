@@ -27,7 +27,7 @@ const name='assets_'+crypto.createHash('sha1').update(js).digest('hex').slice(0,
 fs.writeFileSync(P(name),js);
 const tag='<script src="'+name+'"></script>\n';
 if(tm)s=s.replace(tagRe,tag);else{const i=s.indexOf('<script');s=s.slice(0,i)+tag+s.slice(i);}
-s=s.replace(/var NM_ASSET_NAME='[^']*';/,"var NM_ASSET_NAME='"+name+"';"); // v1874: 読み込み画面(%)が使う名前
+s=s.replace(/var NM_ASSET_NAME='[^']*',NM_ASSET_BYTES=\d+;/,"var NM_ASSET_NAME='"+name+"',NM_ASSET_BYTES="+Buffer.byteLength(js)+";"); // v1874: 読み込み画面(%)が使う名前
 fs.writeFileSync(P('index.html'),s);
 let w=fs.readFileSync(P('sw.js'),'utf8');w=w.replace(/var ASSET='[^']*';/,"var ASSET='./"+name+"';");fs.writeFileSync(P('sw.js'),w);
 if(cur&&cur!==name){try{fs.unlinkSync(P(cur));}catch(e){}}

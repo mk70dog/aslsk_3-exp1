@@ -21,6 +21,6 @@ am=re.search(r'<script src="(assets_[0-9a-f]{10}\.js)"></script>',open(p('index.
 if am:
   assert os.path.exists(p(am.group(1))),'assets ファイルがない: '+am.group(1)
   assert "var ASSET='./%s';"%am.group(1) in open(p('sw.js'),encoding='utf-8').read(),'sw.js の ASSET が index.html と違う'
-  assert "var NM_ASSET_NAME='%s';"%am.group(1) in open(p('index.html'),encoding='utf-8').read(),'index.html の NM_ASSET_NAME が assets と違う'
+  assert "var NM_ASSET_NAME='%s',NM_ASSET_BYTES=%d;"%(am.group(1),os.path.getsize(p(am.group(1)))) in open(p('index.html'),encoding='utf-8').read(),'index.html の NM_ASSET_NAME / NM_ASSET_BYTES が assets と違う'
 sz=os.path.getsize(p('index.html'))/1e6
 if sz>15:print('注意: index.html が %.1fMB。大きい画像を足したら NODE_PATH=$(npm root -g) node dev/split_assets.js で assets に移す'%sz)
