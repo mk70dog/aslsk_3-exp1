@@ -38286,8 +38286,9 @@ function nmRmMFireItems(n){
     if((R.swr||[]).some(function(w){return w.ro==='維持成功';})&&(S.fireSub||'')!=='afph'){it.push({sep:1});it.push({ic:'fire',t:'ROFで機関銃だけもう一度撃つ',sub:'ROFを維持した機関銃だけで、同じフェイズにもう一度(射撃タブの「ROF射撃」と同じ・1.2.4.1)',f:"nmMfRofAgain("+n+")"});} /* v692 */} /* v518 */
   it.push({sep:1});
   if(done&&!M.reDice){ /* v413: 次の操作を1行に */
-    if(NM_MFH.length){it.push({sep:1});NM_MFH.slice(-4).reverse().forEach(function(h,i,A){it.push({ic:'info',t:'<span style="font-size:13px">'+(i===0?'<b>今回</b> ':'前 ')+h.a+'→'+h.b+'　FP'+h.fp+' 赤'+h.rd+'白'+h.wd+'　<b style="color:'+h.c+'">'+h.t+'</b></span>',sub:''});});
-      it.push({row:1,ic:'back',t:'<span style="font-size:13px">判定履歴</span>',btns:[['↶ 取り消す',"nmMfUndo("+n+")"],['同じ出目で再計算',"nmMfRedo("+n+")"]]});}
+    if(NM_MFH.length){it.push({sep:1});var _hf=window.NM_MFHFOLD!==false,_ho=!_hf||window.NM_MFHOPEN;var _hl=NM_MFH.slice(-4).reverse(); /* v1886(ダルマ「判定履歴は表示する必要ある？」→たたむ): 判定履歴はふだん1行にたたむ(タップで開く)。取り消す・同じ出目で再計算はそのまま。NM_MFHFOLD=false で従来 */
+      if(_ho)_hl.forEach(function(h,i,A){it.push({ic:'info',t:'<span style="font-size:13px">'+(i===0?'<b>今回</b> ':'前 ')+h.a+'→'+h.b+'　FP'+h.fp+' 赤'+h.rd+'白'+h.wd+'　<b style="color:'+h.c+'">'+h.t+'</b></span>',sub:''});});
+      it.push({row:1,ic:'back',t:_hf?'<span style="font-size:13px;cursor:pointer" onclick="event.stopPropagation();window.NM_MFHOPEN=!window.NM_MFHOPEN;nmMfReopen('+n+')">判定履歴 '+NM_MFH.length+'件 <span style="color:#7ec8e3">'+(_ho?'▾':'▸')+'</span></span>':'<span style="font-size:13px">判定履歴</span>',btns:[['↶ 取り消す',"nmMfUndo("+n+")"],['同じ出目で再計算',"nmMfRedo("+n+")"]]});}
     it.push({row:1,ic:'fire',t:'次',btns:[['振り直す',"nmMfRoll("+n+")"],['ダイス入力',"NM_MF.reDice=1;nmMfReopen("+n+")"],['別の目標',"NM_MF.tgt=null;NM_MF.reDice=0;var ff=getFireState();if(ff)ff.res=null;nmMfReopen("+n+")"]]});
     it.push({ic:'x',t:'閉じる',sub:'結果はログ・射撃タブに残っています',f:"nmRmCloseAll()"});
     return it;}
