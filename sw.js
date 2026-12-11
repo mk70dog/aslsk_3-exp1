@@ -28,6 +28,11 @@ self.addEventListener('fetch',function(e){
     e.respondWith(caches.match('./index.html').then(function(r){return r||fetch(req);}));
     return;
   }
+  // v1873: 画像・盤データ(ASSET)は aslsk-assets に。入っていなければ取ってきて入れる(インストール時に取り損ねても次から使える)
+  if(ASSET&&url.origin===self.location.origin&&url.pathname.indexOf(ASSET.replace('./',''))>=0&&!url.search){
+    e.respondWith(caches.open(ACACHE).then(function(c){return c.match(ASSET).then(function(hit){if(hit)return hit;return fetch(new Request(ASSET,{cache:'reload'})).then(function(res){if(res&&res.ok)c.put(ASSET,res.clone()).catch(function(){});return res;});});}));
+    return;
+  }
   // 同一オリジンの静的ファイル: キャッシュ優先
   if(url.origin===self.location.origin){
     e.respondWith(caches.match(req).then(function(r){return r||fetch(req);}));
