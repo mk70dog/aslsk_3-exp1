@@ -57684,16 +57684,20 @@ function GIST_SYNC(silent){
   S.scen.gistSyncStatus='syncing';
   Draw();
   var token=gistGetToken(),id=gistGetId();
-  var fileKey=null;
-  fetch('https://api.github.com/gists/'+id,{
+  var fileKey=null,nLoc=(S.scen.records||[]).length,nRem=0,nNew=0;
+  /* v1861(ダルマ報告「同期してもなかなか反映されない」): ①記録は必ず aslsk_battle_records.json だけを読み書き(無い時に別のファイル=部隊・マップの同期を空で上書きしていた) ②Firebase同期がONでも記録は GitHub の Gist と同期 ③長いファイルは raw_url から読む ④件数を表示・ログ */
+  var F0=fetch;try{if(window.NM_GISTREC!==false&&typeof NM_FB_FETCH0==='function'&&NM_FB_FETCH0&&token&&id&&id!=='firebase')F0=NM_FB_FETCH0;}catch(e){}
+  F0('https://api.github.com/gists/'+id,{cache:'no-store',
     headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json'}
   }).then(function(res){
     if(!res.ok)throw new Error('GET '+res.status);
     return res.json();
   }).then(function(gist){
     var files=gist.files||{};
-    fileKey=files[GIST_FILENAME]?GIST_FILENAME:(Object.keys(files).filter(function(k){return k!==NMS_FILE;})[0]||GIST_FILENAME); // 既存ファイル名を優先使用(GIST_FILENAMEとの不一致を防ぐ)。v407: マップ共有用ファイル(NMS_FILE)は対象外
-    var content=(files[fileKey]&&files[fileKey].content)||'[]';
+    fileKey=(window.NM_GISTREC!==false)?GIST_FILENAME:(files[GIST_FILENAME]?GIST_FILENAME:(Object.keys(files).filter(function(k){return k!==NMS_FILE;})[0]||GIST_FILENAME));
+    var fo=files[fileKey];if(fo&&fo.truncated&&fo.raw_url){return F0(fo.raw_url,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){return {t:t};});}
+    return {t:(fo&&fo.content)||'[]'};
+  }).then(function(o){var content=o.t;
     var remote;
     try{ remote=JSON.parse(content); if(!Array.isArray(remote))remote=[]; }catch(e){ remote=[]; }
     var map={};
@@ -57704,11 +57708,13 @@ function GIST_SYNC(silent){
       if(!ex||(r.updatedAt||0)>=(ex.updatedAt||0))map[r.id]=r;
     });
     var merged=Object.keys(map).map(function(k){return map[k];});
+    nRem=remote.length;nNew=Math.max(0,merged.length-nLoc);
     S.scen.records=merged;
     saveState();
     var filesOut={};
     filesOut[fileKey]={content:JSON.stringify(merged)};
-    return fetch('https://api.github.com/gists/'+id,{
+    try{nmDbg('対戦記録の同期: '+fileKey+' Gistに'+nRem+'件・この端末'+nLoc+'件→'+merged.length+'件'+(F0!==fetch?'(GitHub)':''));}catch(e){}
+    return F0('https://api.github.com/gists/'+id,{
       method:'PATCH',
       headers:{'Authorization':'token '+token,'Accept':'application/vnd.github+json','Content-Type':'application/json'},
       body:JSON.stringify({files:filesOut})
@@ -57718,7 +57724,7 @@ function GIST_SYNC(silent){
     S.scen.gistSyncStatus='ok';
     S.scen.gistLastSync=Date.now();
     gistSyncing=false;
-    if(!silent)showToast(T('同期しました'),'grn');
+    if(!silent)showToast(T('同期しました')+'('+T('記録')+' '+(S.scen.records||[]).length+'件'+(nNew?'・'+T('新しく')+' +'+nNew+'件':'')+')','grn');
     Draw();
   }).catch(function(e){
     gistSyncing=false;
