@@ -1,28 +1,20 @@
-===== コメント: 直接ライブラリを選択する =====
-===== 状態(2026/12/11 19:49:33) =====
-版: ASLSK3M-v12.1076
+===== コメント: この設定画面は必要？ =====
+===== 状態(2026/12/11 19:57:55) =====
+版: ASLSK3M-v12.1077
 シナリオ: S28
 ターン/フェイズ: T1表 pfph
 モード: judge　オートダイス: OFF
-画面の点の要素(v1506 右上が黒い件の調査): (837,38) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (837,151) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (837,265) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (493,151) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)]
-地図: zoom 0.517 回転 0 scroll 1,52 / 931x667 crop - map div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] 画像 1800x645@-1,-311 931x333 1800x645@-1,22 931x333
+画面の点の要素(v1506 右上が黒い件の調査): (837,37) div[-1,-274 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-274 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-274 931x667 relative bgrgba(0,0,0,0)] | (837,146) div[-1,59 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-274 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-274 931x667 relative bgrgba(0,0,0,0)] | (837,255) div[-1,59 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-274 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-274 931x667 relative bgrgba(0,0,0,0)] | (493,146) div[-1,59 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-274 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-274 931x667 relative bgrgba(0,0,0,0)]
+地図: zoom 0.517 回転 0 scroll 1,52 / 931x667 crop - map div#losMapWrap[-1,-274 931x667 relative bgrgba(0,0,0,0)] 画像 1800x645@-1,-274 931x333 1800x645@-1,59 931x333
 上の帯: safe-area-inset-top 32px / --nmsat min(32px,60px) / ホーム画面のアイコン
 GitHub書き込み: OK / 受信 変化なし0回・あり0回・読み直しなし0回
 1P/2P: このiPad p1 SOV 自分0・相手0→- GER 自分0・相手0→-
-マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 相手は別のシナリオ(S25) / 最後 19:47:45 / 相手のデータ - / Gist あり
+マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 相手は別のシナリオ(S25) / 最後 19:57:05 / 相手のデータ - / Gist あり
 開いている画面: なし
-保存: OK 最後 19:49:31　使用 403KB　大きい順: aslsk_bt_saves_v1 137KB・aslsk_jsaves_v1 77KB・aslsk_state_v1 72KB・aslsk_map_backup 72KB・aslsk_bt_v2 18KB
-画面: 985×378　Macintosh; Intel Mac OS X 10_15_7
+保存: OK 最後 19:57:54　使用 394KB　大きい順: aslsk_bt_saves_v1 137KB・aslsk_jsaves_v1 77KB・aslsk_state_v1 71KB・aslsk_map_backup 66KB・aslsk_bt_v2 18KB
+画面: 985×365　Macintosh; Intel Mac OS X 10_15_7
 
-===== 前回(開き直す前)の記録 6件 =====
-19:47:32.874 処理時間: 地図の描き直し 52ms
-19:47:34.488 --- 記録開始 ASLSK3M-v12.1075 ---
-19:47:35.910 tap 959,577 span#nmVerR.appVerSp<div#nmFullTabs<body
-19:47:36.130 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
-19:47:36.651 tap 837,551 button.b.sm<div<div#appVerPop
-19:47:36.751 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
-
-===== 今回の記録 31件(いちばん下が最新) =====
+===== 前回(開き直す前)の記録 111件 =====
 19:47:43.857 --- 記録開始 ASLSK3M-v12.1076 ---
 19:47:45.260 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
 19:47:51.188 tap 948,60 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
@@ -54,3 +46,100 @@ GitHub書き込み: OK / 受信 変化なし0回・あり0回・読み直しな�
 19:49:02.180 click [← 📝 システムログ送信 → Claude ✕] event.stopPropagation()
 19:49:32.907 tap 159,232 button<div<div#nmLs
 19:49:33.027 click [送信 ログ・スクショ1枚] nmLsSend()
+19:49:33.060 ログのコメント: 直接ライブラリを選択する
+19:49:34.858 システムログを Claude に送った: log_p1.txt(32件)
+19:49:37.518 スクリーンショットを Claude に送った: 20261211_194934_p1_1.jpg / コメント: 直接ライブラリを選択する
+19:49:42.490 tap 758,637 div.cd.phB<div#nmFtBot<body
+19:53:49.542 (224秒 止まっていた。スリープ・画面ロック・アプリ切替の可能性が高い) 直前: 送信ログ・スクショ1枚
+19:53:51.544 tap 814,275 div<div<div#losMapWrap
+19:53:52.854 tap 777,450 div<div<div#losMapWrap
+19:53:54.506 tap 952,60 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:53:55.803 tap 964,60 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:53:55.925 click [] event.stopPropagation();nmFtMenu(this)
+19:54:18.901 tap 883,550 button.tb-reset<div<div#nmFtMn
+19:54:18.923 click [システム] event.stopPropagation();window.NM_JMCUR='sys';var mm=document.getElementById('nmFtMn');if(
+19:54:19.442 tap 862,464 div#nmFtMn<body<html.hdr-noplate.nm-adoff
+19:54:22.224 tap 882,438 button.b.sm<div<div#nmFtMn
+19:54:24.207 tap 892,422 div<div<div#nmFtMn
+19:54:43.526 tap 863,449 button.b.sm<div#nmFtMn<body
+19:54:45.965 tap 709,336 button.tb-reset<div<div#nmFtMn
+19:54:46.795 tap 706,338 button.tb-reset<div<div#nmFtMn
+19:54:46.952 click [ゲーム] event.stopPropagation();window.NM_JMCUR='game';var mm=document.getElementById('nmFtMn');if
+19:54:48.226 tap 859,497 button.b.sm<div<div#nmFtMn
+19:54:48.277 click [シナリオ選択] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmTvOpe
+19:54:50.844 tap 894,131 span<button.battle-rec-btn<div.kit-grid
+19:54:50.929 click [BATTLE RECORD] SREC_VIEW()
+19:54:50.991 対戦記録の同期: aslsk_battle_records.json 同期先に41件・この端末41件→41件(Firebase)
+19:54:53.010 tap 890,446 button<div<div
+19:54:58.182 tap 83,365 div<div<div
+19:55:00.528 tap 95,239 button.b.sm<div.btns<div#scenRecordCard.card
+19:55:00.611 click [勝敗表示] SREC_SUBVIEW('stats')
+19:55:01.412 tap 90,420 div<div<div
+19:55:03.071 tap 777,640 div#nmTv<body<html.hdr-noplate.nm-adoff
+19:55:04.269 処理時間: 地図の描き直し 69ms / 50ms以上は3回目
+19:55:13.270 tap 72,463 div<div<div
+19:55:15.581 tap 750,247 button.b.sm<div.btns<div#scenRecordCard.card
+19:55:15.632 click [対戦記録入力] SREC_SUBVIEW('input')
+19:55:16.446 tap 74,449 button<div<div
+19:55:22.447 tap 191,488 button.tb-reset<div<div
+19:55:22.563 click [Firebase の設定を開く] nmTvClose&&nmTvClose();nmFbOpen()
+19:55:29.638 tap 739,130 span<button.b.sm<div
+19:55:29.747 click [✕] document.getElementById('nmFb').remove()
+19:55:30.699 tap 950,46 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:55:30.797 click [] event.stopPropagation();nmFtMenu(this)
+19:55:33.232 tap 857,437 div#nmFtMn<body<html.hdr-noplate.nm-adoff
+19:55:34.627 tap 876,431 div#nmFtMn<body<html.hdr-noplate.nm-adoff
+19:55:35.465 tap 867,420 button.tb-reset<div<div#nmFtMn
+19:55:35.566 click [システム] event.stopPropagation();window.NM_JMCUR='sys';var mm=document.getElementById('nmFtMn');if(
+19:55:36.298 tap 869,443 small<span<div
+19:55:39.848 tap 715,341 button.tb-reset<div<div#nmFtMn
+19:55:39.899 click [ゲーム] event.stopPropagation();window.NM_JMCUR='game';var mm=document.getElementById('nmFtMn');if
+19:55:40.703 tap 847,507 div<div#nmFtMn<body
+19:55:41.551 tap 860,496 button.b.sm<div<div#nmFtMn
+19:55:41.616 click [シナリオ選択] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmTvOpe
+19:55:42.856 tap 901,133 span<button.battle-rec-btn<div.kit-grid
+19:55:42.866 click [BATTLE RECORD] SREC_VIEW()
+19:55:42.912 対戦記録の同期: aslsk_battle_records.json 同期先に41件・この端末41件→41件(Firebase)
+19:55:43.732 tap 841,417 div<div<div
+19:55:45.318 tap 856,366 div<div<div
+19:55:47.200 tap 849,351 button.tb-reset<div<div#scenRecordCard.card
+19:55:47.332 click [▲ 同期設定(Firebase)] SREC_TOGGLE_GIST()
+19:55:50.983 tap 850,422 div<div<div
+19:55:58.801 tap 850,553 button.tb-reset<div<div#scenRecordCard.card
+19:55:58.918 click [▼ 同期設定(Firebase)] SREC_TOGGLE_GIST()
+19:56:00.301 tap 841,451 textarea<div<div
+19:56:08.718 tap 863,535 button.tb-reset<div<div
+19:56:08.827 click [▼ GitHub の設定(予備・Claudeに送] S.scen.showGh=!S.scen.showGh;Draw()
+19:56:09.855 tap 882,493 div<div<div#scenRecordCard.card
+19:56:31.631 tap 835,639 div#nmTv<body<html.hdr-noplate.nm-adoff
+19:56:38.706 tap 953,63 button.b.sm<div<div
+19:56:38.791 click [✕] nmTvClose()
+19:56:39.689 tap 950,60 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:56:39.755 click [] event.stopPropagation();nmFtMenu(this)
+19:56:40.872 tap 858,489 button.b.sm<div#nmFtMn<body
+19:56:42.314 tap 864,270 button.b.sm<div#nmFtMn<body
+19:56:43.614 tap 847,311 span<button.b.sm<div#nmFtMn
+19:56:43.722 click [📝 システムログ送信 (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+19:56:46.388 tap 908,131 span<button.nmBkU.nmRnd<div
+19:56:46.489 click [✕] nmLsClose()
+19:56:47.622 tap 950,589 div#nmFullTabs<body<html.hdr-noplate.nm-adoff
+19:56:48.573 tap 963,573 span#nmVerR.appVerSp<div#nmFullTabs<body
+19:56:49.274 tap 845,555 button.b.sm<div<div#appVerPop
+19:56:49.362 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+
+===== 今回の記録 15件(いちばん下が最新) =====
+19:57:04.203 --- 記録開始 ASLSK3M-v12.1077 ---
+19:57:05.685 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+19:57:06.264 tap 953,62 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:57:06.314 click [] event.stopPropagation();nmFtMenu(this)
+19:57:10.150 tap 864,512 span<button.b.sm<div#nmFtMn
+19:57:13.559 tap 852,507 span<button.b.sm<div#nmFtMn
+19:57:13.663 click [📝 システムログ送信 (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+19:57:16.895 tap 882,227 button<span<div
+19:57:16.975 click [選択] nmLsPick()
+19:57:28.526 tap 812,425 textarea#nmLsTa<div<div
+19:57:28.631 click [← 📝 システムログ送信 → Claude ✕] event.stopPropagation()
+19:57:31.214 tap 647,381 textarea#nmLsTa<div<div
+19:57:31.285 click [← 📝 システムログ送信 → Claude ✕] event.stopPropagation()
+19:57:55.664 tap 872,237 button<div<div#nmLs
+19:57:55.766 click [送信 ログ・スクショ1枚] nmLsSend()
