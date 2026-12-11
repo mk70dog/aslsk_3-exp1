@@ -41857,7 +41857,7 @@ function nmGsTakeover(r){var el=document.getElementById('nmGsPop');if(el)el.remo
     if(P.scen!==sc){btToast('⇅ 引き継ぎ: 前のiPadは別のシナリオ('+P.scen+')です。同じシナリオを選んでください');return;}
     try{localStorage.setItem('aslsk_mapsync_side',r);}catch(e){}
     var G=S.savedGroups[sc]||(S.savedGroups[sc]={}),n=0;Object.keys(P.groups||{}).forEach(function(k){G[k]=JSON.parse(JSON.stringify(P.groups[k]));n++;});
-    if(P.turn&&(P.turn.at||0)>=(S.nmAsTurnAt||0)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;S.nmAsTurnAt=t.at;try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}}
+    if(P.turn&&(P.turn.at||0)>=(S.nmAsTurnAt||0)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};var _tb={cur:S.turn.cur,half:S.turn.half};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;try{nmTurnRemoteClr(_tb);}catch(eT){}S.nmAsTurnAt=t.at;try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}}
     if(P.pf&&(P.pf.at||0)>=(S.nmAsPfAt||0)){S.pfTracker=S.pfTracker||{};S.pfTracker.used=P.pf.used||0;S.nmAsPfAt=P.pf.at;}
     var nm0=0;if(P.map){nmBkSnap('引き継ぎ前');var m=P.map;S_LOS.friendHexes=m.friendHexes||[];S_LOS.enemyHexes=m.enemyHexes||[];S_LOS.wreckHexes=m.wreckHexes||{};S_LOS.wreckVeh=m.wreckVeh||{};S_LOS.smoke=m.smoke||{};S_LOS.buildingMarks=m.buildingMarks||{};S_LOS.route=m.route||null;S_LOS.resid=m.resid||{};S_LOS.pxA=m.pxA||null;S_LOS.pxB=m.pxB||null;if(!S_LOS.pxA||!S_LOS.pxB)S_LOS.result=null;nm0=(S_LOS.friendHexes.length+S_LOS.enemyHexes.length);
       if(S_LOS.pxA&&S_LOS.pxB){try{LosRunPixel();}catch(e){}}} /* 地図のマーカーの位置も引き継ぐ(元に戻すで取り消せる) */
@@ -41930,7 +41930,7 @@ function nmGsSync(o){o=o||{};var Q=!!o.auto,sc=S.scen&&S.scen.sel;if(nmMvTestOn(
       var Me=nmGsSt('nmEdAck'),PE=P.edits||{},nAp=0;Object.keys(PE).forEach(function(k){var e=PE[k];if(!e||!e.at||(Me[k]||0)>=e.at)return;nmGsApplyEdit(sc,k,e);Me[k]=e.at;nAp++;});
       if(nAp){got.push('判定結果'+nAp+'編成');own=nmGsOwn(S.savedGroups[sc]||{});nOwn=Object.keys(own).length;ack=Me;needSend=true;}
       var sg=function(M){return JSON.stringify(Object.keys(M).filter(function(k){return /^相手/.test(k);}).sort().map(function(k){return [k,M[k]];}));};if(sg(old)!==sg(G))got.push('編成'+nIn);
-      if(P.turn&&nmTurnAccept(P.turn)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;S.nmAsTurnAt=Math.max(t.at||0,S.nmAsTurnAt||0);try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}got.push(nmAsTurnLbl(t));turn=t;}
+      if(P.turn&&nmTurnAccept(P.turn)){var t=P.turn;if(!S.turn)S.turn={cur:1,half:0,ended:false,phase:'rph'};var _tb={cur:S.turn.cur,half:S.turn.half};S.turn.cur=t.cur;S.turn.half=t.half;S.turn.phase=t.phase;S.turn.ended=!!t.ended;try{nmTurnRemoteClr(_tb);}catch(eT){}S.nmAsTurnAt=Math.max(t.at||0,S.nmAsTurnAt||0);try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();}catch(e){}got.push(nmAsTurnLbl(t));turn=t;}
       if(P.pf&&(P.pf.at||0)>(S.nmAsPfAt||0)){S.pfTracker=S.pfTracker||{};S.pfTracker.used=P.pf.used||0;S.nmAsPfAt=P.pf.at;var L=null;try{L=nmPfLimit();}catch(e){}got.push('PF 残り'+(L?(L.limit-(P.pf.used||0))+'/'+L.limit:'?'));pf=P.pf;}
       NM_GS.ts=nmAsTurnSig();NM_GS.ps=nmAsPfSig();
       if(got.length||!Q){NM_GS.at=Date.now();try{saveState();}catch(e){}try{Draw();}catch(e){}try{var ijE=document.getElementById('nmIj');if(NM_IJ&&!NM_IJ.vfStage&&ijE&&ijE.style.display!=='none')nmIjDraw();}catch(e){}try{nmFtBotFill();}catch(e){}try{if(NM_SU)nmSuDraw();}catch(e){}}} /* ダルマ報告「AB判定のバーが表示しない」+ログ: 自動同期の受信のたびに、ステップ2で隠れているスポット判定まで描き直して判定の準備(nmIjGo)をやり直し、ステップ2のパネルを閉じて隠れたスポット判定が残っていた。見えている時だけ描き直す */
@@ -42613,6 +42613,18 @@ function nmPhBotHTML(){var sty=S.nmPhBotSty||'s4'; /* v531(ダルマ「4 実施�
  +'#nmFtBot .phAct{height:36px;padding:0 12px;border-radius:10px;border:1px solid #c89a30;background:#2a2410;color:#ffd060;font:inherit;font-weight:900;font-size:15px;cursor:pointer;white-space:nowrap}';document.head.appendChild(st);})();
 /* v531(ダルマ指示「赤枠部分(ステータスバー右のターン・フェイズ)のデザイン変更 何種類か」) */
 /* v660(ダルマ指示「B案」ライトのステータスバー右: フェイズ操作の代わりにターン表示。最終ターンも表示) */
+/* v1870(ダルマ「移動済み 射撃済み CX PIN 自分ではなく対戦相手がターン更新してもクリアされる？」): 相手のiPadでターンが進んだのを受け取った時も、こちらで同じように外す。
+   CX は ASLSK4 3.3.1「そのユニットの次の MPh の始め」に外れる → 新しいプレイヤーターンの手番側(移動する側)のユニット・マーカーの CX を外す(こちらで次のターンを押した時も)。NM_TURNCLR=false で従来 */
+function nmTurnClrCore(why){var c2=0,c3=0,c4=0,c5=0,axisMoves=null;try{syncAutoSideFromHalf();axisMoves=S.turn&&S.turn.autoSide;}catch(e){}
+  var natOf=function(eh){try{if(eh.grp&&!eh.veh&&!eh.gun)return nmGeList(eh.grp).nat;}catch(e){}return eh.nat||null;};
+  [S_LOS.friendHexes||[],S_LOS.enemyHexes||[]].forEach(function(L){L.forEach(function(eh){try{c2+=nmUFiredOff(eh);}catch(e){}if(eh.st){if(eh.st.fired){delete eh.st.fired;c2++;}if(eh.st.mv&&eh.st.mv!=='mot'){eh.st.mv=0;c3++;}if(eh.st.mvRt)delete eh.st.mvRt;if(eh.st.pin){eh.st.pin=false;c4++;}}
+    var nat=natOf(eh),mover=(axisMoves!=null&&nat&&typeof nmNatAxis==='function')?(!!nmNatAxis(nat)===!!axisMoves):false;
+    if(mover&&eh.st&&eh.st.cx){delete eh.st.cx;c5++;}
+    if(eh.grp&&!eh.veh&&!eh.gun){var hit=0,hc=0;[nmGeActive(eh.grp),nmGeSaved(eh.grp)].forEach(function(g){((g&&g.pickerItems)||[]).forEach(function(x){if(x.pinned){delete x.pinned;hit++;}if(mover&&x.cx){delete x.cx;hc++;}});});if(hit)c4++;if(hc)c5++;if(hit||hc){try{var ga=nmGeActive(eh.grp);if(ga)fgRecomputeFromPicker(ga);}catch(e){}try{nmGeSync(eh.grp);}catch(e){}}}});});
+  var m=[];if(c2)m.push('射撃済('+c2+')');if(c3)m.push('移動済('+c3+')');if(c4)m.push('PIN('+c4+')');if(c5)m.push('CX('+c5+')');
+  if(m.length){try{nmStSave();}catch(e){}try{saveState();}catch(e){}try{nmDbg('ターンが進んだので外した('+why+'): '+m.join('・'));}catch(e){}}return m;}
+function nmTurnRemoteClr(tb){if(window.NM_TURNCLR===false||!tb||!S.turn)return;if(S.turn.cur===tb.cur&&S.turn.half===tb.half)return;
+  if((S.turn.cur*2+S.turn.half)<(tb.cur*2+tb.half))return;var m=nmTurnClrCore('相手が次のターン');if(m.length){try{btToast('相手のiPadでターンが進みました　'+m.join('・')+'を外しました');}catch(e){}try{Draw();}catch(e){}}}
 function nmTurnLiteStep(d){try{if(!S.turn)return;var t=S.turn;if(d>0)t.phase=PHASE_SEQ[PHASE_SEQ.length-1].id;else t.phase='rph';nmPhaseStep(d);}catch(e){console.log('turn lite',e);}try{nmFtBotFill();}catch(e){}}
 /* sample-turnrole(ダルマ「ターン表に(1P 2Pを)追加は？」): 手番の国が、このiPad(1P/2P)の編成の国か相手の編成の国かで 1P/2P を付ける。国が決まらない時は出さない */
 /* sample-roletags(ダルマ「他に1P/2Pを表示する項目」サンプル): ⇅同期ボタン・メニューの同期の行に このiPad の番号。2台とも同じ番号(NM_GS.dupAt)の時は赤 */
@@ -46204,7 +46216,8 @@ function nmPhaseStep(d){setTimeout(function(){try{S.nmAsTurnAt=Date.now();NM_GS.
       if(c2)msg.push('射撃済を取り消しました('+c2+')');if(c3)msg.push('移動の印を外しました('+c3+')');
       /* v1863(ダルマ「射撃済み 移動済み PIN 自動でクリア」): PIN はプレイヤーターンの終わりに外れる(ASLSK4)。マーカーとユニットごとの PIN を外す。NM_PINCLR=false で従来 */
       if(window.NM_PINCLR!==false){var c4=0;[S_LOS.friendHexes||[],S_LOS.enemyHexes||[]].forEach(function(L){L.forEach(function(eh){if(eh.st&&eh.st.pin){eh.st.pin=false;c4++;}if(eh.grp&&!eh.veh&&!eh.gun){try{var hit=0;[nmGeActive(eh.grp),nmGeSaved(eh.grp)].forEach(function(g){((g&&g.pickerItems)||[]).forEach(function(x){if(x.pinned){delete x.pinned;hit++;}});});if(hit){c4+=1;try{var ga=nmGeActive(eh.grp);if(ga)fgRecomputeFromPicker(ga);}catch(e){}nmGeSync(eh.grp);}}catch(e){}}});});
-        if(c4){msg.push('PINを外しました('+c4+')');try{nmStSave();}catch(e){}}}}}
+        if(c4){msg.push('PINを外しました('+c4+')');try{nmStSave();}catch(e){}}}
+      if(window.NM_TURNCLR!==false){try{var mC=nmTurnClrCore('次のターン').filter(function(t){return /^CX/.test(t);});if(mC.length)msg.push(mC[0].replace(/^CX\((\d+)\)$/,'CXを外しました($1)'));}catch(eC){}}}}
   if(NM_PH_FIRE[id]&&S.fireSub!==NM_PH_FIRE[id]){try{FIREsub(NM_PH_FIRE[id]);}catch(e){S.fireSub=NM_PH_FIRE[id];}}
   try{renderPhaseTracker();}catch(e){}try{saveState();}catch(e){}Draw();
   var ph=PHASE_SEQ[ni];btToast((turnCh?(S.turn.ended?'END':'T'+S.turn.cur+(S.turn.half?'裏':'表'))+' ':'')+T(ph.lbl)+'フェイズ'+(msg.length?'　'+msg.join('・'):''));}
