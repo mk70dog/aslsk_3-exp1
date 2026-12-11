@@ -1,6 +1,6 @@
 # ASL_SK3_EX 引き継ぎ HANDOFF.md (2026-12-06 / v1821)
 - **画像・盤データの置き場所(v1864〜)**: index.html の <script> の中の大きい文字列(4000文字以上=画像のdata URI・盤データ)は assets_<hash>.js の ASL_A[n] に移してある(index.html 約9MB・assets 約77MB)。index.html では `ASL_A[123]` のように参照。新しく大きい画像を足したら `NODE_PATH=$(npm root -g) node dev/split_assets.js`(新しい assets_<hash>.js を作り、sw.js の ASSET も直す。古いファイルは消える→git add -A)。シナリオカード画像 ASL_SK3_EX_CARD_IMG の中身も ASL_A[] 経由(取り出す時は assets の配列から)。sw.js は assets を別キャッシュ aslsk-assets に置き、名前が変わった時だけ取り直す。push 前の確認: index.html の ASL_SK3_EX_CARD_IMG ×9 と、assets_*.js が1つだけあること。
-- ログ・スクショ: アプリの「🤖 Claudeに送る」「📷 スクショを送る」は origin の logs ブランチに書く。`git fetch origin logs && git show origin/logs:log_p1.txt` / shots/ を読む
+- ログ・スクショ: アプリの「🤖 Claudeに送る」「📷 スクショを送る」は origin の logs ブランチに書く。`git fetch origin logs:refs/remotes/origin/logs && git show origin/logs:log_p1.txt` / shots/ を読む
 
 ## 0. いまの作業(作業の区切りごとに更新して push する)
 
@@ -16,7 +16,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
-- **【2026-12-11 いまの作業=v1865 から再開(v1865: 全滅の窓・送信にコメント・次のターンでPINも外す。v1864: 画像・盤データを assets_*.js に分けた)。返事待ち: v1864 の実機確認(更新・起動の速さ・機内モード起動・シナリオカード画像)・v1861〜63 で対戦記録が戻ったか】**
+- **【2026-12-11 いまの作業=v1866 から再開(v1866: 「Gistに送る」を消した。「Claudeに送る」は動作確認済み=ダルマのトークン aslsk-battle-record に aslsk_3-exp1 の Contents 読み書きを足した。読むときは git fetch origin logs:refs/remotes/origin/logs)。返事待ち: v1864 の実機確認(起動の速さ・機内モード)・対戦記録が戻ったか】**
   - 2026-12-10 v1826 で実施済み: fix-viewdrag(ダルマ「移動できるようにする」見える範囲のカード nmRmPop): つまみ(.pdGrip)以外を指でなぞると iPad が地図のスクロールに取って pointercancel→動かない。nmPdScan でスクロールしないカードは touch-action:none(する時は pan-y)。nmMvBar・nmVmv・nmStallPop にも効く。NM_PDTOUCH=0で戻る。CDP のタッチで確認(dev なし、/tmp/s/vdragt.js)。
   - 2026-12-10 v1825 で実施済み: fix-mgph(ダルマ「フェイズを選択して攻撃方法を選択して次の画面に移動しても次の画面でフェイズ選択が未選択」): 歩兵の射撃(nmMfOpen)→「LMG 機関銃で車両を撃つ」(nmMfMgGo)で nmLwOpen の包み(v1626 NM_PHU=true)がフェイズを未選択に戻していた→S.fireSub を LW の ph に変換して設定し NM_PHU=false・nmLwRe。スポット判定のステップ2の道(nmIjStageGo)も同じ。
   - 2026-12-09 v1824 で実施済み: sample-fbfile(ダルマ「ファイルにてインポート エクスポートを追加」同期の方法の窓 nmFbDraw): 「ファイルに書き出す」(nmFbExport: URL・API キー・ルーム鍵を ASLSK_sync_YYYYMMDD.json、iPad は共有シート=AirDrop・ファイル、ダメならダウンロード)・「ファイルから読み込む」(nmFbImport: 欄に入れるだけ、「保存してつなぐ」で確定)。NM_FBFILE=0で出さない。ダルマ「Firebase github 両方？」→ファイルに Gist のトークン・ID も入れる(読み込みは gistSetToken/gistSetId ですぐ有効。前の aslsk_gist_settings.json も読める)。
