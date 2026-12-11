@@ -39242,14 +39242,14 @@ function nmJsvGhHdr(c){return {'Authorization':'token '+c.tk,'Accept':'applicati
 function nmJsvGhName(o){return 'aslsk_save_'+o.id+'_'+(String(o.nat||o.role||'all').replace(/[^A-Za-z0-9_-]/g,'')||'x')+'.json';}
 function nmJsvGhPut(o,quiet){var c=nmJsvGhCfg();if(!c)return;var b={files:{}};b.files[nmJsvGhName(o)]={content:JSON.stringify(o)};
   nmJsvGhF()('https://api.github.com/gists/'+c.gid,{method:'PATCH',headers:nmJsvGhHdr(c),body:JSON.stringify(b)}).then(function(r){if(!r.ok)throw new Error('PATCH '+r.status);
-    var L=nmJsvList();L.forEach(function(x){if(x.id===o.id&&(x.side||'')===(o.side||''))x.gh=1;});nmJsvPut(L);btToast(T('GitHubにセーブしました')+': '+o.name);nmJsvDraw();})
-  .catch(function(e){btToast(T('GitHubにセーブできませんでした')+' ('+(e.message||e)+')');try{nmDbg('セーブ: GitHub失敗 '+(e.message||e));}catch(x){}});}
-function nmJsvGhLoad(cb){var c=nmJsvGhCfg();if(!c){if(cb)cb(0);return;}btToast(T('GitHubから読んでいます…'));
+    var L=nmJsvList();L.forEach(function(x){if(x.id===o.id&&(x.side||'')===(o.side||''))x.gh=1;});nmJsvPut(L);btToast(nmJsvCloud()+T('にセーブしました')+': '+o.name);nmJsvDraw();})
+  .catch(function(e){btToast(nmJsvCloud()+T('にセーブできませんでした')+' ('+(e.message||e)+')');try{nmDbg('セーブ: GitHub失敗 '+(e.message||e));}catch(x){}});}
+function nmJsvGhLoad(cb){var c=nmJsvGhCfg();if(!c){if(cb)cb(0);return;}btToast(nmJsvCloud()+T('から読んでいます…'));
   nmJsvGhF()('https://api.github.com/gists/'+c.gid+'?t='+Date.now(),{headers:nmJsvGhHdr(c),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('GET '+r.status);return r.json();}).then(function(g){
     var fs=Object.keys(g.files||{}).filter(function(n){return /^aslsk_save_/.test(n);}).map(function(n){return g.files[n];});
     return Promise.all(fs.map(function(f){if(!f.truncated&&f.content)return Promise.resolve(f.content);return nmJsvGhF()(f.raw_url).then(function(r){return r.text();}).catch(function(){return '';});}));})
-  .then(function(cs){var n=0;cs.forEach(function(t){var o=null;try{o=JSON.parse(t);}catch(e){}if(o&&o.kind==='judge-save'&&o.map){o.gh=1;nmJsvAdd(o);n++;}});btToast(n?T('GitHubのセーブ')+' '+n+T('件を一覧に入れました'):T('GitHubにセーブはありません'));nmJsvDraw();if(cb)cb(n);})
-  .catch(function(e){btToast(T('GitHubから読めませんでした')+' ('+(e.message||e)+')');if(cb)cb(0);});}
+  .then(function(cs){var n=0;cs.forEach(function(t){var o=null;try{o=JSON.parse(t);}catch(e){}if(o&&o.kind==='judge-save'&&o.map){o.gh=1;nmJsvAdd(o);n++;}});btToast(n?nmJsvCloud()+T('のセーブ')+' '+n+T('件を一覧に入れました'):nmJsvCloud()+T('にセーブはありません'));nmJsvDraw();if(cb)cb(n);})
+  .catch(function(e){btToast(nmJsvCloud()+T('から読めませんでした')+' ('+(e.message||e)+')');if(cb)cb(0);});}
 /* 再開 */
 function nmJsvLoad(i){var o=nmJsvList()[i];if(!o)return;var rl=nmJsvRole(),sc=S.scen&&S.scen.sel;
   if(rl){if(o.scen!==sc){btToast(T('2台プレイ中は、先に両方のiPadでシナリオ')+' '+o.scen+' '+T('を選んでください'));return;}
@@ -39268,7 +39268,7 @@ function nmJsvApply2(o){var sc=o.scen;if((S.scen&&S.scen.sel)!==sc){btToast(T('�
   try{var g=losPrimaryFireGroup();if(g&&g.activeGroupSlot&&S.savedGroups[sc][g.activeGroupSlot])FgSelectGroupSlot(g.id,g.activeGroupSlot);}catch(e){}
   try{saveState();}catch(e){}try{BtRmClose();}catch(e){}try{syncAutoSideFromHalf();}catch(e){}try{renderPhaseTracker();renderHeaderChart();}catch(e){}try{Draw();}catch(e){}
   try{nmDbg('セーブから再開: '+o.name+' 自軍'+S_LOS.friendHexes.length+'・敵軍'+S_LOS.enemyHexes.length);}catch(e){}var w=document.getElementById('nmJsv');if(w)w.remove();showToast(T('セーブから再開しました')+': '+o.name,'grn');}
-function nmJsvDel(i){var L=nmJsvList(),o=L[i];if(!o)return;if(!confirm(T('「')+o.name+T('」をこのiPadの一覧から消しますか？')+(o.gh?T('(GitHubのものは残ります)'):'')))return;L.splice(i,1);nmJsvPut(L);nmJsvDraw();}
+function nmJsvDel(i){var L=nmJsvList(),o=L[i];if(!o)return;if(!confirm(T('「')+o.name+T('」をこのiPadの一覧から消しますか？')+(o.gh?'('+nmJsvCloud()+T('のものは残ります)'):'')))return;L.splice(i,1);nmJsvPut(L);nmJsvDraw();}
 /* 相手からの合図(同期の受信 nmsApply から) */
 function nmJsvRecv(sg,P){if(window.NM_JSAVE===false||!sg||!sg.id||!sg.act)return;if(nmJsvSeen(sg,1))return;nmJsvSeen(sg);if(Date.now()-(+sg.at||0)>30*60000)return;
   try{nmDbg('セーブの合図を受信: '+sg.act+' '+(sg.name||''));}catch(e){}
@@ -39288,7 +39288,20 @@ function nmJsvAskOk(){var sg=window.NM_JSV_ASK;if(!sg)return;var find=function()
     nmJsvApply2(o);var s={id:sg.id,act:'loadok',at:Date.now()};nmJsvSeen(s);NM_JSV_SIG=s;};
   var o=find();if(o){go(o);return;}nmJsvGhLoad(function(){go(find());});}
 /* 画面 */
-function nmJsvOpen(){var mm=document.getElementById('nmFtMn');if(mm)mm.remove();var o=document.getElementById('nmJsv');if(o)o.remove();o=document.createElement('div');o.id='nmJsv';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmJsvDraw();}
+function nmJsvOpen(){var mm=document.getElementById('nmFtMn');if(mm)mm.remove();var o=document.getElementById('nmJsv');if(o)o.remove();o=document.createElement('div');o.id='nmJsv';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmJsvDraw();try{nmJsvMigFb();}catch(e){}}
+/* v1872(ダルマ「昨日セーブしたデータはfirebaseに移行できる？」→「1. 自動…今後はセーブもfirebaseを使用する」): Firebase ON の iPad でセーブ一覧を開いたら、1回だけ GitHub の Gist の aslsk_save_*.json を読んで、一覧と Firebase に入れる。成功したら aslsk_save_mig_fb=1。NM_SAVEMIG=false で止める */
+var NM_JSV_MIG=null;
+function nmJsvMigFb(force){if(window.NM_SAVEMIG===false||!nmFbAll())return;var tk='',gid='';try{if(!force&&localStorage.getItem('aslsk_save_mig_fb'))return;tk=localStorage.getItem('aslsk_gist_token')||'';gid=localStorage.getItem('aslsk_gist_id')||'';}catch(e){return;}
+  if(!tk||!gid||gid==='firebase'||typeof NM_FB_FETCH0!=='function'||NM_JSV_MIG==='run')return;NM_JSV_MIG='run';nmJsvDraw();
+  var F=NM_FB_FETCH0,H={'Authorization':'token '+tk,'Accept':'application/vnd.github+json'};
+  F('https://api.github.com/gists/'+gid+'?t='+Date.now(),{headers:H,cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('GET '+r.status);return r.json();}).then(function(g){
+    var ns=Object.keys(g.files||{}).filter(function(n){return /^aslsk_save_/.test(n);});
+    return Promise.all(ns.map(function(n){var f=g.files[n];if(!f.truncated&&f.content)return Promise.resolve([n,f.content]);return F(f.raw_url,{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){return [n,t];}).catch(function(){return [n,''];});}));})
+  .then(function(cs){var up={files:{}},n=0;cs.forEach(function(a){var o=null;try{o=JSON.parse(a[1]);}catch(e){}if(o&&o.kind==='judge-save'&&o.map){o.gh=1;nmJsvAdd(o);up.files[a[0]]={content:a[1]};n++;}});
+    if(!n)return 0;return fetch('https://api.github.com/gists/firebase',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(up)}).then(function(r){if(!r.ok)throw new Error('Firebase '+r.status);return n;});})
+  .then(function(n){try{localStorage.setItem('aslsk_save_mig_fb','1');nmDbg('セーブ: GitHub から Firebase へ移す '+n+'件');}catch(e){}NM_JSV_MIG={n:n};btToast(n?T('GitHubのセーブ')+' '+n+T('件をFirebaseに移しました'):T('GitHubに移すセーブはありませんでした'));nmJsvDraw();})
+  .catch(function(e){NM_JSV_MIG={err:String(e.message||e)};try{nmDbg('セーブ: GitHub→Firebase 失敗 '+(e.message||e));}catch(x){}btToast(T('GitHubのセーブを移せませんでした')+' ('+(e.message||e)+')');nmJsvDraw();});}
+function nmJsvCloud(){return nmFbAll()?'Firebase':'GitHub';}
 function nmJsvDraw(){var o=document.getElementById('nmJsv');if(!o)return;var L=nmJsvList(),cur=S.scen&&S.scen.sel,rl=nmJsvRole(),mn=rl?nmJsvNatLbl(nmJsvNat()):'';
   var B=function(lb,fn,c,w){return '<button onclick="event.stopPropagation();'+fn+'" style="font:inherit;font-weight:800;font-size:13.5px;padding:9px 12px;border-radius:10px;border:1px solid '+(c||'#4a5262')+';background:'+(c?c+'33':'#2a313d')+';color:#e8eef4;cursor:pointer;'+(w?'flex:1':'')+'">'+lb+'</button>';};
   var h='<div onclick="event.stopPropagation()" style="width:min(640px,94vw);max-height:88vh;overflow:auto;background:#141922;border:2px solid #3a4250;border-radius:16px;padding:16px 18px;color:#e8eef4;box-shadow:0 10px 40px #000">';
@@ -39296,11 +39309,12 @@ function nmJsvDraw(){var o=document.getElementById('nmJsv');if(!o)return;var L=n
   h+='<div style="font-size:12px;color:#8fa6bd;margin:4px 0 10px">'+T('今のプレイ(地図・部隊・状態・ターン)をセーブして、後日そこから再開します')+'</div>';
   if(rl)h+='<div style="background:#1c2a3c;border:1px solid #3a5a80;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.55">👥 <b>'+T('2台プレイ')+'</b>　'+T('このiPad')+'= <b>'+(mn||'?')+'</b>('+(rl==='p1'?'1P':'2P')+')<br>'+T('セーブすると相手のiPadも同じ名前で同時にセーブします(隠蔽はそれぞれの側だけに保存)。再開は相手のOKで両方そろって読み込みます')+'</div>';
   if(NM_JSV_WAIT)h+='<div style="background:#3a3216;border:1px solid #c8a032;border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12.5px">⏳ '+T('相手のOKを待っています…')+' <button onclick="event.stopPropagation();NM_JSV_WAIT=null;nmJsvDraw()" style="font:inherit;font-size:12px;margin-left:8px;padding:3px 10px;border-radius:8px;border:1px solid #4a5262;background:#2a313d;color:#fff">'+T('やめる')+'</button></div>';
-  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:6px 0 4px">'+T('今の状態をセーブ')+'　<span style="color:#aab4c0;font-weight:400">'+(cur||'')+'</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+B('📱 '+T('このiPadに'),"nmJsvSave('local')",'#3ca878',1)+B('☁️ '+T('GitHubに'),"nmJsvSave('gh')",'#5a8fd8',1)+B('📄 '+T('ファイルに書き出す'),"nmJsvSave('file')",'#c8a032',1)+'</div>';
-  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:14px 0 4px">'+T('セーブから再開')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+B('☁️ '+T('GitHubから読む'),'nmJsvGhLoad()','#5a8fd8',1)+B('📄 '+T('ファイルから読む'),'nmJsvFileIn()','#c8a032',1)+'</div>';
+  if(NM_JSV_MIG){var mg=NM_JSV_MIG;h+='<div style="background:'+(mg.err?'#3a1c1c;border:1px solid #c05050':'#16302a;border:1px solid #3ca878')+';border-radius:10px;padding:8px 12px;margin-bottom:8px;font-size:12.5px;line-height:1.55">'+(mg==='run'?'⏳ '+T('GitHubのセーブをFirebaseに移しています…'):mg.err?'⚠️ '+T('GitHubのセーブを移せませんでした')+' ('+mg.err+') <button onclick="event.stopPropagation();nmJsvMigFb(1)" style="font:inherit;font-size:12px;margin-left:6px;padding:3px 10px;border-radius:8px;border:1px solid #4a5262;background:#2a313d;color:#fff">'+T('もう一度')+'</button>':'✅ '+(mg.n?T('GitHubのセーブ')+' <b>'+mg.n+T('件')+'</b> '+T('をFirebaseに移しました。これからのセーブはFirebaseに入ります'):T('GitHubに移すセーブはありませんでした')))+'</div>';}
+  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:6px 0 4px">'+T('今の状態をセーブ')+'　<span style="color:#aab4c0;font-weight:400">'+(cur||'')+'</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+B('📱 '+T('このiPadに'),"nmJsvSave('local')",'#3ca878',1)+B('☁️ '+nmJsvCloud()+T('に'),"nmJsvSave('gh')",'#5a8fd8',1)+B('📄 '+T('ファイルに書き出す'),"nmJsvSave('file')",'#c8a032',1)+'</div>';
+  h+='<div style="font-size:13px;font-weight:800;color:#ffd070;margin:14px 0 4px">'+T('セーブから再開')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">'+B('☁️ '+nmJsvCloud()+T('から読む'),'nmJsvGhLoad()','#5a8fd8',1)+B('📄 '+T('ファイルから読む'),'nmJsvFileIn()','#c8a032',1)+'</div>';
   h+='<div style="border:1px solid #2a3240;border-radius:12px;overflow:hidden">'+(L.length?L.map(function(x,i){
     return '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;'+(i?'border-top:1px solid #2a3240':'')+'"><div style="flex:1;min-width:0"><div style="font-weight:800;font-size:14px">'+x.scen+'　'+x.turnLbl+(x.side?' <span style="font-size:11px;padding:1px 6px;border-radius:6px;background:#3a5a80">👥 '+x.side+'</span>':'')+(x.gh?' <span style="font-size:11px;color:#7cc4ff">☁️</span>':'')+(x.file?' <span style="font-size:11px;color:#e0c070">📄</span>':'')+'</div><div style="font-size:11.5px;color:#8fa6bd">'+nmJsvDt(x.at)+'　'+T('自軍')+(x.cnt&&x.cnt.f||0)+'・'+T('敵軍')+(x.cnt&&x.cnt.e||0)+'　'+(x.ver||'')+'</div></div>'+B('▶ '+T('再開'),'nmJsvLoad('+i+')','#3ca878')+B('🗑','nmJsvDel('+i+')')+'</div>';}).join(''):'<div style="padding:14px;color:#8fa6bd;font-size:13px">'+T('まだセーブはありません')+'</div>')+'</div>';
-  h+='<div style="font-size:11px;color:#6f8296;margin-top:8px">'+T('再開すると今の地図・部隊は置き換わります(その前に自動でバックアップ)。GitHubは同期に使っているGistに保存')+'</div></div>';
+  h+='<div style="font-size:11px;color:#6f8296;margin-top:8px">'+T('再開すると今の地図・部隊は置き換わります(その前に自動でバックアップ)。')+(nmFbAll()?T('☁️はFirebase(同期と同じ場所)に保存'):T('GitHubは同期に使っているGistに保存'))+'</div></div>';
   o.innerHTML=h;o.onclick=function(){o.remove();};}
 function nmFbOpen(){var o=document.getElementById('nmFb');if(o)o.remove();o=document.createElement('div');o.id='nmFb';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmFbDraw();}
 function nmFbDraw(){var o=document.getElementById('nmFb');if(!o)return;var on=nmFbGet('on')==='1',I=function(k,ph){return '<input id="nmFbI_'+k+'" value="'+(nmFbGet(k)||'').replace(/"/g,'&quot;')+'" placeholder="'+ph+'" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border-radius:8px;border:1px solid #3a4250;background:#0b0e13;color:#e8eef4;margin:3px 0 8px">';};
