@@ -46127,7 +46127,10 @@ function nmPhaseStep(d){setTimeout(function(){try{S.nmAsTurnAt=Date.now();NM_GS.
     if(id==='pfph'){var cd=0;Object.keys(S_LOS.smoke||{}).forEach(function(k){if(S_LOS.smoke[k].type==='d2'){delete S_LOS.smoke[k];cd++;}});if(cd)msg.push('拡散煙幕を外しました('+cd+')');}
     if(prev==='dfph'){var c=0;[S_LOS.friendHexes||[],S_LOS.enemyHexes||[]].forEach(function(L){L.forEach(function(eh){if(eh.st&&(eh.st.fired==='臨機'||eh.st.fired==='防御')){delete eh.st.fired;c++;}c+=nmUFiredOff(eh,['臨機','防御']);});});if(c)msg.push('臨機・防御の射撃済を取り消しました('+c+')');}
     if(id==='rph'&&turnCh){var c2=0,c3=0;[S_LOS.friendHexes||[],S_LOS.enemyHexes||[]].forEach(function(L){L.forEach(function(eh){c2+=nmUFiredOff(eh);if(!eh.st)return;if(eh.st.fired){delete eh.st.fired;c2++;}if(eh.st.mv&&eh.st.mv!=='mot'){eh.st.mv=0;c3++;}if(eh.st.mvRt)delete eh.st.mvRt;});});
-      if(c2)msg.push('射撃済を取り消しました('+c2+')');if(c3)msg.push('車両の移動の印を外しました('+c3+')');}}
+      if(c2)msg.push('射撃済を取り消しました('+c2+')');if(c3)msg.push('移動の印を外しました('+c3+')');
+      /* v1863(ダルマ「射撃済み 移動済み PIN 自動でクリア」): PIN はプレイヤーターンの終わりに外れる(ASLSK4)。マーカーとユニットごとの PIN を外す。NM_PINCLR=false で従来 */
+      if(window.NM_PINCLR!==false){var c4=0;[S_LOS.friendHexes||[],S_LOS.enemyHexes||[]].forEach(function(L){L.forEach(function(eh){if(eh.st&&eh.st.pin){eh.st.pin=false;c4++;}if(eh.grp&&!eh.veh&&!eh.gun){try{var hit=0;[nmGeActive(eh.grp),nmGeSaved(eh.grp)].forEach(function(g){((g&&g.pickerItems)||[]).forEach(function(x){if(x.pinned){delete x.pinned;hit++;}});});if(hit){c4+=1;try{var ga=nmGeActive(eh.grp);if(ga)fgRecomputeFromPicker(ga);}catch(e){}nmGeSync(eh.grp);}}catch(e){}}});});
+        if(c4){msg.push('PINを外しました('+c4+')');try{nmStSave();}catch(e){}}}}}
   if(NM_PH_FIRE[id]&&S.fireSub!==NM_PH_FIRE[id]){try{FIREsub(NM_PH_FIRE[id]);}catch(e){S.fireSub=NM_PH_FIRE[id];}}
   try{renderPhaseTracker();}catch(e){}try{saveState();}catch(e){}Draw();
   var ph=PHASE_SEQ[ni];btToast((turnCh?(S.turn.ended?'END':'T'+S.turn.cur+(S.turn.half?'裏':'表'))+' ':'')+T(ph.lbl)+'フェイズ'+(msg.length?'　'+msg.join('・'):''));}
