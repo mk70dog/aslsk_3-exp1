@@ -40732,7 +40732,14 @@ function nmSuReset(){var U=NM_SU;if(!U.rst){U.rst=1;nmSuDraw();setTimeout(functi
   U.slot=null;try{saveState();}catch(e){}Draw();nmSuDraw();btToast(nmNatLbl(U.nat)+'の編成をリセットしました(地図のマーカーも外しました。「マップを元に戻す」で戻せます)');}
 /* ---- 受け渡し(プレイ中) ---- */
 var NM_SX=null;
-function nmSxRow(it,n,sd,eh){var c=nmSuCarry(eh.grp),k=0;Object.keys(c).forEach(function(p){k+=c[p].length;});var dr=nmSxDrops(nmHexOfNode(n)).length;if(!k&&!dr)return;
+/* sample-dropmenu(ダルマ「メニュー上の表示方法もわかりやすくする」): 地図と同じ紺の「⬇回収待ち」札と武器の画像。NM_DROPMENU='a'(別の行で先に出す)/'b'(今の行に札と画像)。false で従来 */
+function nmDropBadge(t){return '<span style="display:inline-block;background:#203040;border:1.5px solid #ffd060;color:#ffd060;border-radius:9px;padding:0 7px;font-size:11px;font-weight:900;white-space:nowrap;vertical-align:middle;width:max-content;align-self:flex-start">⬇'+t+'</span>';}
+function nmDropImgs(L,px){return '<span style="display:inline-flex;gap:3px;align-items:center">'+L.slice(0,4).map(function(x){return '<span style="display:inline-block;outline:1.5px solid #ffd060;border-radius:2px;line-height:0">'+(nmSuSwImg(x.kind,x.id,px,x.nat)||'')+'</span>';}).join('')+'</span>';}
+function nmSxRow(it,n,sd,eh){var dm=window.NM_DROPMENU===undefined?'a':window.NM_DROPMENU;if(dm){var DL=nmSxDrops(nmHexOfNode(n));if(DL.length){var c0=nmSuCarry(eh.grp),k0=0;Object.keys(c0).forEach(function(p){k0+=c0[p].length;});var dn0=DL.map(function(x){return nmSxName(x.kind,x.id);}).join('・');
+    if(dm==='a'){it.push({ic:'fire',img:nmDropImgs(DL,30),t:nmDropBadge(T('回収待ち')+' '+DL.length)+' <span style="color:#ffd060;font-weight:900">'+dn0+'</span>',sub:T('このヘクスに置いてある(持ち主なし)。タップで部隊のユニットに拾わせる(回収 dr<6)'),f:"nmSxOpen("+n+",'"+sd+"')"});
+      if(k0)it.push({ic:'fire',t:'支援火器の受け渡し('+k0+')',sub:'運ぶユニットを変える・同じヘクスの編成に渡す・置く',f:"nmSxOpen("+n+",'"+sd+"')"});return;}
+    if(dm==='b'){it.push({ic:'fire',img:nmDropImgs(DL,26),t:(k0?'支援火器の受け渡し('+k0+')':'支援火器を拾う')+' '+nmDropBadge(T('回収待ち')+' '+DL.length),sub:'置いてある: '+dn0+'　'+(k0?'運ぶユニットを変える・渡す・置く/拾う':'部隊のユニットに持たせる'),f:"nmSxOpen("+n+",'"+sd+"')"});return;}}}
+  var c=nmSuCarry(eh.grp),k=0;Object.keys(c).forEach(function(p){k+=c[p].length;});var dr=nmSxDrops(nmHexOfNode(n)).length;if(!k&&!dr)return;
   var dn='';try{dn=nmSxDrops(nmHexOfNode(n)).map(function(x){return nmSxName(x.kind,x.id);}).join('・');}catch(e){}
   if(!k&&dr&&window.NM_UACT!==0){it.push({ic:'fire',t:'支援火器を拾う　<span style="color:#c8a032">置いてある'+dr+'</span>',sub:(dn?dn+'　':'')+'このヘクスに置いてあるSWを部隊のユニットに持たせる',f:"nmSxOpen("+n+",'"+sd+"')"});return;} /* sample-unitact(ダルマ「支援火器を拾う・渡す」): SWを持っていなくて置いてある時は「拾う」 */
   it.push({ic:'fire',t:'支援火器の受け渡し'+(k?'('+k+')':'')+(dr?'　<span style="color:#c8a032">置いてある'+dr+'</span>':''),sub:(dr&&dn?'置いてある: '+dn+'　':'')+'運ぶユニットを変える・同じヘクスの編成に渡す・置く/拾う',f:"nmSxOpen("+n+",'"+sd+"')"});}
@@ -40771,7 +40778,7 @@ function nmRmSxItems(n){var R=NM_SX;if(!R)return nmRMenuItems(n);var it=[],L=NM_
       .concat(others.map(function(o){return [nmGrpLbl(o.slot)+' '+o.x.label.replace(/\[.*$/,''),"nmSxGive("+n+","+ci+",'"+o.slot+"',"+o.x.pid+")"];}));
     if(tg.length)it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">渡す</span>',btns:tg});
     it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">このヘクスに</span>',btns:[['置く',"nmSxDrop("+n+","+ci+",0)"],['捨てる',"nmSxDrop("+n+","+ci+",1)"]]});});
-  var dr=nmSxDrops(H);if(dr.length){it.push({sep:1});dr.forEach(function(x,di){it.push({ic:'fire',img:nmSuSwImg(x.kind,x.id,30),t:nmSxName(x.kind,x.id)+' <span style="font-size:11px;color:#c8a032">このヘクスに置いてある</span>'});
+  var dr=nmSxDrops(H);if(dr.length){it.push({sep:1});dr.forEach(function(x,di){it.push({ic:'fire',img:nmSuSwImg(x.kind,x.id,30),t:nmSxName(x.kind,x.id)+' '+(window.NM_DROPMENU===false?'<span style="font-size:11px;color:#c8a032">このヘクスに置いてある</span>':nmDropBadge(T('回収待ち')))});
     var tg2=its.filter(function(q){return !q.broken;}).map(function(q){return [q.label.replace(/\[.*$/,''),"nmSxPick("+n+","+di+","+q.pid+")"];});var RP=NM_SX&&NM_SX.recP;if(RP&&RP.di===di&&window.NM_SXDR!==false){var pq=its.filter(function(q){return q.pid===RP.pid;})[0];it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#ffd070">'+(pq?pq.label.replace(/\[.*$/,''):'')+' 回収の dr'+(pq&&pq.cx?'(CX +1)':'')+'</span>',btns:[1,2,3,4,5,6].map(function(k){return [String(k),"nmSxPickDr("+n+","+k+")"];}).concat([['やめる',"NM_SX.recP=null;nmSxRe("+n+")"]])});}else if(tg2.length)it.push({row:1,ic:'',t:'<span style="font-size:12px;color:#8899aa">回収(dr&lt;6)</span>',btns:tg2});});}
   if(!nmSxList().length&&!dr.length)it.push({ic:'info',t:'この編成は支援火器を持っていません'});
   it.push({sep:1});it.push({ic:'hex',t:'編成の準備を開く',sub:'OBから支援火器を持たせる',f:"BtRmClose();nmSuOpen('"+d.nat+"')"});
