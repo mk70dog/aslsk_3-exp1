@@ -14707,7 +14707,7 @@ function FJUDGE_IMPL(){
   var _fMissing=[];
   if(ph==="AFPh"){
     var hasMg=fst.grps.some(function(g){return g.sw.some(function(uid){return /^(mmg|hmg)/i.test(uid);});});
-    if(hasMg&&fst.afphMgMoved!==false)_fMissing.push({id:'fireMgMovedSec',label:'MMG/HMGのMPh(移動フェイズ)移動有無を確認してください'}); // MMG/HMG移動確認が未完了/「移動した」の場合は判定不可（ルール3.5）
+    if(hasMg&&fst.afphMgMoved!==false)_fMissing.push({id:'fireMgMovedSec',label:fst.afphMgMoved===true?'MMG/HMGは移動フェイズで動いたので、前進射撃では撃てません(3.5)。「使うSW」でMGを使わないにすると、分隊だけで撃てます':'MMG/HMGのMPh(移動フェイズ)移動有無を確認してください'}); // MMG/HMG移動確認が未完了/「移動した」の場合は判定不可（ルール3.5）
     // 2026-08追加(ダルマ指示「射撃資格：このPFPhに射撃を行なっていないユニット/SWのみAFPh
     // に射撃可をボタン選択で確認する」): PFPh射撃資格の確認が未完了/「行った」の場合は判定不可。
     if(fst.afphPfphFired!==false)_fMissing.push({id:'firePfphFiredSec',label:fst.afphPfphFired===true?'この部隊はPFPh(準備射撃)で撃ったので、AFPh(前進射撃)では撃てません(3.5)':'このPFPh(準備射撃フェイズ)に射撃を行なったかどうかを確認してください'});
@@ -38209,7 +38209,7 @@ function nmMfMissing(){var m=S.missingModal;if(!m||!m.items||!m.items.length)ret
 function nmMfIjFix(f){try{if(document.getElementById('nmIj')||(window.NM_AFPHFIX!==false&&NM_MF)){ /* v1884(ダルマのログ: 地図の射撃パネルで前進射→判定できません「PFPhに射撃を行なったか確認」): スポット判定(nmIj)が開いていない地図の射撃でも、地図の印から自動で決める。NM_AFPHFIX=false で従来 */if(f.afphPfphFired==null)f.afphPfphFired=false;if(f.afphMgMoved==null)f.afphMgMoved=false;
   /* v801(ダルマ「修正実施」): 地図の印から自動で決める。前進射撃=準備射撃で撃った印があれば撃てない・MMG/HMGを持つ編成が移動していればMG移動、防御射撃=臨機射撃で撃った印があれば最終射撃(First Fire状態) */
   var M=NM_MF,eh=nmMfFirerEh(),st=(eh&&eh.st)||{},hasMg=M&&M.slot?(nmGeList(M.slot).sw||[]).some(function(u){return /^(mmg|hmg)/.test(nmGeSwBase(u).id);}):false;
-  var full=false;try{full=nmModeNow()==='online';}catch(e){}if(!full){f.afphPfphFired=false;f.afphMgMoved=false;f.exFire=false;return;} /* v804(プレイ前確認): ライト版は射撃済・移動の状態をリアルの盤面で管理するので、地図の印では止めない(撃てる・未移動として判定) */
+  var full=false;try{full=nmModeNow()==='online';}catch(e){}if(!full){if(window.NM_AFPHMARK!==false){f.afphPfphFired=st.fired==='準備';f.afphMgMoved=!!(hasMg&&st.mv);f.exFire=false;return;}f.afphPfphFired=false;f.afphMgMoved=false;f.exFire=false;return;} /* v1885(ダルマ「準備射撃済みだが前進射撃ができる」): 判定モードでも、地図の「準備射撃」の印があれば前進射撃を止め、MMG/HMGを持つ部隊に移動の印があればMG移動とする。NM_AFPHMARK=false で従来(判定モードは止めない) */ /* v804(プレイ前確認): ライト版は射撃済・移動の状態をリアルの盤面で管理するので、地図の印では止めない(撃てる・未移動として判定) */
   f.afphPfphFired=st.fired==='準備';f.afphMgMoved=!!(hasMg&&st.mv);f.exFire=st.fired==='臨機';}}catch(e){}}
 function nmMfFirerEh(){var M=NM_MF;if(!M)return null;var L=nmSideList(M.sd).filter(function(x){return btNodeOf(x.boardId,x.col,x.row)===M.from;});return L.filter(function(x){return x.grp===M.slot;})[0]||L[0]||null;} /* v787: インスタント判定には前進射撃の資格確認の欄がないので、未実施・未移動として判定する */
 function nmMfJudge(n){var f=getFireState();if(!f||!f.rd||!f.wd)return;nmMfIjFix(f);if(NM_MF){NM_MF.reDice=0;NM_MF.edit=0;NM_MF.fpfDone=0;}f.res=null;FJUDGE();if(nmMfMissing()){nmMfReopen(n);return;}nmMfHistPush();nmMfMarkFired();Draw();if(nmMfFixedDiv()){BtRmClose();return;}nmMfReopen(n);}
