@@ -40380,7 +40380,7 @@ function nmRepoDo(fn,label){return fn().catch(function(e){if(e.st===401||e.st===
 /* v1865(ダルマ「コメントをつけて送ることはできる？」): 送る前にコメントを聞く(空でもよい)。ログは先頭に、スクショは shots/<時刻>_<端末>.txt に書く */
 function nmRepoAskCmt(what){var c='';try{c=prompt(what+'に付けるコメント(なくてもOK)','')||'';}catch(e){}return c===null?null:String(c).trim();}
 /* sample-cmtbox(ダルマ「ログ スクショのコメント入力を大きくする サンプル3」): prompt の代わりにアプリの窓。NM_CMTST='a'(中央の大きい窓)/'b'(下から出る広い窓+よく使う言葉)/'c'(スクショは先に選んで画像を見ながら書く)、false で従来の prompt */
-function nmCmtSt(){var v=window.NM_CMTST;return v===undefined?'a':v;}
+function nmCmtSt(){var v=window.NM_CMTST;return v===undefined?'c':v;}
 function nmCmtBox(what,cb,opt){opt=opt||{};var st=nmCmtSt();if(!st){cb(nmRepoAskCmt(what));return;}var o=document.getElementById('nmCmt');if(o)o.remove();o=document.createElement('div');o.id='nmCmt';
   var bottom=st==='b',W=bottom?'min(980px,100vw)':'min(720px,94vw)';
   o.style.cssText='position:fixed;inset:0;z-index:2147483001;background:#000b;display:flex;justify-content:center;align-items:'+(bottom?'flex-end':'center');
