@@ -1,0 +1,82 @@
+===== コメント: テスト =====
+===== 状態(2026/12/11 13:34:20) =====
+版: ASLSK3M-v12.1065
+シナリオ: S29
+ターン/フェイズ: T1表 pfph
+モード: judge　オートダイス: OFF
+画面の点の要素(v1506 右上が黒い件の調査): (833,64) b[123,52 739x20 static bgrgba(0,0,0,0)] > div[123,52 739x60 static bgrgba(0,0,0,0)] > div[113,42 760x560 static bgrgb(18,22,29)] | (833,258) textarea#nmDbgTa[123,120 739x429 static bgrgb(11,14,19)] > div[113,42 760x560 static bgrgb(18,22,29)] > div#nmDbg[0,0 985x644 fixed bgrgba(0,0,0,0.733)] | (833,451) textarea#nmDbgTa[123,120 739x429 static bgrgb(11,14,19)] > div[113,42 760x560 static bgrgb(18,22,29)] > div#nmDbg[0,0 985x644 fixed bgrgba(0,0,0,0.733)] | (490,258) textarea#nmDbgTa[123,120 739x429 static bgrgb(11,14,19)] > div[113,42 760x560 static bgrgb(18,22,29)] > div#nmDbg[0,0 985x644 fixed bgrgba(0,0,0,0.733)]
+地図: zoom 0.917 回転 0 scroll 0,10 / 929x591 crop div#losCropWrap[0,22 929x591 relative bgrgba(0,0,0,0)] map div#losMapWrap[-438,22 1651x591 relative bgrgba(0,0,0,0)] 画像 1800x645@-438,22 1651x591
+上の帯: safe-area-inset-top 32px / --nmsat min(32px,60px) / ホーム画面のアイコン
+GitHub書き込み: OK / 受信 変化なし0回・あり0回・読み直しなし0回
+1P/2P: このiPad p1 GER 自分4・相手0→2P USA 自分4・相手0→1P
+マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 相手は別のシナリオ(S25) / 最後 13:34:05 / 相手のデータ - / Gist あり
+開いている画面: なし
+保存: OK 最後 13:34:12　使用 404KB　大きい順: aslsk_bt_saves_v1 137KB・aslsk_map_backup 77KB・aslsk_jsaves_v1 77KB・aslsk_state_v1 69KB・aslsk_bt_v2 18KB
+画面: 980×644　Macintosh; Intel Mac OS X 10_15_7
+
+===== 前回(開き直す前)の記録 52件 =====
+12:19:22.960 処理時間: 地図の描き直し 50ms
+12:19:24.030 --- 記録開始 ASLSK3M-v12.1065 ---
+12:19:27.922 マップ同期: 送信 自軍4・敵軍2 この国 USA=f (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+12:19:28.760 空の部隊マーカー(起動): wO8 自軍 編成A / 編成のキー A0(USA) B4(USA) C4(USA) D3(USA) E4(GER) F4(GER) G4(GER) H2(GER) → 11:07:36 のバックアップ(LOS解除)から 9-2・7-4-7[E]・7-4-7[E] を戻した
+12:19:32.197 マップ同期: 送信 自軍4・敵軍2 この国 USA=f (aslsk_map_p1.json) 変わったもの: groups,lbl / 起動から2回目
+12:19:32.252 処理時間: 地図の描き直し 55ms / 50ms以上は2回目
+12:19:34.546 tap 831,484 div<div<div#losMapWrap
+12:19:35.093 tap 861,379 div<div<div#losMapWrap
+12:19:35.959 tap 849,480 div<div<div#losMapWrap
+12:19:36.910 tap 831,470 div<div<div#losMapWrap
+12:19:37.360 tap 865,388 div<div<div#losMapWrap
+12:19:41.375 tap 969,60 button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs<body
+12:19:41.462 click [] event.stopPropagation();nmFtMenu(this)
+12:19:42.754 tap 892,452 button.b.sm<div#nmFtMn<body
+12:19:43.644 tap 890,340 button.tb-reset<div<div#nmFtMn
+12:19:43.694 click [システム] event.stopPropagation();window.NM_JMCUR='sys';var mm=document.getElementById('nmFtMn');if(
+12:19:48.762 tap 854,482 span<button.b.sm<div
+12:19:48.868 click [📝 システムログ(16)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmDbgOp
+12:19:52.559 tap 450,103 button.b.sm<div<div
+12:19:52.645 click [🤖 Claudeに送る] nmDbgRepo()
+12:20:07.533 ログのコメント: テストログ
+12:20:07.539 重い処理 14894ms [🤖 Claudeに送る]
+12:20:07.814 (アプリ切替などで 15秒 停止。フリーズではない)
+12:20:10.147 tap 575,104 button.b.sm<div<div
+12:20:32.555 ログの送信に失敗: 書き込み 403
+12:20:33.090 (アプリ切替などで 22秒 停止。フリーズではない)
+12:20:34.504 tap 575,95 button.b.sm<div<div
+12:20:34.608 click [📷 スクショを送る] nmShotPick()
+12:20:39.059 重い処理 4452ms [📷 スクショを送る]
+12:20:39.528 (アプリ切替などで 4秒 停止。フリーズではない)
+12:20:44.926 tap 580,102 button.b.sm<div<div
+12:20:45.023 click [📷 スクショを送る] nmShotPick()
+12:20:47.440 重い処理 2418ms [📷 スクショを送る]
+12:20:48.042 (アプリ切替などで 2秒 停止。フリーズではない)
+12:21:40.345 スクリーンショットの送信に失敗: 書き込み 403
+12:21:40.662 (アプリ切替などで 40秒 停止。フリーズではない)
+12:21:42.016 tap 145,569 span<button.b.sm<div
+12:21:42.995 tap 146,581 span<button.b.sm<div
+12:21:43.141 click [✕] document.getElementById('nmDbg').remove()
+12:21:48.689 tap 967,384 svg<span<button.fa.g
+12:21:48.759 click [シナリオ] event.stopPropagation();nmScenView()
+12:21:50.050 tap 871,515 div<div<div.card
+12:21:52.219 tap 922,121 button.tb-reset.aslfullCardBtn<span.aslBtnPair.aslBtnPairC<div
+12:21:52.241 click [ORIG] event.stopPropagation();ASL_SK3_EX_CARD_OPEN('S29')
+12:21:53.159 tap 63,587 img<div#aslfullCardScroll<div#aslfullCardViewer
+12:21:54.077 tap 57,347 img<div#aslfullCardScroll<div#aslfullCardViewer
+12:21:54.975 tap 953,57 span<button#aslfullCardClose.b.sm<div
+12:21:55.058 click [✕] ASL_SK3_EX_CARD_CLOSE()
+12:21:56.008 tap 957,64 span<button.b.sm<div
+12:21:56.108 click [✕] nmScenViewClose()
+12:21:57.125 tap 80,493 div<div<div#losMapWrap
+12:21:58.391 tap 829,639 div.cd.phB<div#nmFtBot<body
+
+===== 今回の記録 11件(いちばん下が最新) =====
+13:34:03.479 --- 記録開始 ASLSK3M-v12.1065 ---
+13:34:04.578 tap 948,61 button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs<body
+13:34:04.629 click [] event.stopPropagation();nmFtMenu(this)
+13:34:05.216 マップ同期: 送信 自軍4・敵軍2 この国 USA=f (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+13:34:06.061 tap 879,498 button.tb-reset<div<div#nmFtMn
+13:34:06.155 click [システム] event.stopPropagation();window.NM_JMCUR='sys';var mm=document.getElementById('nmFtMn');if(
+13:34:07.030 tap 854,405 div<div#nmFtMn<body
+13:34:08.625 tap 826,487 span<button.b.sm<div
+13:34:08.730 click [📝 システムログ(6)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmDbgOp
+13:34:12.608 tap 450,91 button.b.sm<div<div
+13:34:12.725 click [🤖 Claudeに送る] nmDbgRepo()
