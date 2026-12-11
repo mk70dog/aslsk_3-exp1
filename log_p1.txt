@@ -1,113 +1,56 @@
-===== コメント: 分子を分母が超えている =====
-===== 状態(2026/12/11 17:40:34) =====
-版: ASLSK3M-v12.1075
+===== コメント: 直接ライブラリを選択する =====
+===== 状態(2026/12/11 19:49:33) =====
+版: ASLSK3M-v12.1076
 シナリオ: S28
 ターン/フェイズ: T1表 pfph
 モード: judge　オートダイス: OFF
-画面の点の要素(v1506 右上が黒い件の調査): (837,65) div[-1,-20 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-20 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-20 931x667 relative bgrgba(0,0,0,0)] | (837,259) div[-1,-20 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-20 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-20 931x667 relative bgrgba(0,0,0,0)] | (837,453) div[-1,313 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-20 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-20 931x667 relative bgrgba(0,0,0,0)] | (493,259) div[-1,-20 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-20 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-20 931x667 relative bgrgba(0,0,0,0)]
-地図: zoom 0.517 回転 0 scroll 1,52 / 931x667 crop - map div#losMapWrap[-1,-20 931x667 relative bgrgba(0,0,0,0)] 画像 1800x645@-1,-20 931x333 1800x645@-1,313 931x333
+画面の点の要素(v1506 右上が黒い件の調査): (837,38) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (837,151) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (837,265) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] | (493,151) div[-1,22 931x333 absolute bgrgba(0,0,0,0)] > div[-1,-311 931x667 absolute bgrgba(0,0,0,0)] > div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)]
+地図: zoom 0.517 回転 0 scroll 1,52 / 931x667 crop - map div#losMapWrap[-1,-311 931x667 relative bgrgba(0,0,0,0)] 画像 1800x645@-1,-311 931x333 1800x645@-1,22 931x333
 上の帯: safe-area-inset-top 32px / --nmsat min(32px,60px) / ホーム画面のアイコン
 GitHub書き込み: OK / 受信 変化なし0回・あり0回・読み直しなし0回
 1P/2P: このiPad p1 SOV 自分0・相手0→- GER 自分0・相手0→-
-マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 相手は別のシナリオ(S25) / 最後 17:38:56 / 相手のデータ - / Gist あり
+マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 相手は別のシナリオ(S25) / 最後 19:47:45 / 相手のデータ - / Gist あり
 開いている画面: なし
-保存: OK 最後 17:40:34　使用 404KB　大きい順: aslsk_bt_saves_v1 137KB・aslsk_jsaves_v1 77KB・aslsk_state_v1 74KB・aslsk_map_backup 72KB・aslsk_bt_v2 18KB
-画面: 985×647　Macintosh; Intel Mac OS X 10_15_7
+保存: OK 最後 19:49:31　使用 403KB　大きい順: aslsk_bt_saves_v1 137KB・aslsk_jsaves_v1 77KB・aslsk_state_v1 72KB・aslsk_map_backup 72KB・aslsk_bt_v2 18KB
+画面: 985×378　Macintosh; Intel Mac OS X 10_15_7
 
-===== 前回(開き直す前)の記録 75件 =====
-16:57:54.846 --- 記録開始 ASLSK3M-v12.1073 ---
-16:57:57.253 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
-16:58:00.026 tap 964,55 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
-16:58:00.151 click [] event.stopPropagation();nmFtMenu(this)
-16:58:01.795 tap 396,315 div<div<div#losMapWrap
-16:58:01.903 click [] LosMapClick(event)
-16:58:01.905 call BtRmClose()
-16:58:05.740 tap 859,261 div#btRm<body<html.is-tabl.hdr-noplate
-16:58:05.836 call BtRmClose()
-16:58:14.457 tap 955,101 svg<span<button.fa.g
-16:58:14.518 click [マルチ判定] event.stopPropagation();nmHqOpen()
-16:58:14.518 call nmHqOpen()
-17:07:33.201 (524秒 止まっていた。スリープ・画面ロック・アプリ切替の可能性が高い) 直前: マルチ判定
-17:07:37.621 tap 961,54 path<svg<button#nmFtMenuB.nb.nmFullOff
-17:07:37.711 click [] event.stopPropagation();nmFtMenu(this)
-17:07:39.667 tap 576,334 div<div<div#losMapWrap
-17:07:39.744 click [] LosMapClick(event)
-17:07:39.746 call BtRmClose()
-17:23:53.473 (948秒 止まっていた。スリープ・画面ロック・アプリ切替の可能性が高い)
-17:23:55.555 tap 259,86 div<div#nmHq<body
-17:24:02.054 tap 454,164 span<button.b<div
-17:24:02.143 click [射撃 A→B] nmHqFire()
-17:24:10.278 tap 456,166 span<button.b<div
-17:24:10.432 click [射撃 A→B] nmHqFire()
-17:24:19.812 tap 961,87 div#btRm<body<html.hdr-noplate.nm-adoff
-17:24:19.903 call BtRmClose()
-17:24:21.663 tap 972,100 span<button.fa.g<div#nmFtAct
-17:24:21.769 click [マルチ判定] event.stopPropagation();nmHqOpen()
-17:24:21.769 call nmHqOpen()
-17:24:23.089 tap 442,154 button.b<div<div#nmHq
-17:24:23.128 click [射撃 A→B] nmHqFire()
-17:24:28.579 tap 550,168 div<div<div#losMapWrap
-17:24:28.644 click [] LosMapClick(event)
-17:24:30.162 tap 752,153 div<div<div#losMapWrap
-17:24:30.261 click [砲 A] LosMapClick(event)
-17:24:30.278 call LosRunPixel()
-17:24:30.321 call losAutoApplyToAllTabs()
-17:24:32.179 tap 393,471 button<div#nmAbBd<body
-17:24:32.245 click [⚡判定] event.stopPropagation();nmIjOpen()
-17:24:32.245 call nmIjOpen()
-17:24:32.246 call nmIjDraw() IJ{ph:pfph,pick:null,place:null,tgt:h,emb:undefined,pmode:undefined,prepped:undefined,ea:undefined,eb:undefined}
-17:24:37.368 tap 65,196 span.coMk<b<button.ijB
-17:24:37.434 click [PzKpfw VG] nmIjSet('place',0)
-17:24:37.435 call nmIjSet(place,0) IJ{ph:pfph,pick:null,place:null,tgt:h,emb:0,pmode:undefined,prepped:0,ea:undefined,eb:undefined}
-17:24:37.505 処理時間: 地図の描き直し 69ms
-17:24:37.505 call btRmReopen(196)
-17:24:37.506 call BtRmClose()
-17:24:37.544 call nmIjDraw() IJ{ph:pfph,pick:0,place:null,tgt:h,emb:0,pmode:undefined,prepped:0,ea:0,eb:undefined}
-17:24:38.597 tap 642,203 button.ijB<div.ijTiles<div.ijFrm.ijFb
-17:24:38.662 click [IS-2] nmIjBPut(0)
-17:24:38.662 call nmIjBPut(0) IJ{ph:pfph,pick:0,place:null,tgt:h,emb:0,pmode:undefined,prepped:0,ea:0,eb:undefined}
-17:24:38.679 call nmIjDraw() IJ{ph:pfph,pick:0,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:0,eb:0}
-17:25:05.253 tap 734,369 span.nmGoL<button.ijGo.nmGoC<div.ijRow.ijGoBs
-17:25:05.288 click [ステップ2へ ▶] nmIjStageGo()
-17:25:05.334 call btRmReopen(196)
-17:25:05.335 call BtRmClose()
-17:25:05.449 call LosRunPixel()
-17:25:05.472 call btRmReopen(196)  → call BtRmClose()  ×2
-17:25:05.601 call losAutoApplyToAllTabs()
-17:25:05.716 重い処理 427ms [ステップ2へ ▶次の画面で出目を入れて判定]
-17:25:09.154 tap 581,538 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
-17:25:09.187 click [1] event.stopPropagation();nmPhuNag()
-17:25:10.567 tap 175,301 button.rmB<span.rmBtns<div.rmIt.rmRow
-17:25:10.631 click [準備] event.stopPropagation();NM_PHU=false;nmVfSet(196,'ph','PF');nmVfPendGo(196)
-17:25:10.650 call btRmReopen(196)
-17:25:10.650 call BtRmClose()
-17:25:12.227 tap 655,542 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
-17:25:12.266 click [2] event.stopPropagation();nmVfSet(196,'a',2)
-17:25:13.066 tap 694,575 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
-17:25:13.133 click [3] event.stopPropagation();nmVfSet(196,'b',3)
-17:25:13.150 call btRmReopen(196)
-17:25:13.150 call BtRmClose()
+===== 前回(開き直す前)の記録 6件 =====
+19:47:32.874 処理時間: 地図の描き直し 52ms
+19:47:34.488 --- 記録開始 ASLSK3M-v12.1075 ---
+19:47:35.910 tap 959,577 span#nmVerR.appVerSp<div#nmFullTabs<body
+19:47:36.130 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+19:47:36.651 tap 837,551 button.b.sm<div<div#appVerPop
+19:47:36.751 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
 
-===== 今回の記録 22件(いちばん下が最新) =====
-17:38:55.020 --- 記録開始 ASLSK3M-v12.1075 ---
-17:38:55.972 call LosRunPixel()
-17:38:56.015 call losAutoApplyToAllTabs()
-17:38:56.595 call nmIjOpen()
-17:38:56.597 call nmIjDraw() IJ{ph:pfph,pick:0,place:null,tgt:0,emb:undefined,pmode:undefined,prepped:undefined,ea:undefined,eb:undefined}
-17:38:56.660 call nmIjDraw() IJ{ph:pfph,pick:0,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:undefined,eb:undefined}
-17:38:56.666 読み込み直し後にスポット判定を復帰
-17:38:56.858 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
-17:38:58.989 tap 269,440 div.ijBox<div#nmIj<body
-17:39:04.902 tap 946,39 button.ijX.nmBkU<div.ijHd<div.ijBox
-17:39:05.049 click [✕] nmIjClose()
-17:39:05.049 call nmIjClose() IJ{ph:pfph,pick:0,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:undefined,eb:undefined}
-17:39:07.703 tap 957,61 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
-17:39:07.712 click [] event.stopPropagation();nmFtMenu(this)
-17:39:11.886 tap 807,502 button.b.sm<div#nmFtMn<body
-17:39:11.984 click [📝 システムログ送信 (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
-17:39:22.486 tap 856,193 button<span<div
-17:39:22.568 click [選択] nmLsPick()
-17:39:42.188 tap 287,451 textarea#nmLsTa<div<div
-17:39:42.356 click [← 📝 システムログ送信 → Claude ✕] event.stopPropagation()
-17:40:34.459 tap 544,557 button<div<div#nmLs
-17:40:34.558 click [送信 ログ・スクショ1枚] nmLsSend()
+===== 今回の記録 31件(いちばん下が最新) =====
+19:47:43.857 --- 記録開始 ASLSK3M-v12.1076 ---
+19:47:45.260 マップ同期: 送信 自軍0・敵軍0 この国 -=- (aslsk_map_p1.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+19:47:51.188 tap 948,60 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:47:51.253 click [] event.stopPropagation();nmFtMenu(this)
+19:47:53.108 tap 833,507 button.b.sm<div#nmFtMn<body
+19:47:53.152 click [📝 システムログ送信 (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+19:48:06.920 tap 893,132 button.nmBkU.nmRnd<div<div
+19:48:07.002 click [✕] nmLsClose()
+19:48:07.650 tap 953,52 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+19:48:07.680 click [] event.stopPropagation();nmFtMenu(this)
+19:48:15.665 tap 546,288 div<div<div#losMapWrap
+19:48:16.121 click [砲 A B] LosMapClick(event)
+19:48:16.151 call LosRunPixel()
+19:48:16.180 call losAutoApplyToAllTabs()
+19:48:16.760 tap 943,57 button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs<body
+19:48:16.820 click [] event.stopPropagation();nmFtMenu(this)
+19:48:20.503 tap 819,505 button.b.sm<div#nmFtMn<body
+19:48:20.630 click [📝 システムログ送信 (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+19:48:23.935 tap 867,193 button<span<div
+19:48:24.054 click [選択] nmLsPick()
+19:48:32.864 tap 867,198 button<span<div
+19:48:32.958 click [選択] nmLsPick()
+19:48:47.554 tap 899,118 span<button.nmBkU.nmRnd<div
+19:48:48.680 処理時間: 地図の描き直し 51ms
+19:48:49.521 tap 872,206 button<span<div
+19:48:49.637 click [選択] nmLsPick()
+19:49:00.611 tap 184,431 textarea#nmLsTa<div<div
+19:49:02.070 tap 196,436 textarea#nmLsTa<div<div
+19:49:02.180 click [← 📝 システムログ送信 → Claude ✕] event.stopPropagation()
+19:49:32.907 tap 159,232 button<div<div#nmLs
+19:49:33.027 click [送信 ログ・スクショ1枚] nmLsSend()
