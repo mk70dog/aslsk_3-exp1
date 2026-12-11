@@ -38855,6 +38855,26 @@ function nmMcParse(r){if(!r||r==='-')return null;var m;if(r==='PTC')return {k:'P
 var NM_MC=null; /* {key, r, res:{idx:{dr,fin,ok}}} */
 function nmMcUnitMor(x){var D=UNITS[x.nat]||{},u=((x.kind==='smc'?D.smc:D.mmc)||[]).filter(function(q){return q.lbl===x.label;})[0];var w=(x.kind==='smc'&&x.wounded)?1:0;return u?{mor:u.mor-w,cmd:(u.cmd||0)+w}:{mor:null,cmd:0};} /* v405: 負傷SMCは士気・指揮修正が1悪化(3.2.3) */
 function nmMcLdrDrm(items,res){var best=0;items.forEach(function(x,i){if(x.kind!=='smc'||x.broken||x.pinned)return; /* v896: PINの指揮官は修正を使えない(3.2.3) */var r=res[x.pid];if(r&&!r.ok)return;var c=nmMcUnitMor(x).cmd;if(c<best)best=c;});return best;}
+/* sample-mcsw(ダルマ「MC PTC の際に同じタイプのユニットがある場合わかりにくいので各ユニットの運搬しているSWも表示する サンプル5」): NM_MCSW='a'(名前の後に(LMG))/'b'(カウンターの横にSWの画像)/'c'(金の札)/'d'(下の行に「運搬:」)/'e'(同じ種類が2つ以上の時だけ①②+札)。false で従来 */
+function nmMcSwOf(slot,x){var o=[];try{var d=nmGeList(slot);(d.sw||[]).forEach(function(u){if((d.own||{})[u]===x.pid){var b=nmGeSwBase(u),t=SWT.filter(function(w){return w.id===b.id;})[0];o.push({kind:'sw',id:b.id,nm:String((t&&(t.short||t.lbl||t.name))||b.id).split(/\s/)[0].toUpperCase()});}});
+  (nmSuLwList(slot)||[]).forEach(function(e){if(e.pid===x.pid){var w=LATW_DATA.filter(function(q){return q.id===e.id;})[0];o.push({kind:'lw',id:e.id,nm:String((w&&(w.short||w.name))||e.id).split(/\s/)[0].toUpperCase()});}});
+  var sv=nmGeSaved(slot);((sv&&sv.dc)||[]).forEach(function(c){if(c&&c.own===x.pid)o.push({kind:'dc',id:'dc',nm:'DC'});});}catch(e){}return o;}
+function nmMcSwSt(){var v=window.NM_MCSW;return v===undefined?'a':v;}
+function nmMcSwDeco(slot,items,i,nat,px){var st=nmMcSwSt(),x=items[i],r={t:'',img:'',sub:'',btn:''};if(!st)return r;var L=nmMcSwOf(slot,x),nms=L.map(function(q){return q.nm;}).join('・');
+  var same=items.filter(function(y){return y.label===x.label;}),no=same.indexOf(x)+1,dup=same.length>1;
+  if(nms)r.btn=' '+nms;else if(dup)r.btn=' (SWなし)';
+  if(st==='a'){if(nms)r.t=' <span style="color:#ffd060;font-weight:900">('+nms+')</span>';}
+  else if(st==='b'){r.img=L.map(function(q){return nmSuSwImg(q.kind,q.id,px-4,nat)||'';}).join('');}
+  else if(st==='c'){r.t=nms?' <span style="display:inline-block;background:#3a2c08;border:1.5px solid #ffc840;color:#ffd060;border-radius:9px;padding:0 7px;font-size:12px;font-weight:900">⚙ '+nms+'</span>':' <span style="display:inline-block;border:1px solid #556;color:#8899aa;border-radius:9px;padding:0 6px;font-size:11px">SWなし</span>';}
+  else if(st==='d'){r.sub=nms?'運搬: '+nms:'運搬: なし';}
+  else if(st==='e'){if(!dup){r.btn='';return r;}var cn='①②③④⑤⑥'.charAt(no-1)||('#'+no);r.t=' <b style="color:#7fd0ff">'+cn+'</b> <span style="display:inline-block;background:#3a2c08;border:1.5px solid #ffc840;color:#ffd060;border-radius:9px;padding:0 7px;font-size:12px;font-weight:900">'+(nms||'SWなし')+'</span>';r.btn=' '+cn+(nms?' '+nms:'');}
+  var pill=function(t,on){return '<span style="display:inline-block;background:'+(on?'#3a2c08':'transparent')+';border:1.5px solid '+(on?'#ffc840':'#556')+';color:'+(on?'#ffd060':'#8899aa')+';border-radius:9px;padding:0 6px;font-size:11px;font-weight:900;white-space:nowrap">'+t+'</span>';};
+  if(st==='a')r.bh=nms?'<span style="color:#ffd060;font-weight:900;font-size:12px">('+nms+')</span>':'';
+  else if(st==='b')r.bh=L.map(function(q){return nmSuSwImg(q.kind,q.id,24,nat)||'';}).join('');
+  else if(st==='c')r.bh=nms?pill('⚙ '+nms,1):pill('SWなし',0);
+  else if(st==='d')r.bh='<span style="font-size:10px;color:#9fb2c8;line-height:1.1;text-align:left">運搬<br><b style="color:#ffd060;font-size:12px">'+(nms||'なし')+'</b></span>';
+  else if(st==='e')r.bh=dup?'<b style="color:#7fd0ff;font-size:15px">'+('①②③④⑤⑥'.charAt(no-1)||no)+'</b>'+pill(nms||'SWなし',!!nms):'';
+  return r;}
 function nmMcSection(it,n,te,r,key,reopen,opt){ /* 射撃の結果(IFT)rの士気チェックを itに積む。v746: opt.pick=1なら1ユニットずつ選んで振る(回復と同じ形) */
   var P=nmMcParse(r);if(!P||!te)return;var sg=function(v){return (v>=0?'+':'')+v;};
   if(!NM_MC||NM_MC.key!==key)NM_MC={key:key,r:r,res:{}};var M=NM_MC;
@@ -38869,19 +38889,19 @@ function nmMcSection(it,n,te,r,key,reopen,opt){ /* 射撃の結果(IFT)rの士�
   if(M.casDone)it.push({ic:'x',t:'<span style="color:#ff6060">損耗: '+M.casDone+'</span>'});
   if(P.kia&&!M.kiaDone&&items.length)it.push({row:1,ic:'x',t:'KIAの適用',sub:M.kiaMan?'下のユニットごとに「混乱」「✕」で自分で決めます':'自動=無作為に'+Math.min(P.kia,items.length)+'ユニット除去・残りは混乱',btns:M.kiaMan?[['← 自動に戻す',"NM_MC.kiaMan=0;"+reopen+"("+n+")"]]:[['🎲 自動で適用(無作為)',"nmMcKia("+n+",'"+te.grp+"','"+reopen+"')"],['✋ 自分で選ぶ',"NM_MC.kiaMan=1;"+reopen+"("+n+")"]]}); /* v426 / v1083 */
   if(M.kiaDone)it.push({ic:'x',t:'<span style="color:#ff6060">KIA: '+M.kiaDone+'</span>'});
-  if(P.kia){if(M.kiaMan||M.kiaDone)items.forEach(function(x,i){it.push({row:1,ic:'sel',img:vaslCtrHTML('u:'+(x.nat||d.nat)+'|'+x.label,26)||'',t:x.label+(x.broken?' <span style="color:#ff6060">混乱</span>':''),btns:[[(x.broken?'✓':'')+'混乱',"nmStUnitTog("+n+",'"+te.grp+"',"+i+",'broken');"+reopen+"("+n+")"],['✕ 除去',"nmMcDel("+n+",'"+te.grp+"',"+i+",'"+reopen+"')"]]});});return;}
+  if(P.kia){if(M.kiaMan||M.kiaDone)items.forEach(function(x,i){var dK=nmMcSwDeco(te.grp,items,i,d.nat,26);it.push({row:1,ic:'sel',img:(vaslCtrHTML('u:'+(x.nat||d.nat)+'|'+x.label,26)||'')+dK.img,t:x.label+dK.t+(x.broken?' <span style="color:#ff6060">混乱</span>':''),btns:[[(x.broken?'✓':'')+'混乱',"nmStUnitTog("+n+",'"+te.grp+"',"+i+",'broken');"+reopen+"("+n+")"],['✕ 除去',"nmMcDel("+n+",'"+te.grp+"',"+i+",'"+reopen+"')"]]});});return;}
   it.push({ic:'fire',t:'全員の士気チェックを振る',sub:'指揮官→分隊の順に2D6',f:"nmMcRollAll("+n+",'"+te.grp+"','"+reopen+"')"});
   var order=items.map(function(x,i){return i;}).sort(function(a,b){return (items[a].kind==='smc'?0:1)-(items[b].kind==='smc'?0:1);});
   var pk=!!(opt&&opt.pick&&order.length>1);if(pk){var can=order.filter(function(i){var x=items[i];return !M.res[x.pid]&&!(x.broken&&P.k==='PTC');});if(M.pick==null||order.indexOf(M.pick)<0||(!M.pickMan&&M.res[(items[M.pick]||{}).pid]&&can.length))M.pick=can.length?can[0]:order[0];
     var cnt={},seq={};order.forEach(function(i){cnt[items[i].label]=(cnt[items[i].label]||0)+1;});
-    it.push({row:1,ic:'sel',t:'チェックするユニット',btns:order.map(function(i){var x=items[i],rr=M.res[x.pid];seq[x.label]=(seq[x.label]||0)+1;return [(M.pick===i?'✓':'')+x.label+(cnt[x.label]>1?' ('+seq[x.label]+')':'')+(rr?(rr.ok?' ○':' ×'):''),"NM_MC.pick="+i+";NM_MC.pickMan=1;"+reopen+"("+n+")"];})});}
+    it.push({row:1,ic:'sel',t:'チェックするユニット',btns:order.map(function(i){var x=items[i],rr=M.res[x.pid];seq[x.label]=(seq[x.label]||0)+1;var dB=nmMcSwDeco(te.grp,items,i,d.nat,30);if(!M.btnDeco)M.btnDeco={};M.btnDeco[i]=dB.bh||'';return [(M.pick===i?'✓':'')+x.label+(dB.btn?dB.btn:(cnt[x.label]>1?' ('+seq[x.label]+')':''))+(rr?(rr.ok?' ○':' ×'):''),"NM_MC.pick="+i+";NM_MC.pickMan=1;"+reopen+"("+n+")"];})});}
   (M.gone||[]).forEach(function(g){it.push({ic:'x',t:'<span style="color:#ff6060">'+g+'</span>'});});
   order.forEach(function(i){if(pk&&i!==M.pick&&i!==M.lastI)return;var onlyRes=pk&&i!==M.pick;var x=items[i],mm=nmMcUnitMor(x),rr=M.res[x.pid],md=P.drm+(x.kind==='smc'?0:ld);
-    var tt=x.label+'　士気'+(mm.mor||'?')+(md?' DRM'+sg(md):'');
+    var dS=nmMcSwDeco(te.grp,items,i,d.nat,30);var tt=x.label+dS.t+'　士気'+(mm.mor||'?')+(md?' DRM'+sg(md):'');
     if(rr)tt+='　→ DR'+rr.dr+(md?sg(md):'')+'='+rr.fin+' <b style="color:'+(rr.ok?'#3ca878':'#ff6060')+'">'+rr.txt+'</b>';
     else if(x.broken)tt+=' <span style="color:#ff6060">(混乱中: 失敗で損耗・原DR12で除去)</span>';
     if(x.wounded)tt+=' <span style="color:#ffb040">負傷</span>';
-    it.push({ic:'sel',img:vaslCtrHTML('u:'+(x.nat||d.nat)+'|'+x.label,30)||'',t:tt});
+    it.push({ic:'sel',img:(vaslCtrHTML('u:'+(x.nat||d.nat)+'|'+x.label,30)||'')+dS.img,t:tt,sub:dS.sub||undefined});
     if(rr&&rr.promo)nmPromoRows(it,n,'mc',x.pid,rr.promo); /* v426 */
     if(!onlyRes&&!rr&&!(x.broken&&P.k==='PTC'))[[2,3,4,5,6,7],[8,9,10,11,12]].forEach(function(vs,j){it.push({row:1,cmp:1,ic:j?'':'fire',t:'<span style="font-size:12px;color:#8899aa">'+(j?'':'DR')+'</span>',btns:vs.map(function(v){return [v,"nmMcSet("+n+",'"+te.grp+"',"+i+","+v+",'"+reopen+"')"];})});});});
   (M.ll||[]).forEach(function(L,li){var its=nmGeList(te.grp).items,el=its.filter(function(x){var m=nmMcUnitMor(x).mor;return x.pid!==L.pid&&m!=null&&m<L.mor&&!(L.k==='LLTC'&&(x.broken||x.pinned&&!L.done[x.pid]&&false));});
@@ -45400,7 +45420,7 @@ function nmCoBtn(id,fb,on,lab){nmCoCss();var c=id?nmCtrChip(id,NM_CO_PX):'';retu
 function uidOf(lb,nat){try{if(nat){var i=nmCtrUid(nat,lb);if(i)return i;}var ns=nmSuNats();for(var k=0;k<ns.length;k++){var j=nmCtrUid(ns[k],lb);if(j)return j;}}catch(e){}return null;}
 var UR=/^(\d-\d-\d(?:\[[^\]]+\])?(?:\(HS\)|\(乗員\))?|\d{1,2}-\d)(\s*\(登録\))?$/; /* v1444: 10-2 もカウンターに */ /* v1019: 独軍 2-2-8(乗員) も64pxのカウンターに */
 function apply(){if(busy)return;busy=1;try{
- document.querySelectorAll('#btRm .rmIt button.rmB').forEach(function(x){if(x.getAttribute('data-ctr'))return;var it=x.closest('.rmIt'),tx=it&&it.querySelector('.rmTx');if(!tx||!/チェックするユニット/.test(tx.textContent))return;x.setAttribute('data-ctr','1');var m=/^\s*(\d-\d-\d\[[^\]]+\](?:\(HS\))?)/.exec(x.textContent.trim());if(!m)return;var id=uidOf(m[1]),h=id&&nmCoBtn(id,'');if(!h)return;x.innerHTML=h;});
+ document.querySelectorAll('#btRm .rmIt button.rmB').forEach(function(x){if(x.getAttribute('data-ctr'))return;var it=x.closest('.rmIt'),tx=it&&it.querySelector('.rmTx');if(!tx||!/チェックするユニット/.test(tx.textContent))return;x.setAttribute('data-ctr','1');var m=/^\s*(\d-\d-\d\[[^\]]+\](?:\(HS\))?)/.exec(x.textContent.trim());if(!m)return;var id=uidOf(m[1]),h=id&&nmCoBtn(id,'');if(!h)return;var dk='';try{var mi=/NM_MC\.pick=(\d+)/.exec(x.getAttribute('onclick')||'');if(mi&&NM_MC&&NM_MC.btnDeco)dk=NM_MC.btnDeco[mi[1]]||'';}catch(e){}x.innerHTML=dk?'<span style="display:inline-flex;align-items:center;gap:5px">'+h+dk+'</span>':h;});
  var nat=(typeof NM_SC!=='undefined'&&NM_SC)?NM_SC.nat:((typeof NM_IJ!=='undefined'&&NM_IJ)?NM_IJ.nat:null);
  document.querySelectorAll('#nmCcSc,#nmIj .ijGrid,#nmMc,#nmSu').forEach(function(box){box.querySelectorAll('*').forEach(function(e){if(e.getAttribute&&e.getAttribute('data-ctr'))return;var f=e.firstChild;if(!f||f.nodeType!==3)return;var t=f.textContent.trim(),m=UR.exec(t);if(!m)return;if(e.closest('.nmScRegBox'))return;if(box.id==='nmSu'&&e.closest('.chip,.u'))return; /* v1023: 編成の準備のOB/編成タイルは実カウンター付き。ラベルを二重にカウンター化して指揮官が別国籍・重なって化けていた */e.setAttribute('data-ctr','1');var nt=nat;try{if(box.id==='nmCcSc'&&window.NM_CCS&&!window.NM_SC){var dw=e.closest('[data-w]');if(dw){nt=dw.getAttribute('data-w')==='a'?NM_CCS.an:NM_CCS.dn;}else{var gs=box.querySelectorAll('div[style*="grid-template-columns"]'),g=e.closest('div[style*="grid-template-columns"]');nt=(g&&g===gs[0])?NM_CCS.an:NM_CCS.dn;} /* v1445: 攻撃側の2つ目の欄(クラス低下・損耗)が防御側の国籍の色になっていた */}}catch(x){} /* v1013: 白兵戦は攻撃側/防御側で国籍が違う(指揮官9-1などが独軍の青になっていた) */var id=uidOf(m[1],nt),c=id&&nmCtrChip(id,NM_CO_PX);if(!c)return;var pv=e.previousElementSibling;if(pv&&pv.querySelector&&pv.querySelector('img,canvas,svg')){pv.innerHTML=c;}else{var w=document.createElement('span');w.innerHTML=c;e.parentNode.insertBefore(w,e);}f.textContent='';});});
 }catch(e){}busy=0;}
