@@ -47051,13 +47051,15 @@ function nmPhuLock(it){if(it&&NM_PHU&&window.NM_PHHL!=='0')it.forEach(function(x
   return it;}
 ['nmRmVFireItems','nmRmMFireItems','nmRmVmItems','nmRmLwItems'].forEach(function(k){var o=window[k];if(typeof o!=='function')return;window[k]=function(){return nmPhuLock(o.apply(this,arguments));};});
 function nmLwPendGo(n){var W=NM_LW;if(!W||!W.pend)return;var P=W.pend;W.pend=null;NM_TGT_EH=nmSideList(P.sd)[P.i];nmLwSet(n,'tgt',P.tn);}
+/* sample-lwimg(ダルマ「HMG カウンター表示」): 軽対戦車兵器で攻撃するの「兵器」のボタンに、そのSW(HMG・MMG・ATR)やPF・PSK・BAZのカウンターを付ける。NM_LWIMG=false で文字だけ */
+function nmLwBtnImg(x,eh){try{var w=x.w;if(w.uid)return nmUstSwImg(w.uid,30)||'';var nat=eh&&eh.grp?nmGeList(eh.grp).nat:undefined;return nmSuSwImg('lw',w.id,30,nat)||'';}catch(e){return '';}}
 function nmRmLwItems(n){var W=NM_LW;if(!W)return nmRMenuItems(n);var it=[],L=NM_SIDE_LBL[W.sd],eh=nmUnitAt(nmHexOfNode(W.n),W.sd),list=eh?nmLwList(eh):[],sg=function(v){return (v>=0?'+':'')+v;};
   it.push(W.tgt!=null?{ic:'back',t:'← 目標の選択に戻る',sub:'ほかの目標を選び直す',f:"nmLwSet("+n+",'tgt',null)"}:{ic:'back',t:'← 戻る',sub:'軽対戦車兵器で攻撃する',f:"NM_LW=null;btRmReopen("+n+")"});it.push({sep:1});
   var pfw=eh?nmPfWep(nmGeList(eh.grp).nat):null;
   if(pfw){var lim=nmPfLimit();it.push({row:1,ic:'fire',t:'<span style="font-size:13px">PF'+(nmPfOff()?'':'　残り<b>'+Math.max(0,lim.limit-lim.used)+'</b>/'+lim.limit)+'</span>',btns:[[(nmPfOff()?'':'✓')+'使う',"nmPfSetOff("+n+",false)"],[(nmPfOff()?'✓':'')+'使わない(SSR)',"nmPfSetOff("+n+",true)"]]});} /* v431 */
   if(!list.length){it.push({ic:'info',t:'この編成の国籍で使える軽対戦車兵器がありません',sub:pfw?'PFはこのシナリオでは使わない設定です':''});return it;}
   var w=nmLwW(W.wid),phu1=NM_PHU&&window.NM_VF1SCR!==false; /* v1753: 軽対戦車兵器も1画面に(v1752 と同じ) */
-  if(!W.res){it.push({row:1,ic:'fire',t:'兵器',btns:list.map(function(x){return [(W.wid===x.w.id?'✓':'')+x.w.lbl,"nmLwSet("+n+",'wid','"+x.w.id+"')"];})});
+  if(!W.res){it.push({row:1,ic:'fire',t:'兵器',btns:list.map(function(x){var im=window.NM_LWIMG!==false?nmLwBtnImg(x,eh):'';return [(W.wid===x.w.id?'✓':'')+(im?'<span style="display:inline-flex;align-items:center;gap:6px">'+im+'<span>'+x.w.lbl+'</span></span>':x.w.lbl),"nmLwSet("+n+",'wid','"+x.w.id+"')"];})});
     it.push({row:1,ic:'route',t:'フェイズ',btns:[['PFPh','準備'],['DFF','臨機'],['DFPh','防御'],['AFPh','前進射']].map(function(x){return [(!NM_PHU&&W.ph===x[0]?'✓':'')+x[1],"NM_PHU=false;nmLwSet("+n+",'ph','"+x[0]+"');nmLwPendGo("+n+")"];})});if(NM_PHU){it.push({ic:'info',t:'<span style="color:#ffd060;font-size:13px">↑ '+T('フェイズを選んでください')+'</span>',sub:phu1?(W.pend?'選んだ目標: '+W.pend.nm+'。フェイズを選ぶと判定に進みます':'目標を先に選んでもかまいません'):T('選ぶと判定の設定とダイスが出ます')});if(!phu1)return it;}}
   else it.push({row:1,ic:'fire',t:'<span><span style="color:'+L.col+'">'+L.nm+'</span> '+nmGrpLbl(W.slot)+'　'+(w?w.lbl:'')+'</span>',btns:[['設定を変える',"nmLwSet("+n+",'a',0)"]]});
   it.push({sep:1});
