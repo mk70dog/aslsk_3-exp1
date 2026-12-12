@@ -39227,7 +39227,9 @@ function nmFbGet(k){var v='';try{v=localStorage.getItem('aslsk_fb_'+k)||'';}catc
 function nmFbSet(k,v){try{if(v==null||v==='')localStorage.removeItem('aslsk_fb_'+k);else localStorage.setItem('aslsk_fb_'+k,String(v));}catch(e){}}
 function nmFbUrl(){var u=nmFbGet('url').trim().replace(/\/+$/,'');if(u&&!/^https:\/\//.test(u))u='https://'+u;return u;}
 function nmFbReady(){return !!(nmFbUrl()&&nmFbGet('key')&&nmFbGet('room').length>=20);}
-function nmFbOn(){return window.NM_FIREBASE!==false&&nmFbGet('on')==='1'&&nmFbReady();}
+function nmFbOn(){return window.NM_FIREBASE!==false&&(nmNoGist()||nmFbGet('on')==='1')&&nmFbReady();}
+/* v1895(ダルマ「古い GitHub(Gist) での同期は廃止にする」): 同期はいつも Firebase。Gist の切り替え・トークン/Gist ID の欄は出さず、Gist では同期しない(GitHub は Claude へのログ送信だけに使う)。NM_NOGIST=false で従来 */
+function nmNoGist(){return window.NM_NOGIST!==false;}
 function nmFbEnc(n){return String(n).replace(/\./g,',');}
 function nmFbDec(n){return String(n).replace(/,/g,'.');}
 function nmFbBase(){return nmFbUrl()+'/aslsk/'+encodeURIComponent(nmFbGet('room'));}
@@ -39388,13 +39390,13 @@ function nmFbDraw(){var o=document.getElementById('nmFb');if(!o)return;var on=nm
   var st=nmFbStat(),col=NM_FB.live&&on?'#6fe08a':(NM_FB.err&&on?'#ff8a8a':'#9fb2c8');
   o.innerHTML='<div style="width:min(560px,94vw);max-height:90vh;overflow:auto;background:#12161d;border:1px solid #3a4250;border-radius:14px;padding:16px 18px;color:#e8eef4;font-size:14px">'+
    '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><b style="font-size:16px">🔥 '+T('同期の方法')+'</b><span style="margin-left:auto;color:'+col+';font-weight:800">'+st+'</span><button class="b sm" onclick="document.getElementById(\'nmFb\').remove()" style="margin:0 0 0 8px">✕</button></div>'+
-   '<div style="display:flex;gap:6px;margin-bottom:12px">'+[['0','GitHub Gist'],['1','Firebase']].map(function(x){var a=(x[0]==='1')===on;return '<button class="b sm" onclick="nmFbMode('+x[0]+')" style="flex:1;margin:0;height:38px;font-size:15px;'+(a?'background:#ffd060;color:#14171d;border-color:#ffd060':'')+'">'+(a?'✓ ':'')+x[1]+'</button>';}).join('')+'</div>'+
+   (nmNoGist()?'<div style="font-size:12px;color:#9fb2c8;margin-bottom:10px">'+T('同期はいつも Firebase です(GitHub Gist の同期は終わりました)')+'</div><div style="display:none">':'<div style="display:flex;gap:6px;margin-bottom:12px">')+[['0','GitHub Gist'],['1','Firebase']].map(function(x){var a=(x[0]==='1')===on;return '<button class="b sm" onclick="nmFbMode('+x[0]+')" style="flex:1;margin:0;height:38px;font-size:15px;'+(a?'background:#ffd060;color:#14171d;border-color:#ffd060':'')+'">'+(a?'✓ ':'')+x[1]+'</button>';}).join('')+'</div>'+
    '<div style="font-size:12px;color:#9fb2c8">'+T('データベースの URL')+'</div>'+I('url','https://xxxx-default-rtdb.asia-southeast1.firebasedatabase.app')+
    '<div style="font-size:12px;color:#9fb2c8">'+T('ウェブ API キー')+'</div>'+I('key','AIza...')+
    '<div style="font-size:12px;color:#9fb2c8">'+T('ルーム鍵(2台で同じもの・20文字以上)')+'</div><div style="display:flex;gap:6px;align-items:center">'+I('room','')+'<button class="b sm" onclick="nmFbRoomNew()" style="margin:-5px 0 0;white-space:nowrap">'+T('作る')+'</button><button class="b sm" onclick="nmFbCopy()" style="margin:-5px 0 0;white-space:nowrap">'+T('コピー')+'</button></div>'+
    '<div style="display:flex;gap:6px;margin-top:6px"><button class="b sm" onclick="nmFbSave()" style="flex:1;margin:0;height:38px;color:#6fe08a;border-color:#3f8f5a">'+T('保存してつなぐ')+'</button><button class="b sm" onclick="nmFbTest()" style="flex:1;margin:0;height:38px">'+T('テスト(書いて読む)')+'</button></div>'+
    (window.NM_FBFILE!==0?'<div style="display:flex;gap:6px;margin-top:6px"><button class="b sm" onclick="nmFbExport()" style="flex:1;margin:0;height:38px">📤 '+T('ファイルに書き出す')+'</button><button class="b sm" onclick="nmFbImport()" style="flex:1;margin:0;height:38px">📥 '+T('ファイルから読み込む')+'</button></div>':'')+ /* sample-fbfile(ダルマ「ファイルにてインポート エクスポートを追加」) */
-   '<div id="nmFbMsg" style="font-size:12px;color:#9fb2c8;margin-top:8px;line-height:1.5">'+(NM_FB.err&&on?'⚠ '+NM_FB.err+'<br>':'')+(on?T('受け取り')+' '+NM_FB.n+T('回')+' / '+T('送信')+' '+NM_FB.wr+T('回')+(NM_FB.lastEv?' / '+T('最後に届いた')+' '+new Date(NM_FB.lastEv).toLocaleTimeString():''):T('Firebase に切り替えると、GitHub の回数制限を気にせず、変わったらすぐ相手に届きます。'))+'<br>'+T('2台とも同じ URL・API キー・ルーム鍵を入れて Firebase にしてください。Gist の設定は残るので、いつでも戻せます。')+'</div></div>';}
+   '<div id="nmFbMsg" style="font-size:12px;color:#9fb2c8;margin-top:8px;line-height:1.5">'+(NM_FB.err&&on?'⚠ '+NM_FB.err+'<br>':'')+(on?T('受け取り')+' '+NM_FB.n+T('回')+' / '+T('送信')+' '+NM_FB.wr+T('回')+(NM_FB.lastEv?' / '+T('最後に届いた')+' '+new Date(NM_FB.lastEv).toLocaleTimeString():''):(nmNoGist()?'':T('Firebase に切り替えると、GitHub の回数制限を気にせず、変わったらすぐ相手に届きます。')))+(nmNoGist()?'':'<br>')+(nmNoGist()?T('2台とも同じ URL・API キー・ルーム鍵を入れて「保存してつなぐ」を押してください。'):T('2台とも同じ URL・API キー・ルーム鍵を入れて Firebase にしてください。Gist の設定は残るので、いつでも戻せます。'))+'</div></div>';}
 /* sample-fbfile: URL・API キー・ルーム鍵をファイル(ASLSK_sync_*.json)に書き出す/読み込む。もう1台の iPad へ AirDrop・ファイルで渡して同じ設定にする。読み込んだら欄に入れるだけ(「保存してつなぐ」で確定) */
 function nmFbExport(){nmFbRead();var gt=gistGetToken(),gi=gistGetId();if(!nmFbReady()&&!(gt&&gi)){btToast(T('Firebase か GitHub Gist の設定を先に入れてください'));return;}var J={app:'ASLSK3M',kind:'sync-settings',v:2,mode:nmFbGet('on')==='1'?'firebase':'gist',url:nmFbUrl(),key:nmFbGet('key'),room:nmFbGet('room'),gistToken:gt,gistId:gi,at:new Date().toISOString()} /* Firebase と GitHub Gist の両方 */,d=new Date(),z=function(x){return (x<10?'0':'')+x;},nm='ASLSK_sync_'+d.getFullYear()+z(d.getMonth()+1)+z(d.getDate())+'.json',txt=JSON.stringify(J,null,2),blob=new Blob([txt],{type:'application/json'});
   try{var f=new File([blob],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:nm}).then(function(){btToast(T('同期の設定を書き出しました'));}).catch(function(e){if(e&&e.name!=='AbortError')nmFbDl(blob,nm);});return;}}catch(e){}nmFbDl(blob,nm);}
@@ -42024,7 +42026,7 @@ function nmSyCfgOpen(){try{var mn=document.getElementById('nmFtMn');if(mn)mn.rem
    +sec('①','このiPad')+box(seg(rl==='p1','1P','',"localStorage.setItem('aslsk_mapsync_side','p1')")+seg(rl==='p2','2P','',"localStorage.setItem('aslsk_mapsync_side','p2')"))
    +(nat?'<div style="margin-top:6px">'+nat+'</div>':'<div style="font-size:11px;color:#8fa6bd;margin-top:4px">'+T('このiPadの国は、シナリオを選ぶと選べます')+'</div>')
    +sec('②','同期のしかた')+box(seg(lv==='none','同期ナシ',T('この端末だけ'),"nmJsSet('none')")+seg(lv==='lite','同期ライト',T('部隊の登録')+'<br>'+T('ターン表'),"nmJsSet('lite')")+seg(lv==='all','同期オール',T('ライト')+'＋'+T('部隊の状態')+'<br>'+T('マップの情報'),"nmJsSet('all')"))
-   +(window.NM_SYONE!==false?sec('③','同期の方法')+nmSyFbBox():'')+(window.NM_SYONE!==false&&nmFbOn()?'':sec('③','GitHub(Gist)')+'<div style="font-size:12px;margin-bottom:6px;color:'+(gc?'#6fe08a':'#ff9a9a')+'">'+(gc?'✓ '+T('設定済み'):'✕ '+T('未設定(2台で同じトークンとGist IDを入れてください)'))+'</div>'
+   +(window.NM_SYONE!==false?sec('③','同期の方法')+nmSyFbBox():'')+(window.NM_SYONE!==false&&(nmFbOn()||nmNoGist())?'':sec('③','GitHub(Gist)')+'<div style="font-size:12px;margin-bottom:6px;color:'+(gc?'#6fe08a':'#ff9a9a')+'">'+(gc?'✓ '+T('設定済み'):'✕ '+T('未設定(2台で同じトークンとGist IDを入れてください)'))+'</div>'
    +'<div style="display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;font-size:12px"><span style="color:#9ab">'+T('トークン')+'</span><input type="password" value="'+String(tok).replace(/"/g,'&quot;')+'" placeholder="ghp_..." onchange="gistSetToken(this.value);nmSyCfgRe()" style="background:#0e1218;color:#e8eef4;border:1px solid #39414f;border-radius:6px;padding:6px;font:12px monospace"><span style="color:#9ab">Gist ID</span><input value="'+String(gid).replace(/"/g,'&quot;')+'" onchange="gistSetId(this.value);nmSyCfgRe()" style="background:#0e1218;color:#e8eef4;border:1px solid #39414f;border-radius:6px;padding:6px;font:12px monospace"></div>')
    +'<button class="b" style="margin:14px 0 0;width:100%;height:46px;font-weight:900;color:#ffd060;border-color:#c8a032" onclick="nmSyCfgClose();nmGsSync()">⇅ '+T('今すぐ同期')+'</button></div>';}
 function nmAiNoSync(){try{return typeof btActive==='function'&&!!btActive();}catch(e){return false;}} /* v1580(ダルマ「AI対戦は常に同期をなしにする」) */
@@ -42043,7 +42045,7 @@ function nmAsKick(){if(!nmAsOn())return;clearTimeout(NM_GS.kt);NM_GS.kt=setTimeo
 (function(){var o=saveState,sig=null;saveState=function(){var r=o.apply(this,arguments);try{if(typeof nmGsBtnOn==='function'&&nmGsBtnOn()&&nmsRole()&&S.scen&&S.scen.sel){var sc=S.scen.sel,G=nmGsOwn((S.savedGroups&&S.savedGroups[sc])||{}),x=sc+JSON.stringify(Object.keys(G).sort().map(function(k){return [k,nmGsGrpCore(G[k])];}));if(sig!==null&&x!==sig)nmAsKick();sig=x;}}catch(e){}return r;};})();
 function nmAsLoop(){if(NM_GS.loop)return;try{NM_GS.ts=nmAsTurnSig();NM_GS.ps=nmAsPfSig();}catch(e){}setTimeout(function(){try{if(nmAsOn()&&nmsRole()&&GIST_CONFIGURED()&&S.scen&&S.scen.sel)nmGsSync({auto:1});}catch(e){}},1500);NM_GS.loop=setInterval(function(){try{if(document.visibilityState!=='visible'||!nmAsOn()||!nmGsBtnOn()||!nmsRole()||!GIST_CONFIGURED()||!(S.scen&&S.scen.sel))return;var gap=(nmFbOn()&&window.NM_FBFAST!==false)?3000:20000;if(Date.now()-(NM_GS.lastAuto||0)<gap-500)return;NM_GS.lastAuto=Date.now();nmGsSync({auto:1});}catch(e){}},3000);} /* v1805(ダルマ「おすすめで実施」): Firebase の時は部隊の登録・ターン表・部隊の状態を3秒ごと、地図は変更から1秒で送る(Gist の時は従来の20秒・5秒)。NM_FBFAST=false で従来 */
 function nmAsTurnLbl(t){var ph=(PHASE_SEQ.filter(function(x){return x.id===t.phase;})[0]||{}).lbl||'';return 'ターン'+t.cur+(t.half?' 裏':' 表')+(ph?'('+ph+')':'');}
-function nmGsSync(o){o=o||{};var Q=!!o.auto,sc=S.scen&&S.scen.sel;if(nmMvTestOn()){if(!Q)btToast(T('試し移動中は同期しません'));return;}if(!sc){if(!Q)btToast('シナリオを選んでください');return;}
+function nmGsSync(o){o=o||{};var Q=!!o.auto,sc=S.scen&&S.scen.sel;if(nmNoGist()&&!nmFbOn()){if(!Q)btToast(T('同期できません: Firebase のルーム鍵を設定してください(同期の設定 → ③ 設定を開く)'));return;}if(nmMvTestOn()){if(!Q)btToast(T('試し移動中は同期しません'));return;}if(!sc){if(!Q)btToast('シナリオを選んでください');return;}
   if(!GIST_CONFIGURED()){if(!Q)btToast('GitHub Gistの設定がありません(シナリオタブ「BATTLE RECORD」の同期設定でトークンとGist IDを入れてください)');return;}
   var rl=nmsRole();if(!rl){if(!Q)nmGsRoleAsk();return;}if(NM_GS.busy){if(!Q)btToast('同期中です');return;}
   if(!Q&&(nmsMan()||window.NM_SYNCRETRY!==false)&&nmsMode()==='auto'){ /* sample-syncretry: 自動同期がONでも ⇅同期 を押したらマップも送って受け取る */try{nmDbg('マップ同期: 手動(⇅同期)で送信・受信');}catch(e){}setTimeout(function(){nmsPush(function(){setTimeout(function(){nmsPull(false);},800);});},1500);} /* sample-msman: 手動の時は編成の同期のあとにマップも送って受け取る */
@@ -57895,7 +57897,7 @@ function gistSetId(v){
   if(m)id=m[1];
   try{ localStorage.setItem('aslsk_gist_id',id); }catch(e){}
 }
-function GIST_CONFIGURED(){ return !!(gistGetToken()&&gistGetId()); }
+function GIST_CONFIGURED(){ try{if(typeof nmNoGist==='function'&&nmNoGist()&&typeof nmFbOn==='function'){if(nmFbOn())return true;return false;}}catch(e){} return !!(gistGetToken()&&gistGetId()); } /* v1895: Gist 同期は廃止。Firebase がつながる時だけ「同期できる」 */
 function GIST_SET_TOKEN_UI(v){ gistSetToken(v); Draw(); }
 function GIST_SET_ID_UI(v){ gistSetId(v); Draw(); }
 // 2026-08追加(ダルマ指示「設定のエクスポート・インポートを追加したい」): Gist同期設定
@@ -57947,7 +57949,7 @@ function SREC_TOGGLE_GIST(){ S.scen.showGist=!S.scen.showGist; Draw(); }
 // pull(Gist取得)→merge(id基準、同一idはupdatedAtが新しい方を採用)→push(マージ結果をGistへ書き戻し)
 // の順で実行し、他端末とも収束させる。silent=trueの場合は成功時のトースト表示を省略する
 // (記録画面を開いた時・保存/削除の都度、裏で自動的に走らせるための引数)。
-function GIST_SYNC(silent){
+function GIST_SYNC(silent){if(nmNoGist()&&!nmFbOn()){if(!silent)btToast(T('同期できません: Firebase のルーム鍵を設定してください(同期の設定 → ③ 設定を開く)'));try{nmDbg('同期: Firebase が未設定のため止める(Gist 同期は廃止)');}catch(e){}return;}
   if(!GIST_CONFIGURED()){
     if(!silent)showToast(T('先にトークンとGist IDを設定してください'),'red');
     return;
@@ -58012,7 +58014,7 @@ function GIST_SYNC(silent){
   });
 }
 /* v1867(ダルマ「設定がgithubのまま」): Firebase同期がONなら「同期設定(Firebase)」に。GitHub のトークン・Gist ID は「GitHub の設定(予備・Claudeに送る用)」に畳む。NM_FBALL=false で従来 */
-function renderScenGistBlock(){if(typeof nmFbAll==='function'&&nmFbAll())return renderScenFbBlock();return renderScenGistBlock0();}
+function renderScenGistBlock(){if((typeof nmFbAll==='function'&&nmFbAll())||(typeof nmNoGist==='function'&&nmNoGist()))return renderScenFbBlock();return renderScenGistBlock0();}
 function renderScenFbBlock(){var show=!!S.scen.showGist,gh=!!S.scen.showGh,rm=String(nmFbGet('room')||'');
   var h='<div style="margin-top:8px"><button class="tb-reset" style="width:100%;height:28px;font-size:12px" onclick="SREC_TOGGLE_GIST()">'+(show?'▲':'▼')+' '+T('同期設定(Firebase)')+'</button>';
   if(show){h+='<div style="background:#000000;border:1px solid #2f6b4a;border-radius:3px;padding:8px 9px;margin-top:5px">';
