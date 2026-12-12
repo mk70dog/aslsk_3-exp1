@@ -46906,11 +46906,11 @@ function nmLwPendSet(n,what){var W=NM_LW;if(!W||W.pend==null)return;var tn=W.pen
 (function(){var oI=nmRmLwItems;nmRmLwItems=function(n){var it=oI.apply(this,arguments);try{var W=NM_LW;if(!W||W.tgt!=null)return it;var w=nmLwW(W.wid);if(!w)return it;
   var at=-1;for(var i=0;i<it.length;i++){if(it[i]&&it[i].t==='目標を選ぶ'){at=i;break;}}if(at<0)return it;var add=[];
   if(W.pend!=null){var N=BTG.nodes[W.pend];add.push({ic:'tgt',t:'<span style="color:#ffd070">@'+N.nm+T(' に何がいますか？')+'</span>',sub:T('相手の車両か、建物内の歩兵(SCW)を選ぶ')});
-    nmLwFoeNats().forEach(function(k){var vs=nmIjVehs(k).filter(function(o){return o.kind==='veh';});if(vs.length)add.push({row:1,ic:'',t:'<span style="font-size:12px">'+nmNatLbl(k)+'</span>',btns:vs.map(function(o){return [o.nm,"nmLwPendSet("+n+",'"+o.id+"')"];})});});
+    nmLwFoeNats().forEach(function(k){var vs=nmIjVehs(k).filter(function(o){return o.kind==='veh';});if(vs.length)add.push({row:1,ic:'',t:'<span style="font-size:12px">'+nmNatLbl(k)+'</span>',btns:vs.map(function(o){return [nmLwVehLb(o),"nmLwPendSet("+n+",'"+o.id+"')"];})});});
     if(w.scw&&N.bldgT)add.push({ic:'tgt',t:T('建物内の歩兵(SCW)'),f:"nmLwPendSet("+n+",'scw')"});
     add.push({ic:'x',t:T('ヘクスを選び直す'),f:"NM_LW.pend=null;nmLwPick("+n+",null)"});}
   else{add.push({ic:'tgt',t:'<span style="color:#3ca878">'+T('地図で撃てるヘクスを選ぶ')+'</span>',sub:T('目標のヘクスをタップ(射程とLOSはタップした時に調べる)'),f:"nmLwPick("+n+",null)"});
-    var rows=[];nmLwFoeNats().forEach(function(k){var vs=nmIjVehs(k).filter(function(o){return o.kind==='veh';});if(vs.length)rows.push({row:1,ic:'',t:'<span style="font-size:12px">'+nmNatLbl(k)+'</span>',btns:vs.map(function(o){return [o.nm,"nmLwPick("+n+",'"+o.id+"')"];})});});
+    var rows=[];nmLwFoeNats().forEach(function(k){var vs=nmIjVehs(k).filter(function(o){return o.kind==='veh';});if(vs.length)rows.push({row:1,ic:'',t:'<span style="font-size:12px">'+nmNatLbl(k)+'</span>',btns:vs.map(function(o){return [nmLwVehLb(o),"nmLwPick("+n+",'"+o.id+"')"];})});});
     if(rows.length||w.scw){add.push({ic:'sel',t:T('シナリオの相手から選ぶ'),sub:T('地図に置いていない時。選んだ後、地図で撃てるヘクスをタップ')});add=add.concat(rows);if(w.scw)add.push({row:1,ic:'',t:'',btns:[[T('建物内の歩兵(SCW)'),"nmLwPick("+n+",'scw')"]]});}}
   it.splice.apply(it,[at+1,0].concat(add));}catch(e){console.log('lw tgt',e);}return it;};})();
 /* sample(ダルマ指示「砲撃 車両 時も対戦車兵器と同じようにする」): 主砲・砲の射撃で相手のマーカーが無い時(ある時も)、軽対戦車兵器と同じく
@@ -47052,6 +47052,8 @@ function nmPhuLock(it){if(it&&NM_PHU&&window.NM_PHHL!=='0')it.forEach(function(x
 ['nmRmVFireItems','nmRmMFireItems','nmRmVmItems','nmRmLwItems'].forEach(function(k){var o=window[k];if(typeof o!=='function')return;window[k]=function(){return nmPhuLock(o.apply(this,arguments));};});
 function nmLwPendGo(n){var W=NM_LW;if(!W||!W.pend)return;var P=W.pend;W.pend=null;NM_TGT_EH=nmSideList(P.sd)[P.i];nmLwSet(n,'tgt',P.tn);}
 /* sample-lwimg(ダルマ「HMG カウンター表示」): 軽対戦車兵器で攻撃するの「兵器」のボタンに、そのSW(HMG・MMG・ATR)やPF・PSK・BAZのカウンターを付ける。NM_LWIMG=false で文字だけ */
+/* sample-lwimg(ダルマ「シャーマンもカウンター表示」): 軽対戦車兵器の「シナリオの相手から選ぶ」の車両ボタンも実カウンター(スポット判定と同じ nmCoBtn) */
+function nmLwVehLb(o){if(window.NM_LWIMG===false)return o.nm;try{var co=nmCoBtn(o.id,'',false,o.nm);if(co)return co;var c=nmCtrChip(o.id,34);if(c)return '<span style="display:inline-flex;align-items:center;gap:6px">'+c+'<span>'+o.nm+'</span></span>';}catch(e){}return o.nm;}
 function nmLwBtnImg(x,eh){try{var w=x.w;if(w.uid)return nmUstSwImg(w.uid,30)||'';var nat=eh&&eh.grp?nmGeList(eh.grp).nat:undefined;return nmSuSwImg('lw',w.id,30,nat)||'';}catch(e){return '';}}
 function nmRmLwItems(n){var W=NM_LW;if(!W)return nmRMenuItems(n);var it=[],L=NM_SIDE_LBL[W.sd],eh=nmUnitAt(nmHexOfNode(W.n),W.sd),list=eh?nmLwList(eh):[],sg=function(v){return (v>=0?'+':'')+v;};
   it.push(W.tgt!=null?{ic:'back',t:'← 目標の選択に戻る',sub:'ほかの目標を選び直す',f:"nmLwSet("+n+",'tgt',null)"}:{ic:'back',t:'← 戻る',sub:'軽対戦車兵器で攻撃する',f:"NM_LW=null;btRmReopen("+n+")"});it.push({sep:1});
