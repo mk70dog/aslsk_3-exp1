@@ -38234,8 +38234,12 @@ function f0res(){var f=getFireState();return !!(f&&f.res);}
 /* v1045(ダルマ「全部実施」): FPの内訳(兵+SW)と判定履歴(取り消す・同じ出目で再計算)。DRM内訳・士気判定・故障の記録は既存(v425/nmMcSection) */
 var NM_MFH=[];
 function nmMfFpBreak(slot){try{var d=nmGeList(slot),a=[],t=0;(d.items||[]).forEach(function(x){if(x.broken||x.out||x.ufired||x.kind==='smc')return;var v=nmCCFp(x)||0;a.push(String(x.label).replace(/\(乗員\)/,'')+' '+v);t+=v;});(d.sw||[]).forEach(function(u){var w=SWT.filter(function(q){return q.id===nmGeSwBase(u).id;})[0];if(!w||/^FT/.test(w.lbl||''))return;var v=+w.fp||0;a.push(String(w.lbl||w.id).replace(/\s*#\d+/,'')+' '+v);t+=v;});return a.length?a.join(' + ')+' = '+t:'';}catch(e){return '';}}
-function nmMfHistPush(){try{var M=NM_MF,f=getFireState();if(!M||!f||!f.res||!f.res.ift)return;var rr=rm(f.res.ift.r),te=nmTgtAt(nmSideList(M.sd==='f'?'e':'f'),M.tgt);NM_MFH.push({a:nmGrpLbl(M.slot),b:te?nmMfTgtName(te):'',fp:f.res.fp,col:f.res.ift.col,rd:f.rd,wd:f.wd,raw:f.res.raw,mod:f.res.mod,t:rr.t,c:rr.c});if(NM_MFH.length>8)NM_MFH.shift();}catch(e){}}
-function nmMfUndo(n){var e=NM_MFH.pop();UndoLast();try{nmMfReopen(n);}catch(x){}}
+function nmMfHistPush(){try{var M=NM_MF,f=getFireState();if(!M||!f||!f.res||!f.res.ift)return;var rr=rm(f.res.ift.r),te=nmTgtAt(nmSideList(M.sd==='f'?'e':'f'),M.tgt);var _pv=null;try{var _H=nmHexOfNode(M.from),_eh=_H&&nmUnitAt(_H,M.sd);_pv={n:M.from,sd:M.sd,slot:M.slot,fired:_eh&&_eh.st?(_eh.st.fired||null):null,u:(nmGeList(M.slot).items||[]).map(function(x){return [x.pid,x.ufired||null,!!x.out];})};}catch(e){}NM_MFH.push({a:nmGrpLbl(M.slot),b:te?nmMfTgtName(te):'',fp:f.res.fp,col:f.res.ift.col,rd:f.rd,wd:f.wd,raw:f.res.raw,mod:f.res.mod,t:rr.t,c:rr.c,pv:_pv});if(NM_MFH.length>8)NM_MFH.shift();}catch(e){}}
+function nmMfUndo(n){var e=NM_MFH.pop();UndoLast();if(window.NM_MFUNDOFIRED!==false&&e&&e.pv)nmMfUndoFired(e.pv);try{nmMfReopen(n);}catch(x){}}
+/* v1896(ダルマ「取消しをしても射撃済みになるので修正」): 判定の取り消しで、撃った部隊の射撃済の印とユニットの射撃済/不参加も撃つ前に戻す。NM_MFUNDOFIRED=false で従来 */
+function nmMfUndoFired(pv){try{var H=nmHexOfNode(pv.n),eh=H&&nmUnitAt(H,pv.sd);if(eh){eh.st=eh.st||{};if(pv.fired)eh.st.fired=pv.fired;else delete eh.st.fired;}
+  var d=nmGeList(pv.slot),m={};(pv.u||[]).forEach(function(a){m[a[0]]=a;});(d.items||[]).forEach(function(x){var a=m[x.pid];if(!a)return;if(a[1])x.ufired=a[1];else delete x.ufired;x.out=a[2];});
+  var g=nmGeActive(pv.slot);if(g){try{fgRecomputeFromPicker(g);}catch(e){}}try{nmGeSync(pv.slot);}catch(e){}try{saveState();}catch(e){}try{Draw();}catch(e){}nmDbg('判定の取り消し: 射撃済を撃つ前に戻す');}catch(e){}}
 function nmMfRedo(n){var e=NM_MFH[NM_MFH.length-1],f=getFireState();if(!e||!f)return;f.rd=e.rd;f.wd=e.wd;nmMfJudge(n);}
 function nmMfPendGo(n){var M=NM_MF;if(!M||!M.pend)return;var P=M.pend;M.pend=null;NM_TGT_EH=nmSideList(P.sd)[P.i];nmMfTgt(n,P.tn);}
 function nmRmMFireItems(n){
