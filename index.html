@@ -42355,7 +42355,7 @@ function nmOldTabPop(btn){var id='nmOtPop',old=document.getElementById(id);if(ol
   setTimeout(function(){var off=function(e){var p=document.getElementById(id);if(!p){document.removeEventListener('pointerdown',off,true);return;}if(!p.contains(e.target)&&e.target!==btn){p.remove();document.removeEventListener('pointerdown',off,true);}};document.addEventListener('pointerdown',off,true);},0);}
 function nmAbArm(){NM_AB_ARM=!NM_AB_ARM;NM_TOOL=null;nmFtActFill();if(NM_AB_ARM)btToast(T('タップで起点A→目標BのLOSを測る'));} /* v502: 選んだ時もポインターの説明と同じ文 */
 /* v493(ダルマ指示「≡メニュー 編成の下にシナリオ(和訳)・その下にシナリオ(原文)」): 地図の上に、選んでいるシナリオの内容(シナリオタブの見出し〜OB)と、原文のシナリオカード */
-function nmScenView(){var sid=S.scen&&S.scen.sel;if(!sid){btToast('シナリオを選んでください');return;}var o=document.getElementById('nmScV');if(o)o.remove();
+function nmScenView(){var sid=S.scen&&S.scen.sel;if(!sid){if(window.NM_SCENPICK!==0&&typeof nmTvOpen==='function'){try{nmTvOpen('scen');return;}catch(e){}}btToast('シナリオを選んでください');return;} /* v1898(ダルマ「ツールバー シナリオボタン シナリオ未選択時はシナリオ選択画面を表示」) NM_SCENPICK=0 で従来 */var o=document.getElementById('nmScV');if(o)o.remove();
   var d=document.createElement('div'),kf0=S.scen.kitFilter;S.scen.kitFilter=null; /* v736: シナリオタブの絞り込み(キット)が選択中シナリオと違うとカードの中身が出なかった。表示の間だけ合わせる */
   try{d.innerHTML=SCEN_PAGE();}catch(e){S.scen.kitFilter=kf0;btToast('シナリオを表示できませんでした');return;}S.scen.kitFilter=kf0;var kids=[].slice.call(d.children,1);
   var sc=curScen(),v=document.createElement('div');v.id='nmScV';
