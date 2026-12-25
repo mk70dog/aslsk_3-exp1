@@ -39828,7 +39828,7 @@ function nmCvSpItems(it,n,C,sg){var K=nmCvSpCalc();
   it.push({row:1,ic:'tgt',t:'目標の歩兵',btns:K.its.map(function(q){var on=!!(C.cvt||{})[q.x.pid];return [(on?'✓':'')+nmCcaLbl(q.x)+(q.x.broken?'(混乱)':'')+(q.x.cx?'(CX)':'')+' CCV'+nmCvCcv(q.x,false,K.all0),"nmCvSpTog("+n+",'t',"+q.x.pid+")"];})});
   if(!K.sel.length){it.push({ic:'info',t:'<span style="color:#ffd060">↑ 目標の歩兵を選んでください</span>'});return;}
   if(!K.selW.length||K.fp<=0){it.push({ic:'info',t:'<span style="color:#ffd060">↑ 使う機関銃を選んでください</span>'});return;}
-  it.push({ic:'fire',t:'<span>FP'+K.fp+(K.mot?'(Motion×½)':'')+' 対 CCV'+K.d+'　<b>'+CCT_R[K.ri]+'</b>　除去# <b>'+K.kill+'</b>'+(K.drm?'　DRM <b>'+sg(K.drm)+'</b>':'')+'</span>',sub:'除去#未満=目標全員除去・同じ=1ユニット損耗(無作為)'});
+  it.push({ic:'fire',t:'<span>FP'+K.fp+(K.mot?'(Motion×½)':'')+' 対 CCV'+K.d+'　<b>'+CCT_R[K.ri]+'</b>　除去# <b>'+K.kill+'</b>'+(K.dl.length?'　DRM <b>'+sg(K.drm)+'</b>（'+K.dl.map(T).join('・')+'）':'')+'</span>',sub:'除去#未満=目標全員除去・同じ=1ユニット損耗(無作為)'});
   it.push({ic:'fire',t:'反撃のDRを振る',f:"nmCvSpGo("+n+",0)"});
   [[2,3,4,5,6,7],[8,9,10,11,12]].forEach(function(vs,j){it.push({row:1,cmp:1,ic:j?'':'fire',t:'<span style="font-size:12px;color:#8899aa">'+(j?'':'DR')+'</span>',btns:vs.map(function(v){return [v,"nmCvSpGo("+n+","+v+")"];})});});}
 function nmCvCtrItems(it,n,C,sg){if(window.NM_CVSPLIT!==false){var _st=nmCvCtrPre(it,n,C);if(_st)return;nmCvSpItems(it,n,C,sg);return;}
