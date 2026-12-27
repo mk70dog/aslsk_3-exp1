@@ -40001,7 +40001,11 @@ function nmRtCalc(){var R=NM_RT,E=nmRtEnemies(R.sd),its=nmGeList(R.slot).items||
 function nmRtEqOf(slot,br){var d=nmGeList(slot),g=nmGeActive(slot),sv=nmGeSaved(slot),pids={},o=[];(br||[]).forEach(function(x){pids[x.pid]=1;});
   (d.sw||[]).forEach(function(uid){var own=(d.own||{})[uid];if(own!=null&&pids[own])o.push({k:'sw',uid:uid,pp:nmSuPP('sw',String(uid).replace(/_\d+$/,'')),own:own});});
   ((g?g.latw:(sv&&sv.latw))||[]).forEach(function(e){var L=latwNormEntry(e);if(L.pid!=null&&pids[L.pid])o.push({k:'lw',id:L.id,pp:nmSuPP('lw',L.id),own:L.pid});});
-  ((sv&&sv.dc)||[]).forEach(function(e){if(e&&e.own!=null&&pids[e.own])o.push({k:'dc',pp:1,own:e.own});});return o;}
+  ((sv&&sv.dc)||[]).forEach(function(e){if(e&&e.own!=null&&pids[e.own])o.push({k:'dc',pp:1,own:e.own});});
+  /* fix-rtsw(ダルマ「アプリの潰走を実施したら MMG を置いていった」): 持ち主が決まっていない SW(編成の swOwner に無い・持ち主がもういない)は、編成に統制状態の MMC が残らない時、潰走する MMC が持つ(IPC に空きのある MMC へ。SK 3.6: IPC 以内の SW は持ったまま潰走・放棄できない) */
+  try{if(window.NM_RTSW!==false){var items=d.items||[],ids={};items.forEach(function(x){ids[x.pid]=1;});var stay=items.some(function(x){return x.kind==='mmc'&&!x.broken&&!pids[x.pid];});var mm=(br||[]).filter(function(x){return x.kind!=='smc'&&x.kind!=='sw';});
+    if(!stay&&mm.length){var load={};o.forEach(function(q){load[q.own]=(load[q.own]||0)+q.pp;});(d.sw||[]).forEach(function(uid){var own=(d.own||{})[uid];if(own!=null&&ids[own])return;var pp=nmSuPP('sw',String(uid).replace(/_\d+$/,''));var best=null,bf=-99;mm.forEach(function(x){var f=nmSuIPC(x,d.nat)-(load[x.pid]||0)-pp;if(f>bf){bf=f;best=x;}});if(best){load[best.pid]=(load[best.pid]||0)+pp;o.push({k:'sw',uid:uid,pp:pp,own:best.pid,auto:1});}});}}}catch(e){console.log('rtsw',e);}
+  return o;}
 function nmRtEqRm(slot,q){var g=nmGeActive(slot),sv=nmGeSaved(slot);[g,sv].forEach(function(G){if(!G)return;
   if(q.k==='sw'){G.sw=(G.sw||[]).filter(function(u){return u!==q.uid;});if(G.swOwner)delete G.swOwner[q.uid];}
   else if(q.k==='lw'&&G.latw){var i=-1;G.latw.forEach(function(e,j){var L=latwNormEntry(e);if(i<0&&L.id===q.id&&L.pid===q.own)i=j;});if(i>=0)G.latw.splice(i,1);}});
