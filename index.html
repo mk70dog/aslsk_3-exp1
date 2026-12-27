@@ -1010,6 +1010,12 @@ html[data-full="1"] #hdrHotFull{box-shadow:0 0 8px 3px rgba(60,255,120,.7)}
 #hdrOutSeg{left:79.75%!important;top:24.3%!important;width:12.25%!important;height:70%!important}
 </style>
 <style id="hdrHideCss">/* v494 sample(ダルマ指示「上部画像なしでターン表部から表示」) */html.hdr-noplate #stickytop{display:none!important}/* v495(バグ修正 ダルマ報告「上に余白」): bodyがすでに安全領域ぶん下げているので二重にしない */</style>
+<style id="nmHipMCss">#nmHipM{position:fixed;left:10px;top:50%;transform:translateY(-50%);z-index:9650;width:330px;max-height:calc(100vh - 120px);overflow-y:auto;background:#141922f2;border:2px solid #a58cff;border-radius:14px;padding:12px;box-shadow:0 8px 28px #000c;font-family:AppFont,AppJP,monospace;color:#e8eef4;display:flex;flex-direction:column;gap:7px}
+#nmHipM .hmT{font-size:15px;font-weight:900;color:#c9b8ff}#nmHipM .hmS{font-size:12px;color:#aab4c0;line-height:1.5}#nmHipM .hmC{font-size:18px;font-weight:900;color:#ffd070}
+#nmHipM .hmR{display:flex;flex-direction:column;gap:5px;border:1px solid #3a4250;border-radius:9px;padding:7px 8px;background:#1b212b}#nmHipM .hmHx{color:#7ec8e3;font-weight:800}#nmHipM .hmU{font-size:11px;color:#8fa6bd}#nmHipM .hmNg{margin-left:6px;font-size:11px;color:#ff8a7a}
+#nmHipM .hmBs{display:flex;gap:4px}#nmHipM .hmB{flex:1;font:inherit;font-weight:800;font-size:13px;padding:7px 0;border-radius:8px;border:1px solid #4a5262;background:#2a313d;color:#e8eef4}
+#nmHipM .hmA{font-size:12px;font-weight:800;color:#111;background:#ffb020;border-radius:9px;padding:8px;line-height:1.5}#nmHipM .hmG{font-size:12px;line-height:1.6;border-top:1px solid #3a4250;padding-top:7px}
+#nmHipM .hmEnd{font:inherit;font-weight:900;font-size:15px;padding:10px;border-radius:10px;border:1px solid #a58cff;background:#2a2340;color:#e2d8ff}</style>
 </head>
 <body>
 <style id="ldSt">/* v534(ダルマ報告「読み込み画面がガタガタ揺れる」): 読み込み中は後ろの画面を出さず・スクロールさせず、読み込み表示の位置を固定する */html,body{overflow:hidden!important;overscroll-behavior:none}body>*:not(#ldOv):not(script):not(style){visibility:hidden!important}#ldOv .ldBox{position:absolute;left:50%;top:42%;transform:translate3d(-50%,-50%,0);display:flex;flex-direction:column;align-items:center;width:320px;max-width:86vw}</style><div id="ldOv" style="position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:99999;background:#0a0c14;color:#9fd8ff;font-family:AppFont,AppJP,monospace;transform:translateZ(0);contain:strict"><div class="ldBox"><div style="font-size:26px;letter-spacing:6px;font-weight:bold">LOADING</div><div style="width:280px;max-width:80vw;height:8px;border:1px solid #2a6a9a;border-radius:4px;margin-top:16px;overflow:hidden"><div id="ldBar" style="height:100%;width:2%;background:#33aaff;transition:width .3s"></div></div><div id="ldTx" style="margin-top:12px;font-size:13px;color:#8899aa;text-align:center;line-height:1.6">読み込み中… (更新直後は数十秒かかります)</div></div></div><script>/* v484(ダルマ報告「更新してリロードすると(タブの中身が空の)表示になる」): 70MBの読み込み中は起動処理(DOMContentLoaded)がまだ動かないため、読み込みの進み具合を出す。起動処理が終わったら消す */function LDP(p){try{document.getElementById('ldBar').style.width=p+'%';}catch(e){}}document.addEventListener('DOMContentLoaded',function(){if(window.__nmLdStop)return;LDP(100);try{var st=document.getElementById('ldSt');if(st)st.remove();}catch(e){}setTimeout(function(){var o=document.getElementById('ldOv');if(o)o.remove();},80);});</script>
@@ -12654,7 +12660,7 @@ function Draw(){try{nmOppLockEnforce();}catch(e){}if(typeof nmFaceSync==='functi
   try{if(typeof NM_MOVE!=="undefined"&&NM_MOVE)nmMvSync();}catch(e){} /* v453: マーカーを経路の終点へ先に動かしてから描く */
   document.getElementById("main").innerHTML=PAGE();
   try{nmHqSync();}catch(e){}
-  try{nmTvSync();}catch(e){}
+  try{nmTvSync();}catch(e){}try{if(NM_HIPM)nmHipMDraw();}catch(e){}
   try{nmRbTick();}catch(e){} /* v455: リアル盤リンク */
   /* v387(バグ修正 ダルマ報告「画面重なってる」): 確認ダイアログなど全画面の重ね表示は#main(z-index:10)の中に描かれるため、上の固定タブ(z-index:200)の下に潜っていた。重ね表示がある間は#mainを最前面に上げる */
   try{var _mo=!!document.querySelector('#main div[style*="position:fixed;inset:0"]');document.documentElement.classList.toggle('main-modal',_mo);}catch(e){}
@@ -45203,9 +45209,42 @@ function nmHipCount(){var n=0;['f','e'].forEach(function(sd){nmSideList(sd).forE
 function nmHipTog(n,sd){var eh=nmUnitAt(nmHexOfNode(n),sd);if(!eh)return;var C=nmHipCfg();if(!C)return;if(!eh.hip&&nmHipCount()>=C.max){btToast('隠蔽配置は '+C.max+' 個までです');return;}eh.hip=eh.hip?0:1;if(!eh.hip)delete eh.hip;
   var nm=eh.grp?nmGrpLbl(eh.grp):(eh.veh||eh.gun||'');try{nmDbg((eh.hip?'隠蔽配置: ':'盤に出す: ')+nm+' '+BTG.nodes[n].nm);}catch(e){}if(!eh.hip)nmSaLog(S.scen.sel+' SSR'+C.ssr+' 隠蔽配置の '+nm+' を '+BTG.nodes[n].nm+' に出す');
   try{saveState();}catch(e){}BtRmClose();Draw();btToast(eh.hip?'隠蔽配置にしました(相手の地図には出ません)':'盤に出しました(次の同期で相手に見えます)');}
-(function(){var o=window.nmUnitMenu;if(typeof o!=='function')return;window.nmUnitMenu=function(it,H,n,sd){var r=o.apply(this,arguments);try{var C=nmHipCfg();if(C){var eh=nmUnitAt(H,sd);if(eh&&!eh.veh){var nat=eh.grp?(nmGeList(eh.grp).nat||nmGeList(eh.grp).pickerNat):'';if(eh.gun)nat=nmSuSide(C.nat)===sd?C.nat:'';if(nat===C.nat&&nmHipMine(C.nat))it.push({ic:'hex',t:eh.hip?'盤に出す(隠蔽をやめる)':'隠蔽配置にする',sub:S.scen.sel+' SSR'+C.ssr+': '+C.t+'位置を秘密に(相手の地図に出さない)'+(C.max<99?'　'+nmHipCount()+'/'+C.max:''),f:"nmHipTog("+n+",'"+sd+"')"});}}}catch(e){console.log('hip',e);}return r;};})();
-function nmHipOverlaySVG(dispLayout){var h='';try{['f','e'].forEach(function(sd){nmSideList(sd).forEach(function(e){if(!e.hip)return;var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dispLayout);var pts=losHexPolygonPoints(d.x,d.y,losBoardRotById(e.boardId));h+='<polygon points="'+pts+'" fill="rgba(120,90,200,0.18)" stroke="#a58cff" stroke-width="3" stroke-dasharray="4 4"/><g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')"><text x="'+d.x+'" y="'+(d.y+26)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#c9b8ff" style="paint-order:stroke;stroke:#000;stroke-width:3px">隠蔽</text></g>';});});}catch(e){}return h;}
+(function(){var o=window.nmUnitMenu;if(typeof o!=='function')return;window.nmUnitMenu=function(it,H,n,sd){var r=o.apply(this,arguments);try{var C=nmHipCfg();if(C){var eh=nmUnitAt(H,sd);if(eh&&!eh.veh){var nat=eh.grp?(nmGeList(eh.grp).nat||nmGeList(eh.grp).pickerNat):'';if(eh.gun)nat=nmSuSide(C.nat)===sd?C.nat:'';if(nat===C.nat&&nmHipMine(C.nat))it.push({ic:'hex',t:eh.hip?'盤に出す(隠蔽をやめる)':'隠蔽配置にする',sub:S.scen.sel+' SSR'+C.ssr+': '+C.t+'位置を秘密に(相手の地図に出さない)'+(C.max<99?'　'+nmHipCount()+'/'+C.max:''),f:"nmHipTog("+n+",'"+sd+"')"});if(window.NM_HIPMAP!==false)it.push({ic:'hex',t:'隠匿配置モード(地図で設定)',sub:'地図でヘクスをタップして 隠匿/記録だけ/出す。一覧と出す条件の案内',f:'nmHipMOpen()'});}}}catch(e){console.log('hip',e);}return r;};})();
+function nmHipOverlaySVG(dispLayout){var h='';try{if(NM_HIPM)nmHipUnits().forEach(function(u){if(u.eh.hip||u.n<0)return;var e=u.eh,g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dispLayout),ok=nmHipOkN(u.n);h+='<polygon points="'+losHexPolygonPoints(d.x,d.y,losBoardRotById(e.boardId))+'" fill="'+(ok?'rgba(60,168,120,0.16)':'rgba(200,60,60,0.12)')+'" stroke="'+(ok?'#3ca878':'#d05050')+'" stroke-width="3"/>';});}catch(e){}try{['f','e'].forEach(function(sd){nmSideList(sd).forEach(function(e){if(!e.hip)return;if(e.hip===2){var g2=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g2)return;var d2=losCanonicalToDisplay(g2.x,g2.y,dispLayout);h+='<polygon points="'+losHexPolygonPoints(d2.x,d2.y,losBoardRotById(e.boardId))+'" fill="rgba(255,176,32,0.14)" stroke="#ffb020" stroke-width="3" stroke-dasharray="4 4"/><g transform="rotate('+(-S_LOS.viewRot)+' '+d2.x+' '+d2.y+')"><text x="'+d2.x+'" y="'+(d2.y+5)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#ffd070" style="paint-order:stroke;stroke:#000;stroke-width:3px">記録 '+(e.grp?nmGrpLbl(e.grp):'')+'</text></g>';return;}var g=losColRowToGlobalCanon(e.boardId,e.col,e.row);if(!g)return;var d=losCanonicalToDisplay(g.x,g.y,dispLayout);var pts=losHexPolygonPoints(d.x,d.y,losBoardRotById(e.boardId));h+='<polygon points="'+pts+'" fill="rgba(120,90,200,0.18)" stroke="#a58cff" stroke-width="3" stroke-dasharray="4 4"/><g transform="rotate('+(-S_LOS.viewRot)+' '+d.x+' '+d.y+')"><text x="'+d.x+'" y="'+(d.y+26)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#c9b8ff" style="paint-order:stroke;stroke:#000;stroke-width:3px">隠蔽</text></g>';});});}catch(e){}return h;}
 
+/* sample-hipmap(ダルマ「隠匿配置をマップで設定可能にする」→ マップの隠匿配置モード・ヘクスだけ秘密に記録・出す条件の案内): S42 SSR2・S43 SSR1・S44 SSR1・S49 SSR1。
+   モード中は地図で自軍の部隊のヘクスをタップ → 出ている → 隠匿(自分の地図にカウンター・相手に出さない) → 記録だけ(自分の地図にもカウンターを出さず、ヘクスに「記録」の印) → 出ている。置ける地形でないヘクスは断る */
+var NM_HIPM=null;
+var NM_HIP_OK={S42:{re:/Building|Grain|Orchard/,t:'建物・麦畑・果樹園'},S43:{re:/Building/,t:'建物'},S44:{re:null,t:'どのヘクスでも'},S49:{re:/Woods|Building|Orchard/,t:'林・建物・果樹園'}};
+function nmHipOkN(n){var sc=S.scen&&S.scen.sel,O=NM_HIP_OK[sc];if(!O||!O.re)return true;var N=BTG.nodes[n];return !!N&&(O.re.test(N.terr||'')||(/Building/.test(String(O.re))&&!!N.bldgT));}
+function nmHipSd(){var C=nmHipCfg();return C?nmSuSide(C.nat):null;}
+function nmHipUnits(){var sd=nmHipSd();if(!sd)return [];var C=nmHipCfg(),o=[];nmSideList(sd).forEach(function(e){if(!e.grp||e.veh)return;var g=nmGeList(e.grp);if((g.nat||g.pickerNat)!==C.nat)return;var n=-1;try{n=btNodeOf(e.boardId,e.col,e.row);}catch(x){}o.push({eh:e,n:n});});return o;}
+function nmHipSet(eh,v,why){var C=nmHipCfg();if(!C||!eh)return;if(v&&!eh.hip&&nmHipCount()>=C.max){btToast('隠匿配置は '+C.max+' 個までです');return false;}var was=eh.hip||0;if(v)eh.hip=v;else delete eh.hip;
+  var nm=nmGrpLbl(eh.grp),hx='';try{hx=BTG.nodes[btNodeOf(eh.boardId,eh.col,eh.row)].nm;}catch(x){}
+  if(was&&!v)nmSaLog(S.scen.sel+' SSR'+C.ssr+' 隠匿の '+nm+' を '+hx+' に出す'+(why?'('+why+')':''));try{saveState();}catch(x){}try{Draw();}catch(x){}nmHipMDraw();return true;}
+window.nmHipMOpen=function(){if(!nmHipCfg()){btToast('このシナリオには隠匿配置がありません');return;}try{BtRmClose();}catch(e){}try{nmSaClose();}catch(e){}btEnsureGraph().then(function(){NM_HIPM={on:1};nmHipMDraw();try{Draw();}catch(e){}});};
+window.nmHipMClose=function(){NM_HIPM=null;var o=document.getElementById('nmHipM');if(o)o.remove();try{Draw();}catch(e){}};
+window.nmHipMRow=function(k,v){var U=nmHipUnits()[k];if(!U)return;if(v&&!nmHipOkN(U.n)){btToast('ここには隠せません('+NM_HIP_OK[S.scen.sel].t+'だけ)');return;}nmHipSet(U.eh,v,v?null:'手で');};
+function nmHipMTap(cx,cy){if(!NM_HIPM)return false;var hx=losHexAtClient(cx,cy);if(!hx)return true;var n=null;try{n=btNodeOf(hx.boardId,hx.col,hx.row);}catch(e){}if(n==null||n<0)return true;
+  var L=nmHipUnits().filter(function(u){return u.n===n;});var C=nmHipCfg();if(!L.length){btToast('このヘクスに'+nmNatLbl(C.nat)+'の部隊がいません');return true;}
+  if(!nmHipOkN(n)&&!L[0].eh.hip){btToast(BTG.nodes[n].nm+' には隠せません('+NM_HIP_OK[S.scen.sel].t+'だけ)');return true;}
+  var cur=L[0].eh.hip||0,nx=cur===0?1:cur===1?2:0;L.forEach(function(u){nmHipSet(u.eh,nx,nx?null:'手で');});btToast(BTG.nodes[n].nm+': '+(nx===1?'隠匿(相手の地図に出さない)':nx===2?'記録だけ(カウンターも出さない)':'盤に出した'));return true;}
+/* 出す条件の案内: 相手の部隊が隠匿のヘクスに入った(同期で見えた)時 */
+function nmHipAlerts(){var sd=nmHipSd();if(!sd)return [];var od=sd==='f'?'e':'f',a=[];nmHipUnits().forEach(function(u){if(!u.eh.hip||u.n<0)return;var H=nmHexOfNode(u.n);if(nmAllAt(H,od).length)a.push(u);});return a;}
+function nmHipMDraw(){if(!NM_HIPM)return;var C=nmHipCfg();if(!C){nmHipMClose();return;}var o=document.getElementById('nmHipM');if(!o){o=document.createElement('div');o.id='nmHipM';o.onclick=function(e){e.stopPropagation();};document.body.appendChild(o);}
+  var U=nmHipUnits(),sc=S.scen.sel,b=function(on,t,f,c){return '<button onclick="event.stopPropagation();'+f+'" class="hmB'+(on?' hmOn':'')+'" style="'+(on&&c?'background:'+c+';border-color:'+c+';color:#111':'')+'">'+t+'</button>';};
+  var h='<div class="hmT">隠匿配置 · '+sc+' SSR'+C.ssr+'</div><div class="hmS">'+esc2(C.t)+'。置ける地形: '+NM_HIP_OK[sc].t+'</div><div class="hmS">地図で部隊のヘクスをタップ: 出ている → 隠匿 → 記録だけ → 出ている</div><div class="hmC">隠匿 '+nmHipCount()+(C.max<99?'/'+C.max:'')+'</div>';
+  if(!U.length)h+='<div class="hmS" style="color:#ffb060">'+nmNatLbl(C.nat)+'の部隊がまだ地図にいません(部隊の準備で置く)</div>';
+  U.forEach(function(u,k){var e=u.eh,hx=u.n>=0?BTG.nodes[u.n].nm:'?',ok=u.n>=0&&nmHipOkN(u.n);h+='<div class="hmR"><div><b>'+esc2(nmGrpLbl(e.grp))+'</b> <span class="hmHx">'+hx+'</span>'+(ok?'':'<span class="hmNg">置けない地形</span>')+'<div class="hmU">'+esc2(nmGrpText(e.grp)||'')+'</div></div><div class="hmBs">'+b(!e.hip,'出ている','nmHipMRow('+k+',0)','#3ca878')+b(e.hip===1,'隠匿','nmHipMRow('+k+',1)','#a58cff')+b(e.hip===2,'記録だけ','nmHipMRow('+k+',2)','#ffb020')+'</div></div>';});
+  var A=nmHipAlerts();if(A.length)h+='<div class="hmA">⚠ '+A.map(function(u){return BTG.nodes[u.n].nm;}).join('・')+' に相手の部隊が入りました。隠匿の部隊を盤に出す(MPh なら相手は元のヘクスへ戻って移動終わり/RtPh は別の道へ/APh は白兵戦、建物なら不意打ち dr−2)</div>';
+  h+='<div class="hmG"><b>盤に出す時</b><br>・撃つ時・動く時(自動で出します)<br>・相手がそのヘクスに入ろうとした時<br>・相手の攻撃が IFT で NE 以外の結果の時<br>・いつでも自分から出してよい<br><span style="color:#8fa6bd">隠れた部隊への攻撃は FP 半分の地域射撃</span></div>';
+  h+='<button class="hmEnd" onclick="event.stopPropagation();nmHipMClose()">✓ 終える</button>';o.innerHTML=h;}
+function esc2(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+/* 撃つ・動くと自動で出す */
+(function(){var o=window.nmMvStart;if(typeof o==='function'&&!o.__hip){var w=function(n,sd){try{var eh=nmUnitAt(nmHexOfNode(n),sd);if(eh&&eh.hip&&window.NM_HIPAUTO!==false){nmHipSet(eh,0,'動いた');btToast('隠匿の部隊が動くので盤に出しました');}}catch(e){}return o.apply(this,arguments);};w.__hip=1;window.nmMvStart=w;try{nmMvStart=w;}catch(e){}}
+  var g=window.nmIjGo;if(typeof g==='function'&&!g.__hip){var w2=function(){try{var J=NM_IJ;if(J&&J.a!=null&&window.NM_HIPAUTO!==false){var H=nmHexOfNode(J.a);['f','e'].forEach(function(sd){nmAllAt(H,sd).forEach(function(eh){if(eh.hip){nmHipSet(eh,0,'撃った');btToast('隠匿の部隊が撃つので盤に出しました');}});});}}catch(e){}return g.apply(this,arguments);};w2.__hip=1;window.nmIjGo=w2;try{nmIjGo=w2;}catch(e){}}})();
+try{[['S42',2],['S43',1],['S44',1],['S49',1]].forEach(function(q){if(window.NM_HIPMAP===false)return;var o={};o[q[1]]='hipm';NM_SSR_ACT[q[0]]=Object.assign({},NM_SSR_ACT[q[0]]||{},o);});}catch(e){}
+(function(){var o=window.nmSaOpen;if(typeof o!=='function'||o.__hip)return;var w=function(kind){if(kind==='hipm')return nmHipMOpen();return o.apply(this,arguments);};w.__hip=1;window.nmSaOpen=w;try{nmSaOpen=w;}catch(e){}})();
 /* v1685(△ S59 SSR1 尖塔): Q6 の尖塔。部隊を尖塔に上げ下ろし(1MF・SMC1/HS1/SW1 まで上乗せ)、尖塔からの LOS を調べる窓。
    尖塔の LOS: 目標の隣で LOS が通るヘクスに果樹園がなく、そのヘクスで LOS が建物に触れなければ見える(逆も同じ)。間のヘクスの煙幕は1つごとに +2 */
 NM_SSR_ACT.S59=Object.assign({},NM_SSR_ACT.S59,{1:'stp59'});
@@ -50178,7 +50217,7 @@ function nmFriendOverlaySVG(dl){ /* v345: 自軍のカウンター(青の枠)。
     if(NM_DRAG&&NM_DRAG.moving&&!NM_DRAG.mv&&NM_DRAG.ref===eh)return;
     if(nmUnitAt(eh,'e'))d={x:d.x-8,y:d.y-8}; /* 同じヘクスに敵もいる時は少しずらす */
     var so=nmStackOff(eh,'f');d={x:d.x+so.dx,y:d.y+so.dy}; /* v419 */
-    if(eh.grp&&!eh.veh){h+=nmGrpSVG(eh,d);return;} /* v358 */
+    if(eh.hip===2&&window.NM_HIPREC!==false)return; /* sample-hipmap: 記録だけはカウンターを出さない */if(eh.grp&&!eh.veh){h+=nmGrpSVG(eh,d);return;} /* v358 */
     h+=nmEnemyVehSVG(eh,d,eh.veh?nmVaslSrc(eh.veh):(eh.gun?nmVaslSrc(eh.gun):null),'#33aaff');});
   return h;
 }
@@ -50280,7 +50319,7 @@ function losEnemyHexOverlaySVG(dispLayout){
     if(NM_DRAG&&NM_DRAG.moving&&!NM_DRAG.mv&&NM_DRAG.ref===eh)return; /* v345: ドラッグ中は元の位置に描かない */
     if(nmUnitAt(eh,'f'))d={x:d.x+8,y:d.y+8}; /* v345: 同じヘクスに自軍もいる時は少しずらす */
     var so=nmStackOff(eh,'e');d={x:d.x+so.dx,y:d.y+so.dy}; /* v419: 同じヘクスの2つ目以降は右上へずらす */
-    if(eh.grp&&!eh.veh&&!eh.gun){h+=nmGrpSVG(eh,d,'e');return;} /* v401: 敵軍の編成(射撃タブの編成のカウンターを重ねて表示) */
+    if(eh.hip===2&&window.NM_HIPREC!==false)return; /* sample-hipmap: 記録だけはカウンターを出さない */if(eh.grp&&!eh.veh&&!eh.gun){h+=nmGrpSVG(eh,d,'e');return;} /* v401: 敵軍の編成(射撃タブの編成のカウンターを重ねて表示) */
     var evSrc=eh.veh?nmVaslSrc(eh.veh):(eh.gun?nmVaslSrc(eh.gun):null); /* v374: 砲 */
     if(evSrc){h+=nmEnemyVehSVG(eh,d,evSrc);return;} /* v343: 車両を選んだ敵はVASLカウンター+対戦モードと同じ矢印 */
     if(NM_PLAIN_STYLE)h+=nmPlainMarkSVG('e',d,eh)+'<g>'; /* v356: 車両を決めていない敵の新しいマーク */
@@ -54206,6 +54245,7 @@ function LosMapClick(ev){
   if(S_LOS.panMode)return;
   if(NM_HQ_TAPFN&&ev.clientX!=null){if(nmHqTapAt(ev.clientX,ev.clientY))return;} /* v1449 */
   if(NM_RAQ_TAP&&ev.clientX!=null){if(nmRaqTapAt(ev.clientX,ev.clientY))return;} /* v1450 */   if(typeof NM_SA_TAP!=='undefined'&&NM_SA_TAP&&ev.clientX!=null){if(nmSaTapAt(ev.clientX,ev.clientY))return;} /* v1677 */
+  if(typeof NM_HIPM!=='undefined'&&NM_HIPM&&ev.clientX!=null){if(nmHipMTap(ev.clientX,ev.clientY))return;} /* sample-hipmap */
   if(window.NM_ABMV&&ev.clientX!=null&&!window.NM_IJ){if(nmAbMvTap(ev.clientX,ev.clientY))return;}
   if(typeof nmLPEaten==='function'&&nmLPEaten()){BT_LP.eat=false;return;} /* v342: 長押しでメニューを出した後のタップは捨てる */
   if(NM_TOOL&&ev.clientX!=null){var tH=losHexAtClient(ev.clientX,ev.clientY);if(tH){var tY=window.pageYOffset||0;NM_DBL=null;nmToolRunN(btNodeOf(tH.boardId,tH.col,tH.row));window.scrollTo(0,tY);}return;} /* v500(バグ修正 ダルマ報告「攻撃するヘクスをタップのマーク マップでタップするとマークが変わってしまう」): ボタンを選んでいる時のタップは、マーカーの選び直し・ダブルタップより先にボタンの操作にする */
