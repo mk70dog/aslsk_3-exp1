@@ -42489,7 +42489,8 @@ function nmBuOpen(){var mm=document.getElementById('nmFtMn');if(mm)mm.remove();i
   document.body.appendChild(v);}
 var NM_TVHQ=0; /* v870(バグ修正 ダルマ報告「ツールバー早見表から戻るを選択するとマルチ判定が表示する」): 戻るでマルチ判定を開くのは、マルチ判定から開いた時(NM_TVHQ=1)だけ */
 function nmTvClose(){NM_TV=null;NM_TVHQ=0;var o=document.getElementById('nmTv');if(o)o.remove();}
-function nmTvSync(){if(!NM_TV||NM_TV==='bk')return;var b=document.getElementById('nmTvBody');if(!b){NM_TV=null;return;}var st=b.scrollTop;b.innerHTML=nmTvBody(NM_TV);nmTvFlat(b);b.scrollTop=st;}
+var NM_TV_PEND=0;
+function nmTvSync(){if(!NM_TV||NM_TV==='bk')return;var b=document.getElementById('nmTvBody');if(!b){NM_TV=null;return;}var ae=document.activeElement;if(window.NM_TVFOCUS!==false&&ae&&b.contains(ae)&&/^(SELECT|INPUT|TEXTAREA)$/.test(ae.tagName)){NM_TV_PEND=1;if(!ae.__tvw){ae.__tvw=1;ae.addEventListener('blur',function(){setTimeout(function(){if(NM_TV_PEND){NM_TV_PEND=0;try{nmTvSync();}catch(e){}}},0);},{once:true});}return;}NM_TV_PEND=0; /* fix-tvsel(ダルマ「プルダウンがすぐに閉じてしまう」対戦記録のシナリオ番号): 地図の描き直し(Draw)のたびに画面を作り直していて、開いたプルダウンが消えていた。プルダウン・入力欄を使っている間は作り直さず、離れた時に作り直す */var st=b.scrollTop;b.innerHTML=nmTvBody(NM_TV);nmTvFlat(b);b.scrollTop=st;}
 function nmScenViewClose(){var o=document.getElementById('nmScV');if(o)o.remove();}
 /* sample-scensel(ダルマ「シナリオ選択画面に移動するボタンを追加」): シナリオカードの見出しに「シナリオ選択」ボタン。押すとカードを閉じてシナリオ選択(nmTvOpen('scen'))を開く。NM_SCVSEL=false で消す */
 (function(){var o=nmScenView;nmScenView=function(){var r=o.apply(this,arguments);try{if(window.NM_SCVSEL===false)return r;var v=document.getElementById('nmScV');if(!v||v.querySelector('.nmScVSel'))return r;var hd=v.firstElementChild,bs=hd&&hd.querySelectorAll('button'),cl=bs&&bs[bs.length-1];if(!cl)return r;
