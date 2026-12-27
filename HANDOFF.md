@@ -16,6 +16,7 @@
 
 - v1659(ダルマ画像「同期できませんでした: 送信 429」=v1656 の待機中): 待機中は「GitHubの使用回数の上限のため送信を止めています(あと約N分、HH:MMごろ再開)」と出す(nmGhWaitTxt、編成同期・マップ同期のエラー文)。
 
+- **【2026-12-27 返事待ち: sample-hipmap】** ダルマ「隠匿配置をマップで設定可能にする サンプル」→ 選択「マップの隠匿配置モード・ヘクスだけ秘密に記録・出す条件の案内」(3つとも)。sample-hipmap: S42 SSR2・S43 SSR1・S44 SSR1・S49 SSR1(NM_HIP)。入口=部隊のメニュー「隠匿配置モード(地図で設定)」と SSR の窓の ▶ 判定(NM_SSR_ACT に 'hipm'、nmSaOpen を包む)。左の窓 #nmHipM(nmHipMDraw): 置ける地形(NM_HIP_OK: S42 建物・麦畑・果樹園/S43 建物/S44 どこでも/S49 林・建物・果樹園)、隠匿の数/上限、部隊ごとに 出ている/隠匿(eh.hip=1)/記録だけ(eh.hip=2: 自分の地図にもカウンターを描かず、ヘクスに橙の点線と「記録 部隊A」)。モード中は地図のタップ(LosMapClick の先頭 nmHipMTap)で 出ている→隠匿→記録だけ→出ている、置けない地形は断る。出ている部隊のヘクスは緑/赤の枠。相手の部隊が隠匿のヘクスに入った(同期で見えた)ら橙の案内(nmHipAlerts)。隠匿の部隊が動く(nmMvStart)・撃つ(nmIjGo)と自動で盤に出す(NM_HIPAUTO=false で止める)。NM_HIPMAP=false で入口を出さない、NM_HIPREC=false で記録だけでもカウンターを描く。確認 dev/hipmap.js。
 - **【2026-12-27 v1902(ダルマ「全部実施」)で sample-s42ssr・fix-tvsel・sample-vicbld を main に】** 下の3つ。smoke・dev/vicbld.js OK。
   - sample-s42ssr: ダルマ「シナリオ42 SSR2 砲撃？」→「このシナリオには砲兵器はないけど？」→「SSRをわかりやすく修正」: カード原文は「or for ordnance by adding a +2 DRM」=砲兵器(命中判定で撃つ砲など)。S42 の OB は歩兵と機関銃だけ。sample-s42ssr: SCN の S42 ssr を書き直し(SSR2 は <br>・ の箇条)、要約(SSR の画面 S42.s)の「(砲撃は +2)」→「(砲・迫撃砲など命中判定で撃つ武器なら命中 +2。このシナリオにはない)」。確認 dev/s42ssr.js。
   - fix-tvsel: ダルマ「プルダウンがすぐに閉じてしまう」(シナリオ選択 → 対戦記録入力のシナリオ番号、iPad): Draw() のたびに nmTvSync が画面(nmTvBody)を innerHTML で作り直し、開いた select が消えていた(Firebase の同期などで Draw が頻繁)。fix-tvsel: 画面の中の select/input/textarea にフォーカスがある間は作り直さず(NM_TV_PEND)、離れた時(blur)に作り直す。NM_TVFOCUS=false で前のまま。確認 dev/tvsel.js。
