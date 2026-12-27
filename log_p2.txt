@@ -1,0 +1,922 @@
+===== コメント: MCで判定選択で画面が戻ることがある =====
+===== 状態(2026/12/27 13:40:20) =====
+版: ASLSK3M-v12.1104
+シナリオ: S42
+ターン/フェイズ: T2表 pfph
+モード: judge　オートダイス: OFF
+画面の点の要素(v1506 右上が黒い件の調査): (802,66) div#losScrollWrap[0,32 888x572 fixed bgrgb(10,12,20)] > div[166,41 654x53 static bgrgba(0,0,0,0)] > div#turnChartInner[166,41 654x53 static bgrgba(0,0,0,0)] | (802,262) div#losScrollWrap[0,32 888x572 fixed bgrgb(10,12,20)] > div[12,238 919x104 relative bgrgba(0,0,0,0)] > div.card[7,225 931x123 relative bgrgb(0,0,0)] | (802,459) div#losScrollWrap[0,32 888x572 fixed bgrgb(10,12,20)] > div#main[2,175 940x302 relative bgrgb(0,0,0)] > body[0,0 944x656 static bgrgb(0,0,0)] | (472,262) div[178,53 1478x530 absolute bgrgba(0,0,0,0)] > div[178,53 1478x530 absolute bgrgba(0,0,0,0)] > div#losMapWrap[178,53 1478x530 relative bgrgba(0,0,0,0)]
+地図: zoom 0.821 回転 0 scroll 0,0 / 888x572 crop div#losCropWrap[178,53 532x530 relative bgrgba(0,0,0,0)] map div#losMapWrap[178,53 1478x530 relative bgrgba(0,0,0,0)] 画像 1800x645@178,53 1478x530
+上の帯: safe-area-inset-top 32px / --nmsat min(32px,60px) / ホーム画面のアイコン
+GitHub書き込み: OK / 受信 変化なし0回・あり0回・読み直しなし0回
+1P/2P: このiPad p2 GER 自分2・相手0→2P USA 自分0・相手4→1P
+マップ同期: 判定の同期 all / nmsMode auto / タイマー 動作中 / 状態 送信済み / 最後 13:40:20 / 相手のデータ 13:37:06 / Gist あり
+開いている画面: なし
+保存: OK 最後 13:40:20　使用 465KB　大きい順: aslsk_state_v1 145KB・aslsk_bt_saves_v1 137KB・aslsk_dbglog 71KB・aslsk_map_backup 54KB・aslsk_map_by_scen 22KB
+画面: 944×656　Macintosh; Intel Mac OS X 10_15_7
+
+===== 前回(開き直す前)の記録 483件 =====
+12:37:43.603 --- 記録開始 ASLSK3M-v12.1103 ---
+12:37:44.457 tap 660,228 div<div<div#losMapWrap
+12:37:44.464 tap 540,447 div<div<div#losMapWrap
+12:37:45.244 マップ同期: 送信 自軍0・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+12:37:45.607 マップ同期を受信(カウンターの位置は変えない)
+12:37:45.607 マップ同期(同期オール): 相手のデータ(12:23:43)よりこちらの送信(12:37:44)が新しいので、煙幕・残骸・マーク・残留火力・A/Bは変えない
+12:37:45.607 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:37:47.715 編成同期: 2台とも2P
+12:37:49.081 tap 917,138 path<svg<span
+12:37:49.124 編成同期: 2台とも2P
+12:37:51.301 tap 919,137 path<svg<span
+12:37:51.417 click [部隊] event.stopPropagation();nmSuOpen()
+12:37:51.418 call nmSuOpen()
+12:37:52.125 編成同期: 2台とも2P  ×2
+12:37:55.798 マップ同期を受信(カウンターの位置は変えない)
+12:37:55.798 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:37:58.127 編成同期: 2台とも2P  ×4
+12:38:09.315 tap 48,55 span<div.btn.nmRnd<div
+12:38:09.393 click [←] event.stopPropagation();nmSuBack()
+12:38:09.393 call nmSuClose()
+12:38:10.197 編成同期: 2台とも2P  ×4
+12:38:41.906 (アプリ切替などで 23秒 停止。フリーズではない)
+12:38:42.550 編成同期: 2台とも2P  ×2
+12:38:45.615 tap 547,633 div<div<div.cd.tbxC
+12:38:45.711 click [SPECIAL RULES 02] nmScnTxtPop('ssr')
+12:38:47.941 編成同期: 2台とも2P
+12:38:48.046 tap 709,396 span<div<div
+12:38:48.130 click [▶ 判定] nmSaOpen('hipm',2)
+12:38:48.130 call BtRmClose()
+12:38:50.507 tap 444,169 div<div<div
+12:38:50.968 編成同期: 2台とも2P
+12:38:50.974 click [SSR · S42 もう一つの生垣 ✕ 原文の訳] event.stopPropagation()
+12:38:52.379 tap 740,166 button.nmRnd<div<div
+12:38:52.495 click [✕] document.getElementById('nmScnTxt').remove()
+12:38:53.999 編成同期: 2台とも2P  ×2
+12:38:59.001 tap 43,285 div.hmC<div#nmHipM<body
+12:38:59.497 tap 53,301 div.hmS<div#nmHipM<body
+12:39:00.058 編成同期: 2台とも2P
+12:39:00.062 tap 113,180 div.hmS<div#nmHipM<body
+12:39:00.840 tap 97,407 div.hmG<div#nmHipM<body
+12:39:01.564 tap 127,488 button.hmEnd<div#nmHipM<body
+12:39:01.717 click [✓ 終える] event.stopPropagation();nmHipMClose()
+12:39:03.089 編成同期: 2台とも2P
+12:39:04.736 tap 563,319 div<div<div#losMapWrap
+12:39:04.827 click [] LosMapClick(event)
+12:39:04.828 call BtRmClose()
+12:39:06.119 編成同期: 2台とも2P  ×4
+12:39:28.811 (アプリ切替などで 10秒 停止。フリーズではない)
+12:39:31.739 編成同期: 2台とも2P
+12:39:34.074 tap 54,388 img<span.plStk<button.plTile
+12:39:34.136 click [A 8-1 4-6-7[1]… 6ユニット] event.stopPropagation();btRmDo(0)
+12:39:34.189 処理時間: 地図の描き直し 51ms
+12:39:34.190 call btRmReopen(95)
+12:39:34.201 call BtRmClose()
+12:39:34.768 編成同期: 2台とも2P
+12:39:36.183 マップ同期: 送信 自軍0・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes / 起動から2回目
+12:39:37.804 編成同期: 2台とも2P  ×3
+12:39:46.182 tap 112,449 span.rmSub<span.rmTx<div.rmIt
+12:39:46.259 click [隠蔽配置にする S42 SSR2: 独の MMC] event.stopPropagation();btRmDo(11)
+12:39:46.259 隠蔽配置: 部隊A(独) pJ5
+12:39:46.259 call BtRmClose()
+12:39:46.889 編成同期: 2台とも2P
+12:39:48.285 マップ同期: 送信 自軍0・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes,groups / 起動から3回目
+12:39:49.440 tap 560,399 div<div<div#losMapWrap
+12:39:49.524 click [独支配 隠蔽 A 30] LosMapClick(event)
+12:39:49.525 call BtRmClose()
+12:39:49.920 編成同期: 2台とも2P
+12:39:51.357 tap 172,382 img<span.plStk<button.plTile
+12:39:51.431 click [B 8-0 2-3-7[2](HS)… 3ユニッ] event.stopPropagation();btRmDo(1)
+12:39:51.448 call btRmReopen(97)
+12:39:51.448 call BtRmClose()
+12:39:52.949 編成同期: 2台とも2P
+12:39:53.404 マップ同期: 送信 自軍0・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes / 起動から4回目
+12:39:55.979 編成同期: 2台とも2P  ×2
+12:39:59.557 tap 123,433 span.rmSub<span.rmTx<div.rmIt
+12:39:59.623 click [隠蔽配置にする S42 SSR2: 独の MMC] event.stopPropagation();btRmDo(9)
+12:39:59.623 隠蔽配置: 部隊B(独) pJ7
+12:39:59.623 call BtRmClose()
+12:40:01.578 マップ同期: 送信 自軍0・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes,groups / 起動から5回目
+12:40:02.040 編成同期: 2台とも2P
+12:40:03.028 tap 548,262 div<div<div#losMapWrap
+12:40:03.028 tap 461,376 div<div<div#losMapWrap
+12:40:05.071 編成同期: 2台とも2P  ×2
+12:40:09.125 tap 486,320 div<div<div#losMapWrap
+12:40:09.156 tap 349,492 div<div<div#losMapWrap
+12:40:11.139 編成同期: 2台とも2P  ×11
+12:40:42.768 tap 613,312 div<div<div#losMapWrap
+12:40:42.903 call BtRmClose()
+12:40:44.461 編成同期: 2台とも2P  ×2
+12:40:48.952 tap 267,58 div.rmGrip<div.rmBox.nmMu<div#btRm
+12:40:50.520 編成同期: 2台とも2P
+12:40:50.836 tap 346,57 span<button.nmRmX<div.nmRmXW
+12:40:50.868 click [✕] 
+12:40:50.868 call BtRmClose()
+12:40:53.550 編成同期: 2台とも2P  ×7
+12:41:12.962 マップ同期を受信(カウンターの位置は変えない)
+12:41:12.962 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:41:12.990 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:41:14.764 編成同期: 2台とも2P  ×2
+12:41:19.085 マップ同期を受信(カウンターの位置は変えない)
+12:41:19.085 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:41:19.144 処理時間: 同期の受け取り 60ms
+12:41:19.144 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:41:20.822 編成同期: 2台とも2P  ×8
+12:41:42.572 マップ同期を受信(カウンターの位置は変えない)
+12:41:42.572 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:41:45.062 編成同期: 2台とも2P  ×6
+12:42:00.973 マップ同期を受信(カウンターの位置は変えない)
+12:42:00.973 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:42:01.001 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:42:03.242 編成同期: 2台とも2P  ×4
+12:42:14.224 マップ同期を受信(カウンターの位置は変えない)
+12:42:14.224 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:42:15.362 編成同期: 2台とも2P  ×37
+12:44:04.625 マップ同期を受信(カウンターの位置は変えない)
+12:44:04.625 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:44:04.654 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:44:07.533 編成同期: 2台とも2P
+12:44:09.726 マップ同期を受信(カウンターの位置は変えない)
+12:44:09.726 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:44:10.535 編成同期: 2台とも2P  ×62
+12:47:15.549 マップ同期を受信(カウンターの位置は変えない)
+12:47:15.549 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:47:15.575 空の部隊マーカー(受信後): pA8 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:47:18.430 編成同期: 2台とも2P  ×7
+12:47:36.998 マップ同期を受信(カウンターの位置は変えない)
+12:47:36.998 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:47:37.030 空の部隊マーカー(受信後): pA8 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:47:39.637 編成同期: 2台とも2P
+12:47:42.128 マップ同期を受信(カウンターの位置は変えない)
+12:47:42.128 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:47:42.153 空の部隊マーカー(受信後): pA8 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:47:42.668 編成同期: 2台とも2P  ×2
+12:47:48.247 マップ同期を受信(カウンターの位置は変えない)
+12:47:48.247 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:47:48.274 空の部隊マーカー(受信後): pB7 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:47:48.748 編成同期: 2台とも2P
+12:47:50.287 マップ同期を受信(カウンターの位置は変えない)
+12:47:50.287 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:47:50.313 空の部隊マーカー(受信後): pB6 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:47:51.757 編成同期: 2台とも2P  ×4
+12:48:01.507 マップ同期を受信(カウンターの位置は変えない)
+12:48:01.507 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:48:01.533 空の部隊マーカー(受信後): pA8 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:48:03.878 編成同期: 2台とも2P
+12:48:06.608 マップ同期を受信(カウンターの位置は変えない)
+12:48:06.608 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:48:06.907 編成同期: 2台とも2P  ×3
+12:48:13.778 マップ同期を受信(カウンターの位置は変えない)
+12:48:13.778 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:48:13.807 空の部隊マーカー(受信後): pA6 自軍 編成相手D / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:48:15.822 マップ同期を受信(カウンターの位置は変えない)
+12:48:15.822 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:48:15.888 処理時間: 同期の受け取り 67ms / 50ms以上は3回目
+12:48:15.888 空の部隊マーカー(受信後): pA6 自軍 編成相手D / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:48:16.010 編成同期: 2台とも2P  ×3
+12:48:22.958 マップ同期を受信(カウンターの位置は変えない)
+12:48:22.958 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:48:22.989 空の部隊マーカー(受信後): pC5 自軍 編成相手D / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:48:25.115 編成同期: 2台とも2P  ×33
+12:50:05.846 (アプリ切替などで 2秒 停止。フリーズではない)
+12:50:06.723 編成同期: 2台とも2P
+12:50:07.394 tap 924,48 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+12:50:07.515 click [] event.stopPropagation();nmFtMenu(this)
+12:50:08.970 編成同期: 2台とも2P
+12:50:09.002 tap 754,334 button.b.sm<div#nmFtMn<body
+12:50:09.171 click [🤖 システムログ (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+12:50:10.259 tap 340,350 textarea#nmLsTa<div<div  → click [← 🤖 システムログ → Claude ✕ ス] event.stopPropagation()  ×2
+12:50:11.987 編成同期: 2台とも2P
+12:50:12.307 tap 340,350 textarea#nmLsTa<div<div
+12:50:12.437 click [← 🤖 システムログ → Claude ✕ ス] event.stopPropagation()
+12:50:15.011 編成同期: 2台とも2P  ×2
+12:50:19.259 tap 839,163 span<button.nmBkU.nmRnd<div
+12:50:19.369 click [✕] nmLsClose()
+12:50:21.072 編成同期: 2台とも2P
+12:50:21.188 tap 921,49 path<svg<button#nmFtMenuB.nb.nmFullOff
+12:50:22.521 tap 919,54 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+12:50:22.605 click [] event.stopPropagation();nmFtMenu(this)
+12:50:24.100 編成同期: 2台とも2P
+12:50:26.468 tap 867,61 span<button.nmRmX.nmMmX<div.nmRmXW.nmMmXW
+12:50:26.580 click [✕] 
+12:50:27.131 編成同期: 2台とも2P  ×4
+12:51:43.617 (アプリ切替などで 64秒 停止。フリーズではない)
+12:51:44.598 編成同期: 2台とも2P
+12:51:46.337 tap 607,326 div<div<div#losMapWrap
+12:51:46.445 click [独支配 独支配 隠蔽 隠蔽 A 30 B 4] LosMapClick(event)
+12:51:46.447 call BtRmClose()
+12:51:46.662 編成同期: 2台とも2P  ×5
+12:51:59.113 tap 344,55 span<button.nmRmX<div.nmRmXW
+12:51:59.163 click [✕] 
+12:51:59.163 call BtRmClose()
+12:52:01.841 編成同期: 2台とも2P
+12:53:39.494 (アプリ切替などで 96秒 停止。フリーズではない)
+12:53:40.512 編成同期: 2台とも2P  ×10
+12:57:55.689 (221秒 止まっていた。スリープ・画面ロック・アプリ切替の可能性が高い) 直前: ✕
+12:57:56.241 マップ同期を受信(カウンターの位置は変えない)
+12:57:56.242 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+12:57:56.282 空の部隊マーカー(受信後): pA6 自軍 編成相手D / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+12:57:56.360 編成同期: 2台とも2P  ×25
+12:59:17.781 (アプリ切替などで 5秒 停止。フリーズではない)
+12:59:18.435 編成同期: 2台とも2P
+12:59:20.154 tap 934,592 span#nmVerR.appVerSp<div#nmFullTabs<body
+12:59:20.863 編成同期: 2台とも2P
+12:59:21.300 tap 787,581 button.b.sm<div<div#appVerPop
+12:59:21.416 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+12:59:22.807 マップ同期を受信(カウンターの位置は変えない)
+12:59:22.807 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+12:59:23.866 編成同期: 2台とも2P
+12:59:25.450 tap 914,594 span#nmVerR.appVerSp<div#nmFullTabs<body
+12:59:26.650 tap 786,576 button.b.sm<div<div#appVerPop
+12:59:26.766 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+12:59:26.949 編成同期: 2台とも2P  ×2
+12:59:30.368 tap 918,596 span#nmVerR.appVerSp<div#nmFullTabs<body
+12:59:31.368 tap 819,581 button.b.sm<div<div#appVerPop
+12:59:31.482 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+12:59:32.958 編成同期: 2台とも2P  ×3
+12:59:40.898 tap 920,595 span#nmVerR.appVerSp<div#nmFullTabs<body
+12:59:42.019 編成同期: 2台とも2P
+12:59:42.899 tap 786,582 button.b.sm<div<div#appVerPop
+12:59:43.033 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+12:59:45.063 編成同期: 2台とも2P  ×7
+13:00:03.177 tap 911,598 span#nmVerR.appVerSp<div#nmFullTabs<body
+13:00:04.413 tap 781,582 button.b.sm<div<div#appVerPop
+13:00:04.594 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+13:00:06.164 編成同期: 2台とも2P  ×3
+13:00:12.230 tap 910,596 span#nmVerR.appVerSp<div#nmFullTabs<body
+13:00:13.920 tap 746,574 button.b.sm<div<div#appVerPop
+13:00:13.984 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+13:00:15.175 編成同期: 2台とも2P  ×3
+13:00:21.961 tap 923,596 span#nmVerR.appVerSp<div#nmFullTabs<body
+13:00:24.214 編成同期: 2台とも2P
+13:00:24.979 tap 794,582 button.b.sm<div<div#appVerPop
+13:00:25.095 click [アプリ更新] event.stopPropagation();var mm=document.getElementById('appVerPop');if(mm)mm.remove();appF
+13:00:27.216 編成同期: 2台とも2P
+
+===== 今回の記録 733件(いちばん下が最新) =====
+13:00:33.749 --- 記録開始 ASLSK3M-v12.1104 ---
+13:00:35.314 マップ同期: 送信 自軍0・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,enemyHexes,wreckHexes,wreckVeh,smoke,buildingMarks,pxA,pxB,route,resid,s36,drop,dropGone,groups,myNat,mySide,lbl,mOpp / 起動から1回目
+13:00:35.751 マップ同期を受信(カウンターの位置は変えない)
+13:00:35.751 マップ同期(同期オール): 相手のデータ(12:59:22)よりこちらの送信(13:00:34)が新しいので、煙幕・残骸・マーク・残留火力・A/Bは変えない
+13:00:35.751 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+13:00:37.842 編成同期: 2台とも2P  ×2
+13:00:41.309 tap 230,305 div<div<div#losMapWrap
+13:00:41.321 tap 384,437 div<div<div#losMapWrap
+13:00:42.283 編成同期: 2台とも2P
+13:00:42.729 tap 459,452 div<div<div#losMapWrap
+13:00:42.729 tap 325,332 div<div<div#losMapWrap
+13:00:45.284 編成同期: 2台とも2P
+13:00:45.830 マップ同期を受信(カウンターの位置は変えない)
+13:00:45.830 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+13:00:48.284 編成同期: 2台とも2P  ×6
+13:01:04.044 マップ同期を受信(カウンターの位置は変えない)
+13:01:04.044 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+13:01:04.070 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+13:01:06.314 編成同期: 2台とも2P  ×3
+13:01:14.113 マップ同期を受信(カウンターの位置は変えない)
+13:01:14.113 マップ同期(同期オール): 相手(米軍)の部隊 0個を自軍側に反映
+13:01:15.351 編成同期: 2台とも2P  ×10
+13:01:44.501 マップ同期を受信(カウンターの位置は変えない)
+13:01:44.502 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+13:01:44.529 空の部隊マーカー(受信後): pA10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+13:01:45.557 編成同期: 2台とも2P  ×8
+13:02:06.719 マップ同期を受信(カウンターの位置は変えない)
+13:02:06.719 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+13:02:06.745 空の部隊マーカー(受信後): pB9 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+13:02:09.680 編成同期: 2台とも2P  ×6
+13:02:24.853 マップ同期を受信(カウンターの位置は変えない)
+13:02:24.853 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+13:02:24.900 空の部隊マーカー(受信後): pC10 自軍 編成相手C / 編成のキー A6(GER) 相手A0(-) B3(GER) → 相手の編成なので戻さない
+13:02:27.711 編成同期: 2台とも2P  ×10
+13:02:55.102 tap 922,307 path<svg<b
+13:02:55.191 click [2P! 独] event.stopPropagation();if(NM_GS.lpDone){NM_GS.lpDone=0;return;}nmGsSync()
+13:02:55.192 マップ同期: 手動(⇅同期)で送信・受信
+13:02:55.193 編成同期: 2台とも2P
+13:02:57.113 マップ同期: 送信 自軍1・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes / 起動から2回目
+13:02:57.816 編成同期: 2台とも2P
+13:02:58.083 tap 454,488 div<div<div#nmSyCfg
+13:03:00.004 tap 471,580 button.b<div<div#nmSyCfg
+13:03:00.121 click [⇅ 今すぐ同期] nmSyCfgClose();nmGsSync()
+13:03:00.122 マップ同期: 手動(⇅同期)で送信・受信
+13:03:00.123 編成同期: 2台とも2P  ×2
+13:03:01.874 マップ同期: 送信 自軍1・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: なし / 起動から3回目
+13:03:03.824 編成同期: 2台とも2P
+13:03:06.167 tap 652,72 span<button.nmRnd<div
+13:03:06.202 click [✕] nmSyCfgClose()
+13:03:06.855 編成同期: 2台とも2P
+13:03:08.103 tap 467,507 div<div<div#losMapWrap
+13:03:08.666 tap 480,440 div<div<div#losMapWrap
+13:03:09.856 編成同期: 2台とも2P  ×2
+13:03:14.499 tap 921,303 svg<b<button.fa.g
+13:03:14.707 click [2P! 独] event.stopPropagation();if(NM_GS.lpDone){NM_GS.lpDone=0;return;}nmGsSync()
+13:03:14.707 マップ同期: 手動(⇅同期)で送信・受信
+13:03:14.708 編成同期: 2台とも2P  ×2
+13:03:16.418 マップ同期: 送信 自軍1・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: なし / 起動から4回目
+13:03:17.515 tap 475,490 div<div<div#nmSyCfg
+13:03:18.913 編成同期: 2台とも2P
+13:03:19.250 tap 591,530 button.b.sm<div<div
+13:03:19.298 click [2Pを引き継ぐ] nmSyCfgClose();nmGsTakeover('p2')
+13:03:20.543 マップ同期: 送信 自軍0・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,groups,mOpp / 起動から5回目
+13:03:24.960 編成同期(通知なし): 編成4
+13:03:30.479 マップ同期を受信(カウンターの位置は変えない)
+13:03:30.479 マップ同期(同期オール): 相手(米軍)の部隊 1個を自軍側に反映
+13:04:05.694 tap 280,547 div<div<div#losMapWrap
+13:04:08.094 tap 274,547 div<div<div#losMapWrap
+13:04:08.155 click [独支配 独支配 C 6] LosMapClick(event)
+13:04:08.156 call BtRmClose()
+13:04:12.737 tap 611,55 span<button.nmRmX<div.nmRmXW
+13:04:12.826 click [✕] 
+13:04:12.826 call BtRmClose()
+13:05:26.425 マップ同期を受信(カウンターの位置は変えない)  → マップ同期(同期オール): 相手(米軍)の部隊 2個を自軍側に反映  ×5
+13:06:03.326 tap 594,319 div<div<div#losMapWrap
+13:06:03.392 click [独支配 独支配 C 6 D 6 MOV- ED] LosMapClick(event)
+13:06:03.393 call BtRmClose()
+13:06:06.585 tap 93,47 div.rmGrip<div.rmBox.nmMu<div#btRm
+13:06:10.180 tap 739,252 span<button.nmRmX<div.nmRmXW
+13:06:10.258 click [✕] 
+13:06:10.258 call BtRmClose()
+13:06:11.669 tap 309,314 div<div<div#losMapWrap
+13:06:11.758 click [独支配 独支配 C 6 D 6 MOV- ED] LosMapClick(event)
+13:06:11.758 call BtRmClose()
+13:06:13.593 tap 241,343 div#btRm<body<html.is-tabl.hdr-noplate
+13:06:13.719 call BtRmClose()
+13:06:15.457 tap 276,555 div<div<div#losMapWrap
+13:06:15.507 click [独支配 独支配 C 6 D 6 MOV- ED] LosMapClick(event)
+13:06:15.507 call BtRmClose()
+13:06:29.136 マップ同期を受信(カウンターの位置は変えない)
+13:06:29.136 マップ同期(同期オール): 相手(米軍)の部隊 2個を自軍側に反映
+13:06:29.257 tap 619,45 span<button.nmRmX<div.nmRmXW
+13:06:29.316 click [✕] 
+13:06:29.316 call BtRmClose()
+13:07:12.650 マップ同期を受信(カウンターの位置は変えない)  → マップ同期(同期オール): 相手(米軍)の部隊 3個を自軍側に反映  ×2
+13:07:19.803 処理時間: 同期の受け取り 61ms
+13:07:32.845 マップ同期を受信(カウンターの位置は変えない)  → マップ同期(同期オール): 相手(米軍)の部隊 3個を自軍側に反映  ×2
+13:07:51.256 tap 588,324 div<div<div#losMapWrap
+13:07:51.349 click [独支配 独支配 C 6 D 6 A 22 MOV] LosMapClick(event)
+13:07:51.349 call BtRmClose()
+13:07:54.034 tap 100,48 div.rmGrip<div.rmBox.nmMu<div#btRm
+13:08:02.403 tap 255,132 div.rmGrip<div.rmBox.nmMu<div#btRm
+13:08:06.314 マップ同期を受信(カウンターの位置は変えない)  → マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映  ×2
+13:08:09.382 処理時間: 同期の受け取り 52ms / 50ms以上は3回目
+13:08:10.115 tap 441,130 span<button.nmRmX<div.nmRmXW
+13:08:10.198 click [✕] 
+13:08:10.198 call BtRmClose()
+13:08:10.843 編成同期(通知なし): 編成4
+13:08:11.666 tap 919,177 b<span<button.fa.g
+13:08:11.793 click [A→B LOS] event.stopPropagation();nmAbArm()
+13:08:12.348 マップ同期を受信(カウンターの位置は変えない)
+13:08:12.348 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:08:13.587 tap 602,309 div<div<div#losMapWrap
+13:08:13.664 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:08:15.802 tap 284,332 div<div<div#losMapWrap
+13:08:15.880 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:08:15.897 call LosRunPixel()
+13:08:15.952 call losAutoApplyToAllTabs()
+13:08:18.176 tap 317,310 div<div<div#losMapWrap
+13:08:18.297 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:08:18.331 call LosRunPixel()
+13:08:18.393 call losAutoApplyToAllTabs()
+13:08:31.749 マップ同期を受信(カウンターの位置は変えない)
+13:08:31.750 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:08:33.969 マップ同期: 送信 自軍4・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxA,pxB,mOpp / 起動から6回目
+13:08:38.881 マップ同期を受信(カウンターの位置は変えない)
+13:08:38.882 マップ同期(同期オール): 相手(米軍)の部隊 3個を自軍側に反映
+13:08:58.238 マップ同期を受信(カウンターの位置は変えない)
+13:08:58.238 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:09:01.773 tap 187,282 div<div<div#losMapWrap
+13:09:01.881 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:01.901 call LosRunPixel()
+13:09:01.944 call losAutoApplyToAllTabs()
+13:09:16.394 マップ同期を受信(カウンターの位置は変えない)
+13:09:16.394 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:09:18.554 マップ同期: 送信 自軍4・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxB / 起動から7回目
+13:09:20.776 tap 343,304 div<div<div#losMapWrap
+13:09:20.859 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:20.896 call LosRunPixel()
+13:09:20.928 call losAutoApplyToAllTabs()
+13:09:22.149 tap 326,298 div<div<div#losMapWrap
+13:09:22.275 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:22.298 call LosRunPixel()
+13:09:22.336 call losAutoApplyToAllTabs()
+13:09:27.610 マップ同期を受信(カウンターの位置は変えない)
+13:09:27.610 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:09:29.191 tap 368,285 div<div<div#losMapWrap
+13:09:29.299 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:29.317 call LosRunPixel()
+13:09:29.344 call losAutoApplyToAllTabs()
+13:09:29.809 マップ同期: 送信 自軍4・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxB / 起動から8回目
+13:09:30.674 tap 336,318 div<div<div#losMapWrap
+13:09:30.755 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:30.777 call LosRunPixel()
+13:09:30.818 call losAutoApplyToAllTabs()
+13:09:31.650 マップ同期を受信(カウンターの位置は変えない)
+13:09:31.651 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:09:33.834 マップ同期: 送信 自軍4・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxB / 起動から9回目
+13:09:49.865 マップ同期を受信(カウンターの位置は変えない)
+13:09:49.865 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:09:50.200 tap 418,310 div<div<div#losMapWrap
+13:09:50.275 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:09:50.293 call LosRunPixel()
+13:09:50.327 call losAutoApplyToAllTabs()
+13:09:59.202 tap 359,145 button<div#nmAbBd<body
+13:09:59.305 click [⚡判定] event.stopPropagation();nmIjOpen()
+13:09:59.306 call nmIjOpen()
+13:09:59.306 call nmIjDraw() IJ{ph:dfph,pick:null,place:null,tgt:0,emb:undefined,pmode:undefined,prepped:undefined,ea:undefined,eb:undefined}
+13:10:08.484 tap 325,244 b<button.ijB<div.ijTiles
+13:10:08.490 click [部隊A(独) FP 30] nmIjSet('place',0)
+13:10:08.491 call nmIjSet(place,0) IJ{ph:dfph,pick:null,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:undefined,eb:undefined}
+13:10:08.519 call btRmReopen(95)
+13:10:08.519 call BtRmClose()
+13:10:08.578 call nmIjDraw() IJ{ph:dfph,pick:0,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:0,eb:undefined}
+13:11:04.000 tap 869,49 span<button.ijX.nmBkU<div.ijHd
+13:11:04.043 click [✕] nmIjClose()
+13:11:04.043 call nmIjClose() IJ{ph:dfph,pick:0,place:null,tgt:0,emb:0,pmode:undefined,prepped:0,ea:0,eb:undefined}
+13:11:08.367 tap 921,179 span<button.fa.g<div#nmFtAct
+13:11:08.483 click [A→B ✕] event.stopPropagation();nmLosOff()
+13:11:09.485 tap 589,323 div<div<div#losMapWrap
+13:11:09.623 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:11:09.623 call BtRmClose()
+13:11:17.403 tap 343,50 button.nmRmX<div.nmRmXW<div.rmBox.nmMu
+13:11:17.411 click [✕] 
+13:11:17.411 call BtRmClose()
+13:11:18.565 tap 603,327 div<div<div#losMapWrap
+13:11:18.682 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:11:18.682 call BtRmClose()
+13:11:22.633 tap 242,483 button<div.plFoot<div.plWrap
+13:11:26.532 tap 344,55 span<button.nmRmX<div.nmRmXW
+13:11:26.633 click [✕] 
+13:11:26.633 call BtRmClose()
+13:11:27.983 tap 598,327 div<div<div#losMapWrap
+13:11:28.044 call BtRmClose()
+13:11:30.694 tap 346,62 span<button.nmRmX<div.nmRmXW
+13:11:30.747 click [✕] 
+13:11:30.747 call BtRmClose()
+13:11:31.490 tap 537,291 div<div<div#losMapWrap
+13:11:31.563 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:11:31.563 call BtRmClose()
+13:11:33.433 tap 347,60 span<button.nmRmX<div.nmRmXW
+13:11:33.513 click [✕] 
+13:11:33.514 call BtRmClose()
+13:11:34.433 tap 592,315 div<div<div#losMapWrap
+13:11:35.530 click [独支配 独支配 C 6 D 6 A 22 B 1] LosMapClick(event)
+13:11:35.531 call BtRmClose()
+13:11:46.497 tap 73,396 img<span.plStk<button.plTile
+13:11:46.529 click [A 8-1 4-6-7[1]… 6ユニット] event.stopPropagation();btRmDo(0)
+13:11:46.551 call btRmReopen(95)
+13:11:46.551 call BtRmClose()
+13:11:48.761 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,enemyHexes,pxA,pxB / 起動から10回目
+13:12:01.878 tap 129,393 span.rmSub<span.rmTx<div.rmIt
+13:12:01.959 click [隠蔽配置にする S42 SSR2: 独の MMC] event.stopPropagation();btRmDo(11)
+13:12:01.959 隠蔽配置: 部隊A(独) pJ5
+13:12:01.960 call BtRmClose()
+13:12:03.853 マップ同期: 送信 自軍4・敵軍0 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes,groups / 起動から11回目
+13:12:06.793 tap 601,323 div<div<div#losMapWrap
+13:12:06.908 click [独支配 独支配 隠蔽 A 30 C 6 D 6 ] LosMapClick(event)
+13:12:06.908 call BtRmClose()
+13:12:15.276 tap 137,445 span.rmTx<div.rmIt<div.rmBox.nmMu
+13:12:15.394 click [盤に出す(隠蔽をやめる) S42 SSR2: 独] event.stopPropagation();btRmDo(11)
+13:12:15.394 盤に出す: 部隊A(独) pJ5
+13:12:15.396 判定 MAP SSR: S42 SSR2 隠蔽配置の 部隊A(独) を pJ5 に出す
+13:12:15.396 call BtRmClose()
+13:12:15.717 call nmResImgShow({})
+13:12:17.019 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes,groups / 起動から12回目
+13:12:23.277 tap 597,323 div<div<div#losMapWrap
+13:12:23.357 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:12:23.358 call BtRmClose()
+13:12:25.631 tap 64,204 svg<span.nmMuC<button.nmMuT
+13:12:25.676 click [攻撃] event.stopPropagation();btRmDo(0)
+13:12:25.697 call btRmReopen(95)
+13:12:25.698 call BtRmClose()
+13:12:26.088 重い処理 412ms [攻撃]
+13:12:29.615 tap 602,264 span<span.rmTx<div.rmIt.rmTgHl
+13:12:29.746 click [部隊B(米) 7-0 6-6-6×2 MMG 4] event.stopPropagation();btRmDo(2)
+13:12:29.747 call nmMfReopen(95)
+13:12:29.747 call btRmReopen(95)
+13:12:29.747 call BtRmClose()
+13:12:30.221 重い処理 475ms [部隊B(米) 7-0 6-6-6×2 MMG 4-10 @p]
+13:12:33.565 tap 307,341 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:12:33.642 click [臨機] event.stopPropagation();NM_PHU=false;nmMfPh(95,'dff');nmMfPendGo(95)
+13:12:33.683 call nmMfReopen(95)
+13:12:33.683 call btRmReopen(95)
+13:12:33.683 call BtRmClose()
+13:12:33.807 call LosRunPixel()
+13:12:33.851 call losAutoApplyToAllTabs()
+13:12:34.100 call nmMfReopen(95)
+13:12:34.100 call btRmReopen(95)
+13:12:34.100 call BtRmClose()
+13:12:34.164 重い処理 521ms [臨機]
+13:12:36.131 tap 341,485 button.rmB.on<span.rmBtns<div.rmIt.rmRow
+13:12:36.186 click [FFMO−1] event.stopPropagation();nmMfMove(95,'ffmo')
+13:12:36.244 call nmMfReopen(95)
+13:12:36.244 call btRmReopen(95)
+13:12:36.244 call BtRmClose()
+13:12:36.499 重い処理 313ms [FFMO−1]
+13:12:37.098 編成同期: 相手(1P)から受信: ターン1 表(防御)
+13:12:37.226 tap 343,499 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:12:37.300 click [FFMO−1] event.stopPropagation();nmMfMove(95,'ffmo')
+13:12:37.358 call nmMfReopen(95)
+13:12:37.358 call btRmReopen(95)
+13:12:37.358 call BtRmClose()
+13:12:37.614 重い処理 314ms [FFMO−1]
+13:13:06.551 tap 610,552 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:13:06.622 click [2] event.stopPropagation();nmMfDie(95,'rd',2)
+13:13:06.622 call nmMfDie(95,rd,2)
+13:13:08.583 tap 796,587 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:13:08.711 click [5] event.stopPropagation();nmMfDie(95,'wd',5)
+13:13:08.712 call nmMfDie(95,wd,5)
+13:13:08.740 call nmMfReopen(95)
+13:13:08.740 call btRmReopen(95)
+13:13:08.740 call BtRmClose()
+13:13:09.085 重い処理 374ms [5]
+13:13:10.790 tap 630,619 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:13:10.923 click [入れた目で判定する 赤2・白5 (射撃タブのJU] event.stopPropagation();btRmDo(3)
+13:13:10.924 call nmMfJudge(95)
+13:13:10.924 call FJUDGE()
+13:13:11.024 判定 射撃(DFF): FP24 🟥2 x 5→4 : 1KIA(最低1除去+残全員混乱DM)
+13:13:11.100 call nmMfReopen(95)
+13:13:11.100 call btRmReopen(95)
+13:13:11.100 call BtRmClose()
+13:13:11.348 重い処理 424ms [入れた目で判定する赤2・白5 (射撃タブのJUDGEと同じ)]
+13:13:11.475 call nmResImgShow({})
+13:13:33.226 tap 791,349 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:13:33.403 click [✋ 自分で選ぶ] event.stopPropagation();NM_MC.kiaMan=1;nmMfReopen(95)
+13:13:40.377 tap 799,538 span.tx<span.r.pul<div.nmBd.nmBdc
+13:13:40.475 click [12 残留 12FP を置く] event.stopPropagation();nmBdTog('res')
+13:13:43.120 tap 821,337 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:13:43.291 click [✋ 自分で選ぶ] event.stopPropagation();NM_MC.kiaMan=1;nmMfReopen(95)
+13:13:43.291 call nmMfReopen(95)
+13:13:43.291 call btRmReopen(95)
+13:13:43.291 call BtRmClose()
+13:13:58.002 tap 836,262 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:13:58.162 click [✕ 除去] event.stopPropagation();nmMcDel(95,'相手B',0,'nmMfReopen')
+13:13:58.191 call btRmReopen(95)
+13:13:58.191 call BtRmClose()  ×3
+13:13:58.285 call btRmReopen(95)
+13:13:58.286 call BtRmClose()
+13:13:58.628 重い処理 466ms [✕ 除去]
+13:14:03.665 マップ同期を受信(カウンターの位置は変えない)
+13:14:03.665 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:14:03.717 処理時間: 同期の受け取り 52ms / 50ms以上は5回目
+13:14:05.711 tap 572,262 span.rmSub<span.rmTx<div.rmIt
+13:14:05.783 click [士気チェック: NMC 部隊B(米) 最低1ユニ] 
+13:14:07.882 tap 714,264 span.rmSub<span.rmTx<div.rmIt
+13:14:08.065 click [士気チェック: NMC 部隊B(米) 最低1ユニ] 
+13:14:12.356 tap 587,411 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:14:12.475 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:14:20.217 tap 604,260 span.rmSub<span.rmTx<div.rmIt
+13:14:20.274 click [士気チェック: NMC 部隊B(米) 最低1ユニ] 
+13:14:28.500 tap 722,397 span.rmTx<div.rmIt.rmAct<div.rmCol
+13:14:28.512 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)  → tap 615,426 div.rmIt.rmAct<div.rmCol<div.rmCols  ×2
+13:14:30.871 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:14:31.371 tap 608,411 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:14:31.485 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:14:31.956 tap 609,407 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:14:31.981 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:14:32.383 tap 610,407 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:14:32.431 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:14:33.456 tap 802,339 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:14:33.517 click [✋ 自分で選ぶ] event.stopPropagation();NM_MC.kiaMan=1;nmMfReopen(95)
+13:14:33.517 call nmMfReopen(95)
+13:14:33.517 call btRmReopen(95)
+13:14:33.518 call BtRmClose()
+13:14:58.516 tap 679,616 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:14:58.617 click [入れた目で判定する 赤2・白5 (射撃タブのJU] event.stopPropagation();btRmDo(3)
+13:14:58.618 call nmMfJudge(95)
+13:14:58.618 call FJUDGE()
+13:14:58.637 判定 射撃(DFF): FP24 🟥2 x 5→4 : 1KIA(最低1除去+残全員混乱DM)
+13:14:58.687 処理時間: 地図の描き直し 50ms
+13:14:58.779 call nmMfReopen(95)
+13:14:58.779 call btRmReopen(95)
+13:14:58.780 call BtRmClose()
+13:14:59.122 重い処理 505ms [入れた目で判定する赤2・白5 (射撃タブのJUDGEと同じ)]
+13:14:59.212 call nmResImgShow({})
+13:15:04.713 tap 679,413 span.rmTx<div.rmIt.rmAct<div.rmCol
+13:15:04.846 click [ROFで機関銃だけもう一度撃つ ROFを維持した] event.stopPropagation();btRmDo(3)
+13:15:04.876 call nmMfReopen(95)
+13:15:04.876 call btRmReopen(95)
+13:15:04.876 call BtRmClose()
+13:15:06.377 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: pxA,pxB,groups / 起動から13回目
+13:15:15.392 tap 850,559 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:15:15.496 click [6] event.stopPropagation();nmMfDie(95,'rd',6)
+13:15:15.497 call nmMfDie(95,rd,6)
+13:15:17.411 tap 723,585 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:15:17.540 click [4] event.stopPropagation();nmMfDie(95,'wd',4)
+13:15:17.540 call nmMfDie(95,wd,4)
+13:15:17.566 call nmMfReopen(95)
+13:15:17.566 call btRmReopen(95)
+13:15:17.566 call BtRmClose()
+13:15:18.245 tap 723,585 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:15:18.340 click [入れた目で判定する 赤6・白4 (射撃タブのJU] event.stopPropagation();btRmDo(3)
+13:15:18.341 call nmMfJudge(95)
+13:15:18.341 call FJUDGE()
+13:15:18.348 判定 射撃(DFF): FP12 🟥6 x 4→7 : 1MC(DRM+1)
+13:15:18.427 call nmMfReopen(95)
+13:15:18.427 call btRmReopen(95)
+13:15:18.427 call BtRmClose()
+13:15:18.753 重い処理 412ms [入れた目で判定する赤6・白4 (射撃タブのJUDGEと同じ)]
+13:15:18.813 call nmResImgShow({})
+13:15:20.125 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes / 起動から14回目
+13:15:32.457 tap 584,244 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:15:32.568 click [3] event.stopPropagation();nmDsHPick(this,'ds1',3)
+13:15:33.144 tap 815,285 span.dsV<button.rmB.dsGo<span.rmBtns
+13:15:33.255 click [🎲 判定する（出目 3）] event.stopPropagation();nmDsGo('ds1')
+13:15:33.255 call nmMcSet(95,相手B,0,3,nmMfReopen)
+13:15:33.256 判定 MAP 士気: 6-6-6[1] MC+1 DR3=4 士気6 → 合格
+13:15:33.287 call nmMfReopen(95)
+13:15:33.287 call btRmReopen(95)
+13:15:33.287 call BtRmClose()
+13:15:33.657 重い処理 402ms [🎲 判定する（出目 3）]
+13:15:38.098 tap 787,333 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:15:38.192 click [10] event.stopPropagation();nmDsHPick(this,'ds3',10)
+13:15:38.763 tap 788,377 button.rmB.dsGo<span.rmBtns<div.rmIt.rmRow
+13:15:38.828 click [🎲 判定する（出目 10）] event.stopPropagation();nmDsGo('ds3')
+13:15:38.828 call nmMcSet(95,相手B,1,10,nmMfReopen)
+13:15:38.828 判定 MAP 士気: 6-6-6[1] MC+1 DR10=11 士気6 → ELR超過(11>6+3): 6-6-6[1]→5-4-6[2] 混乱
+13:15:38.862 call nmMfReopen(95)
+13:15:38.862 call btRmReopen(95)
+13:15:38.862 call BtRmClose()
+13:15:38.907 call nmMfReopen(95)
+13:15:38.907 call btRmReopen(95)
+13:15:38.907 call BtRmClose()
+13:15:39.185 重い処理 357ms [🎲 判定する（出目 10）]
+13:15:42.909 マップ同期を受信(カウンターの位置は変えない)
+13:15:42.909 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:15:42.965 処理時間: 同期の受け取り 56ms / 50ms以上は7回目
+13:15:48.544 tap 770,500 rect<svg<span
+13:15:48.606 click [6 残留 6FP を置く] event.stopPropagation();nmBdTog('res')
+13:15:49.764 tap 736,504 span.ck<span.r.pul<div.nmBd.nmBdc
+13:15:49.879 click [6 残留 6FP を置く] event.stopPropagation();nmBdTog('res')
+13:15:50.689 tap 737,502 span.ck<span.r.pul<div.nmBd.nmBdc
+13:15:50.790 click [6 残留 6FP を置く] event.stopPropagation();nmBdTog('res')
+13:15:53.341 tap 882,160 span<button.nmRmX.nmRnd<div.nmRmXW
+13:15:53.505 click [✕] 
+13:15:53.505 call BtRmClose()
+13:15:53.861 重い処理 356ms [✕]
+13:15:55.366 tap 405,311 div<div<div#losMapWrap
+13:15:55.407 click [独支配 独支配 A 24 C 6 D 6 A 2] LosMapClick(event)
+13:15:55.407 call BtRmClose()
+13:16:01.832 tap 616,208 svg<span.nmMuC<button.nmMuT
+13:16:01.906 click [編成] event.stopPropagation();btRmDo(2)
+13:16:01.907 call btRmReopen(55)
+13:16:01.907 call BtRmClose()
+13:16:08.524 tap 242,420 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:16:08.590 click [損耗] event.stopPropagation();nmStUnitTog(55,'相手B',1,'cas')
+13:16:08.591 部隊の準備 状態変更: 部隊B(米) 損耗 5-4-6[2] → 2-3-6[2](HS)(損耗)
+13:16:08.618 call btRmReopen(55)
+13:16:08.620 call BtRmClose()
+13:16:12.599 マップ同期を受信(カウンターの位置は変えない)
+13:16:12.599 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:16:14.137 tap 879,134 span<button.nmRmX.nmRnd<div.nmRmXW
+13:16:14.198 click [✕] 
+13:16:14.198 call BtRmClose()
+13:16:33.892 tap 275,341 div<div<div#losMapWrap
+13:16:33.986 click [独支配 独支配 A 24 C 6 D 6 A 2] LosMapClick(event)
+13:16:33.987 call BtRmClose()
+13:16:37.390 tap 612,60 span<button.nmRmX<div.nmRmXW
+13:16:37.470 click [✕] 
+13:16:37.470 call BtRmClose()
+13:16:41.737 tap 409,315 div<div<div#losMapWrap
+13:16:41.836 click [独支配 独支配 A 24 C 6 D 6 A 2] LosMapClick(event)
+13:16:41.836 call BtRmClose()
+13:16:45.711 tap 574,329 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:16:45.786 click [混乱] event.stopPropagation();nmGrpStOne(55,'相手B',0,'brk')
+13:16:45.807 call btRmReopen(55)
+13:16:45.807 call BtRmClose()
+13:16:52.118 マップ同期を受信(カウンターの位置は変えない)
+13:16:52.118 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:17:00.894 tap 741,60 span<button.nmRmX<div.nmRmXW
+13:17:01.018 click [✕] 
+13:17:01.018 call BtRmClose()
+13:17:06.084 tap 595,318 div<div<div#losMapWrap
+13:17:06.151 click [独支配 独支配 A 24 C 6 D 6 A 2] LosMapClick(event)
+13:17:06.151 call BtRmClose()
+13:17:27.676 編成同期: 相手(1P)から受信: ターン1 表(前進射)
+13:17:46.002 tap 345,61 span<button.nmRmX<div.nmRmXW
+13:17:46.099 click [✕] 
+13:17:46.099 call BtRmClose()
+13:17:58.955 tap 592,311 div<div<div#losMapWrap
+13:17:59.002 click [独支配 独支配 A 24 C 6 D 6 A 2] LosMapClick(event)
+13:17:59.002 call BtRmClose()
+13:18:15.390 マップ同期を受信(カウンターの位置は変えない)
+13:18:15.390 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:18:17.555 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxA,pxB / 起動から15回目
+13:19:55.671 tap 915,41 div#btRm<body<html.is-tabl.hdr-noplate
+13:19:55.719 call BtRmClose()
+13:19:58.039 tap 920,52 path<svg<button#nmFtMenuB.nb.nmFullOff
+13:19:58.152 click [] event.stopPropagation();nmFtMenu(this)
+13:20:00.011 tap 911,50 svg<button#nmFtMenuB.nb.nmFullOff<div#nmFullTabs
+13:20:00.068 click [] event.stopPropagation();nmFtMenu(this)
+13:20:01.003 tap 910,134 svg<span<button#nmSbSu.fa.g
+13:20:01.086 click [部隊] event.stopPropagation();nmSuOpen()
+13:20:01.086 call nmSuOpen()
+13:20:05.546 tap 155,173 div.chip<div.chips<div.pool
+13:20:05.605 click [LMG 3-8 ×2] nmSuAddU(7)
+13:20:06.839 tap 555,354 span.stR<span<div.u.drop
+13:20:06.938 click [2-4-7[1](HS) 混乱 PIN CX ク] event.stopPropagation();nmSuGive('A',4)
+13:20:08.614 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: groups / 起動から16回目
+13:20:08.971 tap 549,395 span<div.u.drop<div.g.on
+13:20:09.001 click [2-4-7[1](HS) 混乱 PIN CX ク] event.stopPropagation();nmSuGive('A',5)
+13:20:10.714 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: groups / 起動から17回目
+13:20:14.439 tap 50,52 span<div.btn.nmRnd<div
+13:20:14.599 click [←] event.stopPropagation();nmSuBack()
+13:20:14.600 call nmSuClose()
+13:20:14.659 処理時間: 地図の描き直し 58ms / 50ms以上は3回目
+13:20:18.848 tap 589,313 div<div<div#losMapWrap
+13:20:18.974 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:20:18.975 call BtRmClose()
+13:20:24.363 tap 344,55 span<button.nmRmX<div.nmRmXW
+13:20:24.383 click [✕] 
+13:20:24.383 call BtRmClose()
+13:20:38.195 処理時間: 地図の描き直し 52ms / 50ms以上は5回目
+13:20:48.391 処理時間: 地図の描き直し 50ms / 50ms以上は7回目
+13:20:58.598 処理時間: 地図の描き直し 53ms / 50ms以上は9回目
+13:21:05.353 編成同期: 相手の判定結果を反映 A
+13:21:05.775 編成同期(通知なし): 判定結果1編成
+13:21:06.845 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: groups / 起動から18回目
+13:21:29.258 処理時間: 地図の描き直し 52ms / 50ms以上は11回目
+13:21:39.458 処理時間: 地図の描き直し 52ms / 50ms以上は13回目
+13:21:49.660 処理時間: 地図の描き直し 53ms / 50ms以上は15回目
+13:21:59.859 処理時間: 地図の描き直し 52ms / 50ms以上は17回目
+13:22:10.059 処理時間: 地図の描き直し 54ms / 50ms以上は19回目
+13:22:20.260 処理時間: 地図の描き直し 53ms / 50ms以上は21回目
+13:22:40.660 処理時間: 地図の描き直し 53ms / 50ms以上は23回目
+13:22:50.861 処理時間: 地図の描き直し 53ms / 50ms以上は25回目
+13:22:54.821 tap 920,176 b<span<button.fa.g
+13:22:54.904 click [A→B LOS] event.stopPropagation();nmAbArm()
+13:22:59.325 tap 595,318 div<div<div#losMapWrap
+13:22:59.437 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:23:02.640 tap 349,286 div<div<div#losMapWrap
+13:23:02.736 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:23:02.754 call LosRunPixel()
+13:23:02.794 call losAutoApplyToAllTabs()
+13:23:04.448 tap 317,271 div<div<div#losMapWrap
+13:23:04.511 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:23:04.550 call LosRunPixel()
+13:23:04.615 call losAutoApplyToAllTabs()
+13:23:04.965 重い処理 453ms [独支配独支配A30C6D6A22BMOV-EDFIR-EDM]
+13:23:09.820 tap 363,293 div<div<div#losMapWrap
+13:23:09.951 click [独支配 独支配 A 30 C 6 D 6 A 2] LosMapClick(event)
+13:23:09.975 call LosRunPixel()
+13:23:10.013 call losAutoApplyToAllTabs()
+13:23:54.248 処理時間: 地図の描き直し 52ms / 50ms以上は27回目
+13:24:14.726 処理時間: 地図の描き直し 50ms / 50ms以上は29回目
+13:24:59.714 処理時間: 地図の描き直し 52ms / 50ms以上は31回目
+13:26:13.253 マップ同期を受信(カウンターの位置は変えない)
+13:26:13.254 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:26:13.298 空の部隊マーカー(受信後): pD4 自軍 編成相手E / 編成のキー A6(GER) B3(GER) 相手A4(USA) 相手B2(USA) 相手C1(USA) 相手D1(USA) → 相手の編成なので戻さない
+13:26:15.322 編成同期(通知なし): 編成5
+13:26:15.588 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxA,pxB / 起動から19回目
+13:26:15.638 処理時間: 地図の描き直し 50ms / 50ms以上は33回目
+13:27:07.183 処理時間: 地図の描き直し 64ms / 50ms以上は35回目
+13:27:12.261 (アプリ切替などで 3秒 停止。フリーズではない)
+13:27:50.117 処理時間: 地図の描き直し 54ms / 50ms以上は39回目
+13:30:17.121 (アプリ切替などで 145秒 停止。フリーズではない)
+13:30:18.174 マップ同期を受信(カウンターの位置は変えない)
+13:30:18.175 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:30:18.236 処理時間: 同期の受け取り 63ms / 50ms以上は9回目
+13:30:22.733 処理時間: 地図の描き直し 51ms / 50ms以上は41回目
+13:30:26.117 tap 921,184 span<button.fa.g<div#nmFtAct
+13:30:26.268 click [A→B ✕] event.stopPropagation();nmLosOff()
+13:30:40.000 マップ同期を受信(カウンターの位置は変えない)
+13:30:40.000 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:30:41.269 編成同期: 相手の判定結果を反映 A
+13:30:41.292 ターンが進んだので外した(相手が次のターン): 射撃済(1)
+13:30:41.555 編成同期: 相手(1P)から受信: 判定結果1編成・ターン1 裏(回復)
+13:30:42.213 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,enemyHexes,pxA,pxB,groups / 起動から20回目
+13:31:19.994 tap 597,310 div<div<div#losMapWrap
+13:31:20.141 click [独支配 独支配 A 30 B 6 C 6 A 2] LosMapClick(event)
+13:31:20.146 call BtRmClose()
+13:31:21.891 tap 56,203 circle<g<svg
+13:31:21.988 click [攻撃] event.stopPropagation();btRmDo(0)
+13:31:21.990 call btRmReopen(95)
+13:31:21.990 call BtRmClose()
+13:31:22.350 重い処理 363ms [攻撃]
+13:31:27.990 tap 574,324 span.rmSub<span.rmTx<div.rmIt.rmTgHl
+13:31:28.104 click [部隊A(米) 9-1 6-6-6×3 MMG 4] event.stopPropagation();btRmDo(3)
+13:31:28.104 call nmMfReopen(95)
+13:31:28.104 call btRmReopen(95)
+13:31:28.104 call BtRmClose()
+13:32:13.239 tap 252,349 button.rmB<span.rmBtns<div.rmIt.rmRow
+13:32:13.331 click [準備] event.stopPropagation();NM_PHU=false;nmMfPh(95,'pfph');nmMfPendGo(95)
+13:32:13.378 call nmMfReopen(95)
+13:32:13.378 call btRmReopen(95)
+13:32:13.378 call BtRmClose()
+13:32:13.469 call LosRunPixel()
+13:32:13.503 call losAutoApplyToAllTabs()
+13:32:13.720 重い処理 389ms [準備]
+13:32:13.740 call nmMfReopen(95)
+13:32:13.740 call btRmReopen(95)
+13:32:13.740 call BtRmClose()
+13:32:15.026 ターン表: 相手(ターン1 裏(回復))がこちら(ターン1 裏(準備))より前なので受け取らない
+13:32:44.485 tap 797,514 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:32:44.546 click [5] event.stopPropagation();nmMfDie(95,'rd',5)
+13:32:44.546 call nmMfDie(95,rd,5)
+13:32:45.657 tap 612,555 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:32:45.781 click [2] event.stopPropagation();nmMfDie(95,'wd',2)
+13:32:45.781 call nmMfDie(95,wd,2)
+13:32:45.807 call nmMfReopen(95)
+13:32:45.807 call btRmReopen(95)
+13:32:45.807 call BtRmClose()
+13:32:46.983 tap 647,519 span.rmSub<span.rmTx<div.rmIt.rmAct
+13:32:47.116 click [入れた目で判定する 赤5・白2 (射撃タブのJU] event.stopPropagation();btRmDo(3)
+13:32:47.116 call nmMfJudge(95)
+13:32:47.116 call FJUDGE()
+13:32:47.227 判定 射撃(PFPh): FP23 🟥5 x 2→10 : 1MC(DRM+1)
+13:32:47.298 call nmMfReopen(95)
+13:32:47.298 call btRmReopen(95)
+13:32:47.299 call BtRmClose()
+13:32:47.622 重い処理 506ms [入れた目で判定する赤5・白2 (射撃タブのJUDGEと同じ)]
+13:32:47.682 call nmResImgShow({})
+13:32:48.913 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: enemyHexes,pxA,pxB / 起動から21回目
+13:33:00.751 tap 709,179 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:33:00.805 click [7] event.stopPropagation();nmDsHPick(this,'ds4',7)
+13:33:02.173 tap 754,225 button.rmB.dsGo<span.rmBtns<div.rmIt.rmRow
+13:33:02.247 click [🎲 判定する（出目 7）] event.stopPropagation();nmDsGo('ds4')
+13:33:02.247 call nmMcSet(95,相手A,0,7,nmMfReopen)
+13:33:02.248 判定 MAP 士気: 9-1 MC+1 DR7=8 士気9 → 合格
+13:33:02.281 call nmMfReopen(95)
+13:33:02.281 call btRmReopen(95)
+13:33:02.281 call BtRmClose()
+13:33:12.213 tap 704,231 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:33:12.284 click [7] event.stopPropagation();nmDsHPick(this,'ds8',7)
+13:33:13.078 tap 774,276 button.rmB.dsGo<span.rmBtns<div.rmIt.rmRow
+13:33:13.150 click [🎲 判定する（出目 7）] event.stopPropagation();nmDsGo('ds8')
+13:33:13.151 call nmMcSet(95,相手A,1,7,nmMfReopen)
+13:33:13.151 判定 MAP 士気: 6-6-6[1] MC+1 指揮-1 DR7=7 士気6 → 混乱
+13:33:13.183 call nmMfReopen(95)
+13:33:13.183 call btRmReopen(95)
+13:33:13.183 call BtRmClose()
+13:33:13.496 重い処理 346ms [🎲 判定する（出目 7）]
+13:33:18.527 マップ同期を受信(カウンターの位置は変えない)
+13:33:18.527 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:33:18.576 処理時間: 同期の受け取り 51ms / 50ms以上は11回目
+13:35:00.572 tap 740,307 button.rmB.rmDie<span.rmBtns.dsRow<div.rmIt.rmRow
+13:35:00.652 click [8] event.stopPropagation();nmDsHPick(this,'ds11',8)
+13:35:01.515 tap 792,352 button.rmB.dsGo<span.rmBtns<div.rmIt.rmRow
+13:35:01.579 click [🎲 判定する（出目 8）] event.stopPropagation();nmDsGo('ds11')
+13:35:01.580 call nmMcSet(95,相手A,2,8,nmMfReopen)
+13:35:01.580 判定 MAP 士気: 6-6-6[1] MC+1 指揮-1 DR8=8 士気6 → 混乱
+13:35:01.610 call nmMfReopen(95)
+13:35:01.610 call btRmReopen(95)
+13:35:01.610 call BtRmClose()
+13:35:04.144 マップ同期を受信(カウンターの位置は変えない)
+13:35:04.144 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:35:04.208 処理時間: 同期の受け取り 64ms / 50ms以上は12回目
+13:35:15.588 tap 879,73 span<button.nmRmX.nmRnd<div.nmRmXW
+13:35:15.723 click [✕] 
+13:35:15.724 call BtRmClose()
+13:35:18.101 tap 308,369 div<div<div#losMapWrap
+13:35:18.201 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:35:18.202 call BtRmClose()
+13:35:23.726 tap 656,50 span<button.nmRmX<div.nmRmXW
+13:35:23.951 click [✕] 
+13:35:23.951 call BtRmClose()
+13:35:58.115 tap 909,186 span<button.fa.g<div#nmFtAct
+13:35:58.181 click [A→B LOS] event.stopPropagation();nmAbArm()
+13:36:00.207 tap 313,374 div<div<div#losMapWrap
+13:36:00.280 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:36:01.578 tap 593,318 div<div<div#losMapWrap
+13:36:01.630 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:36:01.649 call LosRunPixel()
+13:36:01.684 call losAutoApplyToAllTabs()
+13:36:16.113 tap 419,142 button<div#nmAbBd<body
+13:36:16.226 click [✕] event.stopPropagation();nmLosOff()
+13:36:23.490 編成同期: 相手(1P)から受信: ターン1 裏(防御)
+13:36:38.975 マップ同期を受信(カウンターの位置は変えない)
+13:36:38.975 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:36:41.131 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,pxA,pxB / 起動から22回目
+13:37:05.508 ターンが進んだので外した(相手が次のターン): 射撃済(2)
+13:37:05.601 編成同期: 相手(1P)から受信: ターン2 表(回復)
+13:37:07.217 マップ同期を受信(カウンターの位置は変えない)
+13:37:07.217 マップ同期(同期オール): 相手(米軍)の部隊 4個を自軍側に反映
+13:37:08.447 マップ同期: 送信 自軍4・敵軍1 この国 GER=e (aslsk_map_p2.json) 変わったもの: friendHexes,enemyHexes / 起動から23回目
+13:37:53.672 tap 589,316 div<div<div#losMapWrap
+13:37:53.763 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:37:53.763 call BtRmClose()
+13:37:55.822 tap 345,54 span<button.nmRmX<div.nmRmXW
+13:37:55.944 click [✕] 
+13:37:55.944 call BtRmClose()
+13:38:01.172 tap 313,363 div<div<div#losMapWrap
+13:38:01.242 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:38:01.242 call BtRmClose()
+13:38:03.930 tap 659,56 span<button.nmRmX<div.nmRmXW
+13:38:04.087 click [✕] 
+13:38:04.087 call BtRmClose()
+13:38:21.178 tap 914,174 b<span<button.fa.g
+13:38:29.169 tap 593,313 div<div<div#losMapWrap
+13:38:30.051 編成同期: 相手(1P)から受信: ターン2 表(準備)
+13:38:32.788 tap 920,179 b<span<button.fa.g
+13:38:32.912 click [A→B LOS] event.stopPropagation();nmAbArm()
+13:38:36.053 tap 586,314 div<div<div#losMapWrap
+13:38:36.137 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:38:39.135 tap 315,258 div<div<div#losMapWrap
+13:38:39.251 click [独支配 独支配 A 30 B 6 C 6 A 6] LosMapClick(event)
+13:38:39.273 call LosRunPixel()
+13:38:39.302 call losAutoApplyToAllTabs()
+13:39:33.725 応答なし 18841ms(画面が止まっていた) 直前: 独支配独支配A30B6C6A6DBRO-KEN2BRO-KE
+13:39:35.457 tap 916,52 path<svg<button#nmFtMenuB.nb.nmFullOff
+13:39:35.533 click [] event.stopPropagation();nmFtMenu(this)
+13:39:39.047 tap 767,331 button.b.sm<div#nmFtMn<body
+13:39:39.179 click [🤖 システムログ (Claudeへ)] event.stopPropagation();var mm=document.getElementById('nmFtMn');if(mm)mm.remove();nmLogSe
+13:39:40.387 tap 325,326 textarea#nmLsTa<div<div
+13:39:40.476 click [← 🤖 システムログ → Claude ✕ ス] event.stopPropagation()
+13:39:58.216 処理時間: 地図の描き直し 53ms / 50ms以上は43回目
+13:40:20.775 tap 744,473 span<button<div
+13:40:20.859 click [送信 ログだけ] nmLsSend()
