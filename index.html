@@ -39533,6 +39533,54 @@ function nmOlMvDone(){var F=NM_OLMV_FIRE;NM_OLMV_FIRE=null;if(F){nmOlMvRep(F.id,
     NM_OLMV_OUT={id:'mv'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),at:Date.now(),n:n1,toN:(BTG.nodes[n1]||{}).nm||'',from:nmOlHx(n0),to:nmOlHx(n1),lbl:e.grp?nmGrpLbl(e.grp):(e.veh||e.gun||''),nat:nmMyNatNow()||'',used:used,state:'wait'};
     NM_OLMV_WAIT=NM_OLMV_OUT.id;try{window.NM_OLMV_RT=S_LOS.route?JSON.parse(JSON.stringify(S_LOS.route)):null;}catch(x){}nmOlAdd(T('移動')+': '+NM_OLMV_OUT.lbl+' '+NM_OLMV_OUT.from+'→'+NM_OLMV_OUT.to+'('+used+'MF)','mv');nmOlMvWaitDraw();}catch(x){console.log('olmv sync',x);}return r;};}catch(e){}
   ['nmMvEnd','nmMvCancel'].forEach(function(k){try{var o=window[k];if(typeof o!=='function')return;window[k]=function(){var r=o.apply(this,arguments);try{if(!NM_MOVE){NM_OLMV_WAIT=null;nmOlMvWaitDraw();}}catch(x){}return r;};}catch(e){}});})();
+/* v1913(ダルマ「オンライン対戦 判定ベースとAI対戦ベースの両方」→AI対戦ベースのサンプル→「実施」): AI対戦(アプリ管理)のオンライン対戦。
+   準備①「アプリの軍: なし(両軍とも手動)」の時に「🌐 オンライン(別のiPad)」。対戦の状態 BT をまるごと Firebase(同期の設定)のファイル aslsk_btonl.json で受け渡す。
+   操作できるのは「操作の番」(BT.onl.ctl の軍)を持つiPadだけ。もう一方は見るだけ(地図と記録は相手の操作に合わせて動く)。
+   操作の番: フェイズが変わると自動で、そのフェイズで動く軍へ(防御射撃=防御側、ほか=攻撃側)。臨機射撃・士気チェックなど相手が決める場面は「相手に渡す」で渡し、相手が「返す」で戻す。準備中は配置を終えた側が渡す。
+   自分の軍(このiPad)は localStorage aslsk_btonl_me(対戦の状態には入れない)。NM_BTONL=false で出さない */
+var NM_BO={seq:0,sig:'',last:0,busy:false,pk:'',err:''};
+function nmBoMe(){try{return localStorage.getItem('aslsk_btonl_me')||'';}catch(e){return '';}}
+function nmBoOn(){try{return window.NM_BTONL!==false&&btActive()&&!BT.app&&!!(BT.onl&&BT.onl.on);}catch(e){return false;}}
+function nmBoHold(){return nmBoOn()&&BT.onl.ctl===nmBoMe();}
+function BtOnlTog(){if(BT.app){btToast(T('「アプリの軍: なし」の時だけオンラインにできます'));return;}if(!GIST_CONFIGURED()){btToast(T('同期の設定(Firebase のルーム鍵)をしてください'));return;}
+  if(BT.onl&&BT.onl.on){if(!confirm(T('オンライン対戦をやめて、このiPadだけの対戦に戻しますか？')))return;BT.onl=null;btSave();Draw();nmBoDraw();return;}
+  btToast(T('相手のデータを確かめています…'));fetch('https://api.github.com/gists/'+gistGetId()+'?t='+Date.now(),{headers:nmsHdr(),cache:'no-store'}).then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}).then(function(g){
+    var f=((g&&g.files)||{})[nmBoFile()],P=null;try{P=f&&f.content?JSON.parse(f.content):null;}catch(e){}
+    if(P&&P.bt&&P.sc===BT.sc&&P.bt.onl&&P.bt.onl.on&&Date.now()-(P.at||0)<24*3600e3){var me=btOpp(P.by);try{localStorage.setItem('aslsk_btonl_me',me);}catch(e){}nmBoApply(P);btToast(T('相手の対戦に参加しました')+': '+T(me==='GER'?'独軍':BT_SIDE_NAME.SOV));return;}
+    var me2=nmBoMe()||btFirst();try{localStorage.setItem('aslsk_btonl_me',me2);}catch(e){}BT.onl={on:1,ctl:me2,seq:0,pk:''};btSave();nmBoPush(true);Draw();nmBoDraw();btToast(T('オンライン対戦にしました。相手のiPadでも同じシナリオの対戦を開き「オンライン」を押してください'));});}
+function BtOnlMe(sd){try{localStorage.setItem('aslsk_btonl_me',sd);}catch(e){}Draw();nmBoDraw();}
+function BtOnlPass(){if(!nmBoHold())return;var me=nmBoMe();BT.onl.ctl=btOpp(me);BT.onl.why=T('渡した');try{nmBoLog(T('操作の番を相手に渡した'));}catch(e){}btSave();nmBoPush(true);Draw();nmBoDraw();}
+function nmBoLog(t){try{if(!BT.log)BT.log=[];BT.log.push({t:'🌐 '+t,c:'#7cc4ff'});}catch(e){}}
+function nmBoOwner(){try{var ph=btPhId(),att=btSideNow();if(ph==='DFPh')return btOpp(att);return att;}catch(e){return null;}}
+function nmBoSig(){try{var o={};Object.keys(BT).forEach(function(k){if(NM_BO_LOCAL.indexOf(k)<0)o[k]=BT[k];});return JSON.stringify(o);}catch(e){return '';}}
+var NM_BO_LOCAL=['cam','fxSpd','fxMode','vasl','diceAnim','helpOpen','open','logOpen','logOpen2','fxOpen','placing','sel','selU'];
+function nmBoFile(){return 'aslsk_btonl.json';}
+function nmBoPush(force){if(!nmBoOn()||NM_BO.busy)return;var sg=nmBoSig();if(!force&&sg===NM_BO.sig)return;NM_BO.busy=true;BT.onl.seq=(BT.onl.seq||0)+1;BT.onl.at=Date.now();BT.onl.by=nmBoMe();sg=nmBoSig();
+  var body={files:{}};body.files[nmBoFile()]={content:JSON.stringify({sc:BT.sc,seq:BT.onl.seq,at:BT.onl.at,by:nmBoMe(),bt:JSON.parse(sg)})};
+  fetch('https://api.github.com/gists/'+gistGetId(),{method:'PATCH',headers:nmsHdr(),body:JSON.stringify(body)}).then(function(r){if(!r.ok)throw new Error('送信 '+r.status);NM_BO.sig=sg;NM_BO.seq=BT.onl.seq;NM_BO.err='';})
+   .catch(function(e){NM_BO.err=String(e.message||e);try{nmDbg('オンライン対戦(アプリ管理): '+NM_BO.err);}catch(x){}}).then(function(){NM_BO.busy=false;nmBoDraw();});}
+function nmBoPull(){if(NM_BO.busy)return;var me=nmBoMe();if(!btActive()||BT.app||!me)return;NM_BO.busy=true;
+  fetch('https://api.github.com/gists/'+gistGetId()+'?t='+Date.now(),{headers:nmsHdr(),cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('受信 '+r.status);return r.json();}).then(function(g){
+    var f=(g.files||{})[nmBoFile()],P=null;try{P=f&&f.content?JSON.parse(f.content):null;}catch(e){}NM_BO.peer=P?{at:P.at,by:P.by}:null;
+    if(!P||!P.bt||P.sc!==BT.sc||P.by===me)return;var mySeq=(BT.onl&&BT.onl.seq)||0;if(BT.onl&&BT.onl.on&&P.seq<=mySeq)return;
+    nmBoApply(P);})
+   .catch(function(e){NM_BO.err=String(e.message||e);}).then(function(){NM_BO.busy=false;nmBoDraw();});}
+function nmBoApply(P){var me=nmBoMe();var keep={};NM_BO_LOCAL.forEach(function(k){if(k in BT)keep[k]=BT[k];});var d=btNewState();Object.keys(d).forEach(function(k){BT[k]=(k in P.bt)?P.bt[k]:d[k];});Object.keys(P.bt).forEach(function(k){BT[k]=P.bt[k];});Object.keys(keep).forEach(function(k){BT[k]=keep[k];});
+  BT.on=true;NM_BO.sig=nmBoSig();NM_BO.seq=BT.onl.seq;try{localStorage.setItem(BT_KEY,JSON.stringify(BT));}catch(e){}
+  try{nmDbg('オンライン対戦(アプリ管理): 相手の操作を受信 seq'+P.seq+' 操作の番='+(BT.onl&&BT.onl.ctl));}catch(e){}if(BT.onl&&BT.onl.ctl===me)btToast(T('あなたの操作の番です'));try{Draw();}catch(e){}nmBoDraw();}
+function nmBoDraw(){var on=nmBoOn(),bar=document.getElementById('nmBoBar'),blk=document.getElementById('nmBoBlk');if(!on){if(bar)bar.remove();if(blk)blk.remove();return;}
+  var me=nmBoMe(),hold=BT.onl.ctl===me,N=function(sd){return T(sd==='GER'?'独軍':BT_SIDE_NAME.SOV);};
+  if(!bar){bar=document.createElement('div');bar.id='nmBoBar';document.body.appendChild(bar);}
+  var col=hold?'#3ca878':'#c8a032',ph='';try{ph=BT.started?('T'+BT.turn+(BT.half?' 裏':' 表')+' '+N(btSideNow())+'の'+T(BT_PHASES[BT.ph][1]||BT_PHASES[BT.ph][0])):T('準備(初期配置)');}catch(e){}
+  bar.setAttribute('style','position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--nmsat,0px) + 6px);z-index:99995;display:flex;gap:12px;align-items:center;padding:6px 14px;background:#141922f0;border:2px solid '+col+';border-radius:14px;color:#e8eef4;font-size:14px;box-shadow:0 6px 20px #0009;white-space:nowrap;font-family:inherit');
+  bar.innerHTML='<b>🌐 '+T('オンライン対戦(アプリ管理)')+'</b><span>'+ph+'</span><span style="padding:3px 12px;border-radius:999px;background:'+col+'44;font-weight:900">'+(hold?'● '+T('あなたの操作')+'('+N(me)+')':'⏳ '+T('相手')+'('+N(BT.onl.ctl)+')'+T('が操作中'))+'</span>'
+    +(hold?'<button onclick="event.stopPropagation();BtOnlPass()" style="font:inherit;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:10px;border:1px solid #4a5262;background:#2a313d;color:#fff;cursor:pointer">'+T('相手に渡す')+' ⇄</button>':'<span style="font-size:11.5px;color:#aab4c0">'+T('画面は相手の操作に合わせて動きます')+'</span>')+(NM_BO.err?'<span style="color:#ff7070;font-size:11px">'+NM_BO.err+'</span>':'');
+  if(!hold){if(!blk){blk=document.createElement('div');blk.id='nmBoBlk';blk.setAttribute('style','position:fixed;inset:0;z-index:99990;background:transparent;cursor:not-allowed');blk.addEventListener('click',function(e){e.stopPropagation();btToast(T('相手の操作の番です'));},true);document.body.appendChild(blk);}}else if(blk)blk.remove();}
+setInterval(function(){try{if(window.NM_BTONL===false)return;if(!btActive()||BT.app){var b=document.getElementById('nmBoBar');if(b)nmBoDraw();return;}
+  if(!nmBoOn())return;
+  var me=nmBoMe();if(BT.onl.ctl===me){if(BT.started){var pk=btPhKey();if(BT.onl.pk!==pk){var w=nmBoOwner();BT.onl.pk=pk;if(w&&w!==me){BT.onl.ctl=w;nmBoLog(T('フェイズが変わったので操作の番を相手へ'));btSave();nmBoPush(true);Draw();nmBoDraw();return;}}}nmBoPush(false);}
+  else if(Date.now()-NM_BO.last>1500){NM_BO.last=Date.now();nmBoPull();}
+  if(!document.getElementById('nmBoBar'))nmBoDraw();}catch(e){}},700);
 function nmFbOpen(){var o=document.getElementById('nmFb');if(o)o.remove();o=document.createElement('div');o.id='nmFb';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmFbDraw();}
 function nmFbDraw(){var o=document.getElementById('nmFb');if(!o)return;var on=nmFbGet('on')==='1',I=function(k,ph){return '<input id="nmFbI_'+k+'" value="'+(nmFbGet(k)||'').replace(/"/g,'&quot;')+'" placeholder="'+ph+'" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border-radius:8px;border:1px solid #3a4250;background:#0b0e13;color:#e8eef4;margin:3px 0 8px">';};
   var st=nmFbStat(),col=NM_FB.live&&on?'#6fe08a':(NM_FB.err&&on?'#ff8a8a':'#9fb2c8');
@@ -59089,6 +59137,7 @@ function btSuPopHTML(){
   h+='<div class="st"><div class="sh"><span class="sn">1</span>'+T('アプリの軍')+'</div>';
   [['',T('なし')],['GER',T('独軍')],['SOV',T(BT_SIDE_NAME.SOV)]].forEach(function(o){h+=btSuB(o[1],"BtSetApp('"+o[0]+"')",{on:(BT.app||'')===o[0]});});
   if(!BT.app)h+='<div class="hint" style="margin-top:4px">'+T('選んだ軍をアプリが担当')+'<br>'+T('なし=両軍とも手動')+'</div>';
+  if(!BT.app&&window.NM_BTONL!==false){var bo=!!(BT.onl&&BT.onl.on),me0=(typeof nmBoMe==='function'?nmBoMe():'');h+='<div style="margin-top:8px">'+btSuB('🌐 '+T('オンライン(別のiPad)'),'BtOnlTog()',{on:bo})+'</div>';if(bo){h+='<div class="hint" style="margin-top:4px">'+T('このiPadの軍')+'</div>'+[['GER',T('独軍')],['SOV',T(BT_SIDE_NAME.SOV)]].map(function(o){return btSuB(o[1],"BtOnlMe('"+o[0]+"')",{on:me0===o[0]});}).join('')+'<div class="hint" style="margin-top:4px">'+(NM_BO.peer?'● '+T('相手のデータ')+' '+new Date(NM_BO.peer.at).toTimeString().slice(0,5):T('相手のiPadでも「オンライン」を押してください'))+'</div>';}} /* v1913 */
   else{h+='<div class="hint" style="margin-top:4px">'+T('アプリ')+'='+N[BT.app]+' / '+T('あなた')+'='+N[btOpp(BT.app)]+'</div>';
     h+=!BT.setupDone?btSuB(T('アプリの初期配置を実施'),'BtAppSetup()',{on:1}):'<div class="hint">'+T('アプリの初期配置: 実施済み')+(BT.app==='GER'&&!cf?'('+T('進入順は非公開')+')':'')+'</div>';}
   try{h+=btPreBombSetupHTML(function(t,f){return btSuB(t,f,{on:1});});}catch(e){}
