@@ -44311,6 +44311,9 @@ function appVerBadgeHTML(){var n=appVerNum();if(n==null)return '';
 /* メニューの共通: 最初の項目 + タブ一覧(2列) + 項目 + 一番下にアプリ更新 */
 var APP_MN_W=250; /* v474(ダルマ指示「≡メニュー横幅を狭める」) */
 /* v639(ダルマ指示「A案: 判定支援 / オンライン対戦 / AI対戦」お任せ): モード=判定支援(A→B中心・同期なし)/オンライン対戦(同期・初期配置など)/AI対戦(開発中) */
+function nmOlPickJudge(){try{if(btActive())nmModeSet('online');else nmModeSet('online');}catch(e){}setTimeout(nmMenuRebuild,0);setTimeout(nmMenuRebuild,400);}
+function nmOlPickApp(){var av=false;try{av=!!btAvail();}catch(e){}if(!av){btToast(T('このシナリオはアプリ管理に未対応です(AI対戦の13本だけ)'));return;}nmModeSet('ai');
+  setTimeout(function(){try{if(BT.app)BtSetApp('');if(!(BT.onl&&BT.onl.on))BtOnlTog();}catch(e){}setTimeout(nmMenuRebuild,0);},700);}
 function nmModeNow(){var ai=false;try{ai=!!btActive();}catch(e){}if(ai)return 'ai';var m=S.nmMode;if(m==='judge'||m==='online')return m;return nmsMode()!=='off'?'online':'judge';}
 function nmBarLite(){var m=nmModeNow();return m==='judge'||m==='online';} /* v658: ライト(judge)もフル(online)も同じツールバー */
 function nmModeSegHTML(id){if(id!=='nmFtMn')return '';var cur=nmModeNow(),av=false;try{av=!!btAvail();}catch(e){}
@@ -44321,6 +44324,7 @@ function nmModeSegHTML(id){if(id!=='nmFtMn')return '';var cur=nmModeNow(),av=fal
    +seg('judge','判定','リアル盤<br>＋判定アプリ','linear-gradient(#d8b04a,#9a7418)') /* v692(ダルマ指示「ライト 色変更」): 緑→アプリの選択色(金) */
    +seg('online','オンライン対戦','アプリだけで<br>遠くの人と','linear-gradient(#3a7ac8,#1f4f8a)')
    +seg('ai','AI対戦','アプリだけで<br>AIと','linear-gradient(#c8793a,#8a4a1a)',!av)+'</div>'
+   +(window.NM_OLBASE!==false&&(cur==='online'||(cur==='ai'&&typeof nmBoOn==='function'&&nmBoOn()))?(function(){var app=cur==='ai',b=function(on,nm,sub,fn,dim){return '<div style="'+st+(on?'background:#2c3442;color:#7cc4ff;outline:1px solid #7cc4ff;outline-offset:-1px':'color:'+(dim?'#556':'#8899aa'))+'" onclick="event.stopPropagation();'+fn+'">'+T(nm)+'<small style="'+sm+'">'+T(sub)+'</small></div>';};return '<div style="font-size:11px;color:#8899aa;margin:0 2px 3px">🌐 '+T('オンライン対戦の土台')+'</div><div style="display:flex;gap:3px;background:#0e1218;border:1px solid #2f4a6a;border-radius:10px;padding:3px;margin:0 0 6px">'+b(!app,'判定ベース','全シナリオ<br>ルールは人','nmOlPickJudge()')+b(app,'アプリ管理','AI対戦の13本<br>ルールはアプリ','nmOlPickApp()',!av)+'</div>'+(!av?'<div style="font-size:10.5px;color:#8899aa;margin:-3px 2px 6px">'+T('このシナリオはアプリ管理に未対応')+'</div>':'');})():'') /* v1917(ダルマ「オンライン対戦の中で 判定ベース/アプリ管理 を選ぶ」) */
    +(cur==='judge'&&window.NM_SYMENU!==false?nmSySumHTML():'')+(cur==='judge'&&window.NM_SYMENU===false?(function(){var lv=nmJsLv(),js=function(v,nm,sub){var on=lv===v;return '<div style="'+st+(on?'background:#2c3442;color:#ffd24a;outline:1px solid #ffd24a;outline-offset:-1px':'color:#8899aa')+'" onclick="event.stopPropagation();nmJsSet(\''+v+'\');setTimeout(nmMenuRebuild,0)">'+T(nm)+'<small style="'+sm+'">'+sub+'</small></div>';};
      return '<div style="display:flex;align-items:center;font-size:11px;color:#8899aa;margin:0 2px 2px">'+T('判定モードの同期(2台のiPad)')+nmRoleChip()+'</div><div id="nmJsSeg" style="display:flex;gap:3px;background:#0e1218;border:1px solid #39414f;border-radius:10px;padding:3px;margin:0 0 6px">'
        +js('none','同期ナシ',T('この端末だけ'))+js('lite','同期ライト',T('部隊の登録')+'<br>'+T('ターン表'))+js('all','同期オール',T('ライト')+'＋'+T('部隊の状態')+'<br>'+T('マップの情報'))+'</div>'+nmMyNatMenuHTML();})():'');}
