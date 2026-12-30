@@ -39592,6 +39592,22 @@ function BtOnlRet(fired){if(!nmBoHold())return;var R=BT.onl.react;var back=R&&R.
   try{if(nmBoHold()&&BT.mv&&btPhId()==='MPh'){var s=btStackById(BT.mv.sid);if(s&&s.n!=null&&s.n>=0){var key=BT.mv.sid+':'+s.n;if(BT.onl.mvk!==key){BT.onl.mvk=key;var def=btOpp(BT.mv.side),who=[];try{who=btReactWho(def,s)||[];}catch(x){}
     if(who.length){BT.onl.react={side:BT.mv.side,hex:BTG.nodes[s.n].nm,nm:s.u.map(function(u){return u.nm;}).slice(0,3).join(','),who:who.slice(0,5).map(function(w){return w.hex+' '+(w.what||[]).join('/');})};BT.onl.ctl=def;nmBoLog(T('臨機射撃のため操作の番を相手へ')+'('+BT.onl.react.hex+')');btSave();nmBoPush(true);try{Draw();}catch(x){}nmBoDraw();}}}}}catch(e){console.log('btonl mv',e);}
   return r;};}catch(e){}})();
+/* v1915(ダルマ「最新版がある場合には表示」): manifest.webmanifest(版上げで「シリーズvNNNN」が変わる・小さい)を読み直して最新の版を調べる(起動20秒後・15分ごと・バージョンの窓を開いた時)。
+   新しい版があれば、右端のバージョン表示に「NEW」の印、窓に「最新版 Vxxxx があります」(アプリ更新で読み込み直す)。NM_LATEST=false で出さない */
+var NM_LT={v:0,at:0,busy:false,err:''};
+function nmLtCheck(cb){if(window.NM_LATEST===false||NM_LT.busy)return;if(!/^https?:/.test(location.protocol)&&!window.NM_LT_TEST){if(cb)cb();return;}NM_LT.busy=true;
+  fetch('manifest.webmanifest?lt='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(t){var m=t.match(/シリーズv(\d+)/);if(m){NM_LT.v=+m[1];NM_LT.at=Date.now();NM_LT.err='';}})
+  .catch(function(e){NM_LT.err=String(e&&e.message||e);}).then(function(){NM_LT.busy=false;nmLtBadge();if(cb)cb();});}
+function nmLtNew(){try{return window.NM_LATEST!==false&&NM_LT.v>(+appVerNum()||0);}catch(e){return false;}}
+function nmLtBadge(){var vr=document.getElementById('nmVerR');if(!vr)return;var b=vr.querySelector('.nmLtNew');if(nmLtNew()){if(!b){b=document.createElement('span');b.className='nmLtNew';vr.style.position='relative';vr.appendChild(b);}
+  b.setAttribute('style','position:absolute;right:1px;top:-2px;background:#ff8a3c;color:#000;font:900 9px/1 AppFont,monospace;padding:2px 3px;border-radius:5px;box-shadow:0 0 6px #ff8a3c;z-index:2;pointer-events:none;letter-spacing:.5px');b.textContent='NEW';}else if(b)b.remove();}
+function nmLtPopLine(){var m=document.getElementById('appVerPop');if(!m)return;var L=m.querySelector('.nmLtLine');if(!L){L=document.createElement('div');L.className='nmLtLine';var k=m.children[1];m.insertBefore(L,k||null);}
+  var st='font-size:12px;line-height:1.4;border-radius:7px;padding:5px 8px;';if(nmLtNew())L.innerHTML='<div style="'+st+'background:#ff8a3c22;border:1px solid #ff8a3c;color:#ffc89a;font-weight:800">🆕 '+T('最新版')+' V'+NM_LT.v+' '+T('があります')+'</div>';
+  else if(NM_LT.v)L.innerHTML='<div style="'+st+'color:#8fd0a0">✓ '+T('最新版です')+'</div>';else L.innerHTML='<div style="'+st+'color:#8899aa">'+(NM_LT.busy?T('最新版を確かめています…'):T('最新版を確かめられませんでした'))+'</div>';}
+(function(){try{var _p=appVerPop;appVerPop=function(){var r=_p.apply(this,arguments);try{if(window.NM_LATEST!==false){nmLtPopLine();nmLtCheck(nmLtPopLine);}}catch(e){}return r;};}catch(e){}
+  try{var _b=appVerBadgeHTML;appVerBadgeHTML=function(){var r=_b.apply(this,arguments);setTimeout(nmLtBadge,0);return r;};}catch(e){}
+  setTimeout(function(){nmLtCheck();},20000);setInterval(function(){nmLtCheck();},15*60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-NM_LT.at>5*60000)nmLtCheck();});})();
 function nmFbOpen(){var o=document.getElementById('nmFb');if(o)o.remove();o=document.createElement('div');o.id='nmFb';o.setAttribute('style','position:fixed;inset:0;z-index:99980;background:#000b;display:flex;align-items:center;justify-content:center;font-family:inherit');document.body.appendChild(o);nmFbDraw();}
 function nmFbDraw(){var o=document.getElementById('nmFb');if(!o)return;var on=nmFbGet('on')==='1',I=function(k,ph){return '<input id="nmFbI_'+k+'" value="'+(nmFbGet(k)||'').replace(/"/g,'&quot;')+'" placeholder="'+ph+'" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border-radius:8px;border:1px solid #3a4250;background:#0b0e13;color:#e8eef4;margin:3px 0 8px">';};
   var st=nmFbStat(),col=NM_FB.live&&on?'#6fe08a':(NM_FB.err&&on?'#ff8a8a':'#9fb2c8');
