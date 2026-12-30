@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const path=require('path');const STORE={};
+(async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820}});const p=await ctx.newPage();const E=[];p.on('pageerror',x=>E.push(String(x).slice(0,200)));p.on('dialog',d=>d.accept());
+ await ctx.addInitScript(()=>{try{localStorage.setItem('aslsk_fb_room','testroomabcdefghijkmnpq');}catch(e){}});
+ await ctx.route(/firebasedatabase\.app/,async(route)=>{const r=route.request();if(r.method()==='PATCH'){const up=JSON.parse(r.postData()||'{}');Object.assign(STORE,up);return route.fulfill({status:200,contentType:'application/json',body:'{}'});}return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(STORE)});});
+ await ctx.route(/identitytoolkit|securetoken/,route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({idToken:'t',refreshToken:'r',expiresIn:'3600',localId:'u'})}));
+ await p.goto('file://'+path.resolve(__dirname,'../index.html'),{timeout:180000});await p.waitForTimeout(5000);
+ await p.evaluate(()=>{try{nmFbStream=function(){};}catch(e){}NAVTAB('scen');BtAppJump('S25');});await p.waitForTimeout(4000);
+ const r=await p.evaluate(async()=>{BtOnlTog();await new Promise(r=>setTimeout(r,2500));BT.started=true;BT.turn=1;BT.half=0;BT.ph=BT_PHASES.findIndex(p=>p[0]==='MPh');BT.onl.pk=btPhKey();
+  BT.stacks.push({id:'sT',side:'GER',n:59,u:[{id:'uT',k:'x',nm:'4-6-7',s:'ok'}]});BT.mv={sid:'sT',side:'GER'};
+  btMoveStep=function(n){var s=btStackById('sT');s.n=n;return ['テスト移動 '+BTG.nodes[n].nm];};btReactWho=function(){return [{hex:'vJ9',what:['4-4-7 FP4']}];};
+  btMoveTap(69);await new Promise(r=>setTimeout(r,800));var o={ctl:BT.onl.ctl,react:JSON.stringify(BT.onl.react),seq:BT.onl.seq};
+  localStorage.setItem('aslsk_btonl_me','SOV');nmBoDraw();o.bar=(document.getElementById('nmBoBar')||{}).innerText;return o;});
+ console.log(JSON.stringify(r,null,1));await p.screenshot({path:'/tmp/bo3.png'});
+ const r2=await p.evaluate(async()=>{BtOnlRet(1);await new Promise(r=>setTimeout(r,500));return {ctl:BT.onl.ctl,react:BT.onl.react,log:BT.log.slice(-2).map(x=>x.t)};});console.log(JSON.stringify(r2));console.log(E);await b.close();})();
