@@ -44323,10 +44323,10 @@ function nmOlPickApp(){var av=false;try{av=!!btAvail();}catch(e){}if(!av){btToas
   setTimeout(function(){try{if(BT.app)BtSetApp('');if(!(BT.onl&&BT.onl.on))BtOnlTog();}catch(e){}setTimeout(nmMenuRebuild,0);},700);}
 function nmModeNow(){var ai=false;try{ai=!!btActive();}catch(e){}if(ai)return 'ai';var m=S.nmMode;if(m==='judge'||m==='online')return m;return nmsMode()!=='off'?'online':'judge';}
 function nmBarLite(){var m=nmModeNow();return m==='judge'||m==='online';} /* v658: ライト(judge)もフル(online)も同じツールバー */
-function nmModeSegHTML(id){if(id!=='nmFtMn')return '';var cur=nmModeNow(),av=false;try{av=!!btAvail();}catch(e){}
+function nmModeSegHTML(id){if(id!=='nmFtMn')return '';var cur=nmModeNow(),av=false;try{av=!!btAvail();}catch(e){}var curS=cur;try{if(cur==='ai'&&window.NM_OLBASE!==false&&typeof nmBoOn==='function'&&nmBoOn())curS='online';}catch(e){} /* v1917(ダルマ「オンライン対戦 アプリ管理にするとAI対戦に切り替わってしまう」): アプリ管理のオンライン対戦中は、上の3択も「オンライン対戦」を選んだ表示にする(中身はAI対戦の画面を使う) */
   var st='flex:1;text-align:center;padding:8px 2px;border-radius:8px;font-size:13px;font-weight:bold;cursor:pointer;line-height:1.2;',sm='display:block;font-size:10px;font-weight:normal;margin-top:2px;';
-  var go=function(m){return 'event.stopPropagation();nmModeSet(\''+m+'\');setTimeout(nmMenuRebuild,0);setTimeout(nmMenuRebuild,400)';}; /* v1223: どのモードに切り替えてもメニューは閉じず、中身をそのモードのものに */ /* v692(ダルマ指示「ライト・フルを選択すると閉じてしまう」): ライト・フルの切り替えではメニューを閉じない */
-  var seg=function(m,nm,sub,bg,dim){return '<div style="'+st+(cur===m?'background:'+bg+';color:#fff':'color:'+(dim?'#556':'#8899aa'))+'" onclick="'+go(m)+'">'+T(nm)+'<small style="'+sm+'">'+T(sub)+'</small></div>';};
+  var go=function(m){if(m==='online'&&curS==='online'&&cur==='ai')return 'event.stopPropagation()';if(m==='ai'&&curS==='online'&&cur==='ai')return 'event.stopPropagation();BtOnlTog();setTimeout(nmMenuRebuild,300)';return 'event.stopPropagation();nmModeSet(\''+m+'\');setTimeout(nmMenuRebuild,0);setTimeout(nmMenuRebuild,400)';}; /* v1223: どのモードに切り替えてもメニューは閉じず、中身をそのモードのものに */ /* v692(ダルマ指示「ライト・フルを選択すると閉じてしまう」): ライト・フルの切り替えではメニューを閉じない */
+  var seg=function(m,nm,sub,bg,dim){return '<div style="'+st+(curS===m?'background:'+bg+';color:#fff':'color:'+(dim?'#556':'#8899aa'))+'" onclick="'+go(m)+'">'+T(nm)+'<small style="'+sm+'">'+T(sub)+'</small></div>';};
   return '<div id="nmModeSeg" style="display:flex;gap:3px;background:#0e1218;border:1px solid #39414f;border-radius:10px;padding:3px;margin:2px 0 6px">'
    +seg('judge','判定','リアル盤<br>＋判定アプリ','linear-gradient(#d8b04a,#9a7418)') /* v692(ダルマ指示「ライト 色変更」): 緑→アプリの選択色(金) */
    +seg('online','オンライン対戦','アプリだけで<br>遠くの人と','linear-gradient(#3a7ac8,#1f4f8a)')
