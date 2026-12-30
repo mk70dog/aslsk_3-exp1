@@ -17,7 +17,7 @@ await p.evaluate(()=>nmOlMvRecv(null,{id:NM_OLMV_OUT.id,act:'pass',at:Date.now()
 await p.mouse.click(q.b[1],q.b[2]);await p.waitForTimeout(800);
 r=await p.evaluate(()=>({out:NM_OLMV_OUT&&NM_OLMV_OUT.to,wait:!!NM_OLMV_WAIT,pos:NM_MOVE&&NM_MOVE.eh&&[NM_MOVE.eh.col,NM_MOVE.eh.row],rec:nmOlAll().map(e=>e.x).join(' / ')}));console.log('step2',JSON.stringify(r));
 // defender
-const d=await p.evaluate(async(q)=>{nmMvCancel();localStorage.setItem('aslsk_mapsync_side','p2');S.nmMyNat={S25:'SOV'};var tn=q.a[0];
+const d=await p.evaluate(async(q)=>{nmMvCancel();localStorage.setItem('aslsk_mapsync_side','p2');S.nmMyNat={S25:'SOV'};var tn=q.a[0];NM_RM_HEX=nmHexOfN(q.n);var s3=nmGeFreeSlot();nmGeNew(q.n,nmSuSide('SOV'),s3,'SOV');nmGeAdd(q.n,'SOV','mmc','4-4-7');BtRmClose();
  var mv={id:'mvT1',at:Date.now(),n:tn,toN:BTG.nodes[tn].nm,from:'X0',to:BTG.nodes[tn].nm.slice(1),lbl:'部隊A(独)',nat:'GER',used:2};nmOlMvRecv(mv,null);await new Promise(r=>setTimeout(r,300));
  var o={ask:!!document.getElementById('nmOlMvA'),R:NM_OLMV_IN&&NM_OLMV_IN.R.map(x=>x.lbl+':'+x.range)};return o;},q);
 console.log('def',JSON.stringify(d));await p.screenshot({path:'/tmp/ol6.png'});
