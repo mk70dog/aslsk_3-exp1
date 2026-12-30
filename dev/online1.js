@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1180,height:820},deviceScaleFactor:2});const E=[];p.on('pageerror',x=>E.push(String(x).slice(0,300)));
+await p.goto(''+'file://'+require('path').resolve(__dirname,'../index.html')+'',{timeout:180000});await p.waitForTimeout(5000);
+await p.evaluate(()=>{NAVTAB('scen');BtAppJump('S25');});await p.waitForTimeout(3000);
+const r=await p.evaluate(async()=>{nmModeSet('online');localStorage.setItem('aslsk_mapsync_side','p1');S.nmMyNat={S25:'GER'};NAVTAB('los');await btEnsureGraph();await new Promise(r=>setTimeout(r,1500));var o={mode:nmModeNow(),role:nmsRole(),my:nmMyNatNow(),ps:nmPhaseSideNat(),on:NM_OL_ON(),bar:!!document.getElementById('nmOlBar')};
+ window.NM_OL_TEST_NOCONF=1;S.turn.cur=3;S.turn.half=0;S.turn.phase='pfph';await new Promise(r=>setTimeout(r,1200));nmOlNext();await new Promise(r=>setTimeout(r,1500));
+ nmDbg('ドラッグで置き直し: 部隊A(独) uX0 → uY1');
+ nmOlRecv([{id:'p2a',at:Date.now()+5,r:'p2',nat:'SOV',t:'T3表',k:'j',x:'射撃(臨機): 部隊A(ソ) → Y1 8FP +1 DR6 → 1MC'}]);
+ o.pay=JSON.stringify(nmsPayloadMap().olog||null).slice(0,200);o.turn=S.turn.phase;o.n=nmOlAll().length;return o;});
+console.log(JSON.stringify(r,null,1),E);await p.waitForTimeout(500);await p.screenshot({path:'/tmp/ol1.png'});
+await p.evaluate(()=>{localStorage.setItem('aslsk_mapsync_side','p2');S.nmMyNat={S25:'SOV'};nmOlDraw();});await p.waitForTimeout(300);await p.screenshot({path:'/tmp/ol2.png'});await b.close();})();
